@@ -10,6 +10,7 @@ const apiBase = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.ch
 type Session = { authenticated: boolean; login?: string };
 type Tab = "photos" | "articles";
 type PhotoDraft = { id: string; file: File; preview: string; title: string; description: string; date: string; location: string };
+type PublishProgress = { index: number; total: number; percent: number; stage: "preparing" | "uploading" };
 
 let geocodeQueue: Promise<void> = Promise.resolve();
 let lastGeocodeAt = 0;
@@ -99,6 +100,32 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+function uploadPhoto(body: FormData, onProgress: (percent: number) => void): Promise<StudioPhoto> {
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open("POST", `${apiBase}/api/photos`);
+    const token = localStorage.getItem("sevenme-studio-session") ?? "";
+    if (token) request.setRequestHeader("authorization", `Bearer ${token}`);
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+    };
+    request.onerror = () => reject(new Error("网络连接中断，请重试"));
+    request.onload = () => {
+      if (request.status >= 200 && request.status < 300) {
+        resolve(JSON.parse(request.responseText) as StudioPhoto);
+        return;
+      }
+      try {
+        const value = JSON.parse(request.responseText) as { error?: string };
+        reject(new Error(value.error || `上传失败 (${request.status})`));
+      } catch {
+        reject(new Error(request.responseText || `上传失败 (${request.status})`));
+      }
+    };
+    request.send(body);
+  });
+}
+
 async function compressImage(file: File): Promise<Blob> {
   let source: CanvasImageSource;
   let width: number;
@@ -139,6 +166,8 @@ export default function Studio() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<PhotoDraft[]>([]);
+  const [preparedIds, setPreparedIds] = useState<Set<string>>(() => new Set());
+  const [publishProgress, setPublishProgress] = useState<PublishProgress | null>(null);
   const compressionJobs = useRef(new Map<string, Promise<Blob>>());
 
   const refresh = useCallback(async () => {
@@ -161,10 +190,12 @@ export default function Studio() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!drafts.length) return;
+    setPublishProgress({ index: 1, total: drafts.length, percent: 0, stage: "preparing" });
     setBusy(true); setMessage(`正在处理 ${drafts.length} 张照片…`);
     try {
       for (let index = 0; index < drafts.length; index += 1) {
         const draft = drafts[index];
+        setPublishProgress({ index: index + 1, total: drafts.length, percent: 0, stage: "preparing" });
         const compressed = await (compressionJobs.current.get(draft.id) ?? compressImage(draft.file));
         const body = new FormData();
         body.append("photo", compressed, `${crypto.randomUUID()}.webp`);
@@ -172,14 +203,16 @@ export default function Studio() {
         body.append("description", draft.description);
         body.append("date", draft.date);
         body.append("location", draft.location);
-        await api<StudioPhoto>("/api/photos", { method: "POST", body });
+        setPublishProgress({ index: index + 1, total: drafts.length, percent: 0, stage: "uploading" });
+        await uploadPhoto(body, (percent) => setPublishProgress({ index: index + 1, total: drafts.length, percent, stage: "uploading" }));
         compressionJobs.current.delete(draft.id);
+        setPublishProgress({ index: index + 1, total: drafts.length, percent: 100, stage: "uploading" });
         setMessage(`已上传 ${index + 1} / ${drafts.length}`);
       }
       drafts.forEach((draft) => URL.revokeObjectURL(draft.preview));
-      setDrafts([]); form.reset(); await refresh(); setMessage("照片已发布。");
+      setDrafts([]); setPreparedIds(new Set()); form.reset(); await refresh(); setMessage("照片已发布。");
     } catch (error) { setMessage(error instanceof Error ? error.message : "上传失败"); }
-    finally { setBusy(false); }
+    finally { setBusy(false); setPublishProgress(null); }
   };
 
   const selectPhotos = async (files: FileList | null) => {
@@ -193,6 +226,7 @@ export default function Studio() {
       const job = compressionQueue.then(() => compressImage(draft.file));
       compressionQueue = job.then(() => undefined, () => undefined);
       compressionJobs.current.set(draft.id, job);
+      void job.then(() => setPreparedIds((current) => new Set(current).add(draft.id))).catch(() => undefined);
     }
     await Promise.all(nextDrafts.map(async (draft) => {
       const metadata = await readPhotoMetadata(draft.file);
@@ -222,10 +256,15 @@ export default function Studio() {
   };
 
   const removeDraft = (id: string) => {
+    compressionJobs.current.delete(id);
+    setPreparedIds((prepared) => {
+      const next = new Set(prepared);
+      next.delete(id);
+      return next;
+    });
     setDrafts((current) => {
       const removed = current.find((draft) => draft.id === id);
       if (removed) URL.revokeObjectURL(removed.preview);
-      compressionJobs.current.delete(id);
       return current.filter((draft) => draft.id !== id);
     });
   };
@@ -254,7 +293,7 @@ export default function Studio() {
       <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}
-      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label className="studio-title-field">标题<input value={draft.title} placeholder="请输入照片标题" onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDate(draft.id, event.target.value)} /></label><label>具体时间<span className="studio-time-input"><input type="time" step="60" value={draft.date.split("T")[1] ?? ""} onChange={(event) => updateDraftTime(draft.id, event.target.value)} /><button type="button" disabled={!draft.date.includes("T")} onClick={() => updateDraftTime(draft.id, "")}>清除</button></span></label><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点（© OpenStreetMap）<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<button disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
+      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label className="studio-title-field">标题<input value={draft.title} placeholder="请输入照片标题" onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDate(draft.id, event.target.value)} /></label><label>具体时间<span className="studio-time-input"><input type="time" step="60" value={draft.date.split("T")[1] ?? ""} onChange={(event) => updateDraftTime(draft.id, event.target.value)} /><button type="button" disabled={!draft.date.includes("T")} onClick={() => updateDraftTime(draft.id, "")}>清除</button></span></label><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点（© OpenStreetMap）<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<div className="studio-publish-controls"><button type="submit" disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button>{drafts.length > 0 && <div className="studio-publish-progress" aria-live="polite"><div><span>{publishProgress ? publishProgress.stage === "preparing" ? `正在准备第 ${publishProgress.index} / ${publishProgress.total} 张` : `正在上传第 ${publishProgress.index} / ${publishProgress.total} 张` : `已准备 ${drafts.filter((draft) => preparedIds.has(draft.id)).length} / ${drafts.length} 张`}</span><strong>{publishProgress?.stage === "uploading" ? `${publishProgress.percent}%` : ""}</strong></div><progress max="100" value={publishProgress?.stage === "uploading" ? publishProgress.percent : drafts.length ? drafts.filter((draft) => preparedIds.has(draft.id)).length / drafts.length * 100 : 0} /></div>}</div></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
       : <section className="studio-section"><form onSubmit={saveArticle} className="studio-form"><h2>新文章</h2><label>标题<input name="title" required /></label><label>摘要<textarea name="summary" rows={3} /></label><label>日期<input name="date" type="date" /></label><label>正文（Markdown）<textarea name="body" rows={14} required /></label><button disabled={busy}>保存文章</button></form><div className="studio-list">{content.articles.map((article) => <article key={article.id}><div><small>{article.date}</small><h3>{article.title}</h3><p>{article.summary}</p></div><button onClick={() => toggle("articles", article.id, !article.visible)}>{article.visible ? "隐藏" : "显示"}</button></article>)}</div></section>}
     </main>
   );

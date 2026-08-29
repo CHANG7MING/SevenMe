@@ -10,6 +10,13 @@ body:has(.studio-login)::before, body:has(.studio-login)::after { display:none; 
 .studio-login p { color:var(--studio-muted); }
 .studio-login a,.studio-form>button { display:flex; align-items:center; gap:9px; justify-self:center; padding:14px 22px; border:0; border-radius:999px; background:var(--studio-accent); color:var(--studio-accent-text); font-weight:750; text-decoration:none; box-shadow:0 10px 28px color-mix(in srgb,var(--studio-accent) 25%,transparent); }
 .studio-form>button { font-weight:600; }
+.studio-publish-controls { display:grid; justify-items:center; gap:12px; }
+.studio-publish-controls>button { display:flex; align-items:center; justify-content:center; padding:14px 22px; border:0; border-radius:999px; background:var(--studio-accent); color:var(--studio-accent-text); font:inherit; font-weight:600; box-shadow:0 10px 28px color-mix(in srgb,var(--studio-accent) 25%,transparent); }
+.studio-publish-controls>button:disabled { cursor:not-allowed; opacity:.6; }
+.studio-publish-progress { display:grid; width:min(420px,100%); gap:7px; color:var(--studio-muted); font-size:13px; }
+.studio-publish-progress>div { display:flex; justify-content:space-between; gap:16px; }
+.studio-publish-progress strong { color:var(--studio-text); font-variant-numeric:tabular-nums; }
+.studio-publish-progress progress { width:100%; height:7px; overflow:hidden; border:0; border-radius:999px; accent-color:var(--studio-accent); }
 .studio-login a svg { width:20px; height:20px; }
 .studio-theme-toggle { flex:0 0 auto; margin-left:0; }
 .studio-login>.studio-theme-toggle { position:absolute; top:22px; right:22px; }

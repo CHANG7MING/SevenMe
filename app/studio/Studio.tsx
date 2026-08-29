@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { StudioArticle, StudioContent, StudioPhoto } from "@/lib/studioTypes";
+import { useTheme } from "@/hooks/useTheme";
 
 const apiBase = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.chang7an.workers.dev";
 
@@ -31,6 +32,7 @@ async function compressImage(file: File): Promise<Blob> {
 }
 
 export default function Studio() {
+  const { theme, toggleTheme } = useTheme();
   const [session, setSession] = useState<Session | null>(null);
   const [content, setContent] = useState<StudioContent>({ photos: [], articles: [] });
   const [tab, setTab] = useState<Tab>("photos");
@@ -93,11 +95,11 @@ export default function Studio() {
 
   if (!apiBase) return <main className="studio-login"><h1>Studio 尚未连接</h1><p>配置 NEXT_PUBLIC_STUDIO_API 后即可启用 GitHub 登录与发布。</p></main>;
   if (!session) return <main className="studio-login"><p>正在连接 Studio…</p></main>;
-  if (!session.authenticated) return <main className="studio-login"><span>CHANG7AN / STUDIO</span><h1>管理摄影与文章</h1><p>只有 GitHub 用户 CHANG7MING 可以进入。</p><a href={`${apiBase}/auth/github`}>使用 GitHub 登录</a>{message && <small>{message}</small>}</main>;
+  if (!session.authenticated) return <main className="studio-login"><button className="studio-theme" type="button" onClick={toggleTheme}>{theme === "dark" ? "切换浅色" : "切换深色"}</button><span>CHANG7AN / STUDIO</span><h1>管理摄影与文章</h1><p>只有 GitHub 用户 CHANG7MING 可以进入。</p><a href={`${apiBase}/auth/github`}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.02c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.76.4-1.28.74-1.57-2.59-.3-5.31-1.3-5.31-5.68 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.49.12-3.06 0 0 .98-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.64 1.57.24 2.76.12 3.06.75.81 1.2 1.84 1.2 3.1 0 4.39-2.73 5.37-5.33 5.66.42.36.8 1.08.8 2.18v3.23c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>使用 GitHub 登录</a>{message && <small>{message}</small>}</main>;
 
   return (
     <main className="studio">
-      <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-user">@{session.login}</div></header>
+      <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><button className="studio-theme" type="button" onClick={toggleTheme}>{theme === "dark" ? "浅色" : "深色"}</button></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}
       {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form"><h2>上传摄影作品</h2><label>照片（可多选）<input name="photos" type="file" accept="image/*" multiple required /></label><div className="studio-row"><label>标题<input name="title" /></label><label>拍摄时间<input name="date" type="month" /></label></div><label>内容<textarea name="description" rows={4} /></label><label>地点<input name="location" /></label><button disabled={busy}>{busy ? "处理中…" : "压缩并发布"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>

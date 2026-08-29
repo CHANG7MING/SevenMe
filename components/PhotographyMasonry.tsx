@@ -13,6 +13,7 @@ import {
   ZoomOutOutlined,
 } from "@ant-design/icons";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
+import type { StudioContent } from "@/lib/studioTypes";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -84,7 +85,7 @@ const photos: Photo[] = cropFocus.flatMap((focus, seriesIndex) =>
 const initialCount = 16;
 const batchSize = 12;
 
-function PhotoLightbox({ index, onClose, onChange }: { index: number; onClose: () => void; onChange: (index: number) => void }) {
+function PhotoLightbox({ photos, index, onClose, onChange }: { photos: Photo[]; index: number; onClose: () => void; onChange: (index: number) => void }) {
   const photo = photos[index];
   const stageRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -202,6 +203,7 @@ function PhotoLightbox({ index, onClose, onChange }: { index: number; onClose: (
 }
 
 export default function PhotographyMasonry() {
+  const [renderedPhotos, setRenderedPhotos] = useState<Photo[]>(photos);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
   const [failed, setFailed] = useState<Set<number>>(() => new Set());
   const [visibleCount, setVisibleCount] = useState(initialCount);
@@ -209,19 +211,41 @@ export default function PhotographyMasonry() {
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const endpoint = process.env.NEXT_PUBLIC_STUDIO_API;
+    if (!endpoint) return;
+    fetch(`${endpoint}/api/content`)
+      .then((response) => response.ok ? response.json() as Promise<StudioContent> : Promise.reject(new Error("摄影内容读取失败")))
+      .then((value) => {
+        if (!value.photos.length) return;
+        setRenderedPhotos(value.photos.map((photo, index) => ({
+          key: index,
+          src: photo.imageUrl,
+          ratio: photo.width && photo.height ? photo.width / photo.height : 1,
+          alt: photo.title,
+          description: photo.description,
+          date: photo.date,
+          location: photo.location,
+          focus: "center",
+        })));
+        setVisibleCount(initialCount);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
     const target = loadMoreRef.current;
-    if (!target || visibleCount >= photos.length) return;
+    if (!target || visibleCount >= renderedPhotos.length) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
-        setVisibleCount((current) => Math.min(photos.length, current + batchSize));
+        setVisibleCount((current) => Math.min(renderedPhotos.length, current + batchSize));
       },
       { rootMargin: "500px 0px" },
     );
     observer.observe(target);
     return () => observer.disconnect();
-  }, [visibleCount]);
+  }, [renderedPhotos.length, visibleCount]);
 
   const markLoaded = (key: number) => {
     setLoaded((current) => {
@@ -243,7 +267,7 @@ export default function PhotographyMasonry() {
           className="photography-masonry"
           columns={{ xs: 1, sm: 2, lg: 3, xl: 4 }}
           gutter={[14, 14]}
-          items={photos.slice(0, visibleCount).map((photo) => ({
+          items={renderedPhotos.slice(0, visibleCount).map((photo) => ({
             key: `photo-${photo.key}`,
             data: photo,
           }))}
@@ -296,10 +320,10 @@ export default function PhotographyMasonry() {
           }}
       />
       <div className="gallery-load-more" ref={loadMoreRef} aria-live="polite">
-        {visibleCount < photos.length ? <><i /><span>继续向下浏览</span></> : <span>72 / 72</span>}
+        {visibleCount < renderedPhotos.length ? <><i /><span>继续向下浏览</span></> : <span>{renderedPhotos.length} / {renderedPhotos.length}</span>}
       </div>
       {previewIndex !== null && (
-        <PhotoLightbox index={previewIndex} onClose={() => setPreviewIndex(null)} onChange={setPreviewIndex} />
+        <PhotoLightbox photos={renderedPhotos} index={previewIndex} onClose={() => setPreviewIndex(null)} onChange={setPreviewIndex} />
       )}
     </div>
   );

@@ -1,0 +1,20 @@
+name = "sevenme-studio"
+main = "src/index.mjs"
+compatibility_date = "2026-08-01"
+
+[vars]
+ALLOWED_LOGIN = "CHANG7MING"
+SITE_ORIGIN = "https://chang7ming.github.io"
+STUDIO_URL = "https://chang7ming.github.io/SevenMe/studio/"
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "REPLACE_WITH_CONTENT_KV_ID"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE_WITH_SESSIONS_KV_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "sevenme-media"

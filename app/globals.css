@@ -1905,10 +1905,9 @@ html[data-theme="dark"] .photo-lightbox-toolbar > span { background: rgba(255, 2
   .photo-lightbox-info h3 { margin-bottom: 8px; font-size: 22px; }
   .photo-lightbox-info p {
     display: -webkit-box;
-    overflow: hidden;
+    overflow: scroll;
     font-size: 12px;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
   .photo-lightbox-info > div { margin-top: 10px; padding-top: 8px; }
   .photo-lightbox-toolbar { bottom: 14px; max-width: calc(100vw - 24px); overflow-x: auto; }

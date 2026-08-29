@@ -8,6 +8,8 @@ import { useTheme } from "@/hooks/useTheme";
 
 type LoadingPhase = "loading" | "opening" | "done";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const photographyPreviewImages = [
   "photo-1510001618818-4b4e3d86bf0f", "photo-1507513319174-e556268bb244",
   "photo-1474181487882-5abf3f0ba6c2", "photo-1492778297155-7be4c83960c7",
@@ -20,10 +22,10 @@ const photographyPreviewImages = [
 ];
 
 const chapterIllustrations: Partial<Record<ChapterKey, string>> = {
-  research: "/chapter-art/research.webp",
-  skills: "/chapter-art/skills.webp",
-  photography: "/chapter-art/photography.webp",
-  articles: "/chapter-art/about.webp",
+  research: `${basePath}/chapter-art/research.webp`,
+  skills: `${basePath}/chapter-art/skills.webp`,
+  photography: `${basePath}/chapter-art/photography.webp`,
+  articles: `${basePath}/chapter-art/about.webp`,
 };
 
 export default function Portfolio() {
@@ -207,7 +209,7 @@ export default function Portfolio() {
               </span>
             ))}
             <span className="loading-avatar-wrap">
-              <img src="/character-head-transparent.png" alt="" className="loading-avatar" />
+              <img src={`${basePath}/character-head-transparent.png`} alt="" className="loading-avatar" />
             </span>
           </div>
         </div>

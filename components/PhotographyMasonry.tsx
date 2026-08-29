@@ -14,6 +14,8 @@ import {
 } from "@ant-design/icons";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 type Photo = {
   key: number;
   src: string;
@@ -263,7 +265,7 @@ export default function PhotographyMasonry() {
                 >
                   {!isLoaded && (
                     <div className="masonry-photo-placeholder" aria-hidden="true">
-                      <img src="/character-head-transparent.png" alt="" />
+                      <img src={`${basePath}/character-head-transparent.png`} alt="" />
                     </div>
                   )}
                   <img
@@ -276,7 +278,7 @@ export default function PhotographyMasonry() {
                     onError={(event) => {
                       const image = event.currentTarget;
                       if (!image.src.endsWith("/character-head-transparent.png")) {
-                        image.src = "/character-head-transparent.png";
+                        image.src = `${basePath}/character-head-transparent.png`;
                       }
                       markFailed(data.key);
                     }}

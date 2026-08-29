@@ -2004,6 +2004,22 @@ html[data-theme="dark"] .photo-lightbox-toolbar > span { background: rgba(255, 2
   letter-spacing: 0.08em;
 }
 
+.photography-empty {
+  min-height: 360px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.photography-empty p {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
 .gallery-load-more i {
   width: 5px;
   height: 5px;

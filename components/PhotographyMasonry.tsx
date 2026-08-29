@@ -28,62 +28,30 @@ type Photo = {
   focus: string;
 };
 
-const basePhotos: Array<[string, number, string]> = [
-  ["photo-1510001618818-4b4e3d86bf0f", 0.82, "旅途中的光影"],
-  ["photo-1507513319174-e556268bb244", 1.36, "城市与自然"],
-  ["photo-1474181487882-5abf3f0ba6c2", 0.72, "安静的街道"],
-  ["photo-1492778297155-7be4c83960c7", 1.18, "建筑细节"],
-  ["photo-1508062878650-88b52897f298", 0.78, "路上的片段"],
-  ["photo-1506158278516-d720e72406fc", 1.42, "未命名的远方"],
-  ["photo-1552203274-e3c7bd771d26", 0.68, "自然的纹理"],
-  ["photo-1528163186890-de9b86b54b51", 1.24, "光落下的地方"],
-  ["photo-1727423304224-6d2fd99b864c", 0.8, "城市切面"],
-  ["photo-1675090391405-432434e23595", 1.33, "短暂的秩序"],
-  ["photo-1554196967-97a8602084d9", 0.75, "旅行观察"],
-  ["photo-1491961865842-98f7befd1a60", 1.2, "风经过之后"],
-  ["photo-1721728613411-d56d2ddda959", 0.7, "城市边缘"],
-  ["photo-1731901245099-20ac7f85dbaa", 1.4, "途中所见"],
-  ["photo-1617694455303-59af55af7e58", 0.84, "天气留下的痕迹"],
-  ["photo-1709198165282-1dab551df890", 1.26, "静默结构"],
-  ["photo-1441974231531-c6227db76b6e", 0.76, "林间光线"],
-  ["photo-1464822759023-fed622ff2c3b", 1.38, "山的轮廓"],
-  ["photo-1472214103451-9374bd1c798e", 0.73, "草地与风"],
-  ["photo-1511818966892-d7d671e672a2", 1.3, "混凝土几何"],
-  ["photo-1519501025264-65ba15a82390", 0.8, "城市俯瞰"],
-  ["photo-1500530855697-b586d89ba3ee", 1.34, "远处的光"],
-  ["photo-1480714378408-67cf0d13bc1b", 0.72, "建筑之间"],
-  ["photo-1477959858617-67f85cf4f1df", 1.22, "城市密度"],
-];
-
-const cropFocus = ["center", "top", "bottom"];
-const photoDescriptions = [
-  "光线穿过日常表面，在短暂的一刻重新组织了空间。",
-  "没有被计划的停留，往往比目的地更接近旅行本身。",
-  "记录建筑、天气与人群之间悄然形成的秩序。",
-  "远离技术与屏幕之后，重新练习观察真实世界。",
-  "风、阴影与时间共同留下的一段无声叙事。",
-  "在熟悉的城市里，寻找尚未被命名的视角。",
-];
-const photoLocations = ["上海", "杭州", "东京", "在路上", "未命名地点", "城市边缘"];
-const photoDates = ["2026.08", "2026.05", "2025.12", "2025.09", "2025.04", "2024.11"];
-const photos: Photo[] = cropFocus.flatMap((focus, seriesIndex) =>
-  basePhotos.map(([id, ratio, alt], photoIndex) => ({
-    key: seriesIndex * basePhotos.length + photoIndex,
-    src: `https://images.unsplash.com/${id}`,
-    ratio: seriesIndex === 1 ? ratio * 1.08 : seriesIndex === 2 ? ratio * 0.94 : ratio,
-    alt,
-    description:
-      (photoIndex + seriesIndex) % 7 === 0
-        ? ""
-        : photoDescriptions[(photoIndex + seriesIndex * 2) % photoDescriptions.length],
-    date: photoDates[(photoIndex + seriesIndex) % photoDates.length],
-    location: photoLocations[(photoIndex + seriesIndex * 2) % photoLocations.length],
-    focus,
-  })),
-);
+const photos: Photo[] = [];
 
 const initialCount = 16;
 const batchSize = 12;
+
+function EmptyPhotography() {
+  return (
+    <div className="photography-empty">
+      <div className="loading-orbit" aria-hidden="true">
+        {["outer", "middle", "inner"].map((ring) => (
+          <span className={`loading-ring loading-ring-${ring}`} key={ring}>
+            {Array.from({ length: 8 }, (_, index) => (
+              <i key={index} style={{ "--dot-index": index } as CSSProperties} />
+            ))}
+          </span>
+        ))}
+        <span className="loading-avatar-wrap">
+          <img src={`${basePath}/character-head-transparent.png`} alt="" className="loading-avatar" />
+        </span>
+      </div>
+      <p>暂无照片</p>
+    </div>
+  );
+}
 
 function formatPhotoDate(value: string) {
   return value.includes("T") ? value.replace("T", " ").replaceAll("-", ".") : value;
@@ -208,6 +176,7 @@ function PhotoLightbox({ photos, index, onClose, onChange }: { photos: Photo[]; 
 
 export default function PhotographyMasonry() {
   const [renderedPhotos, setRenderedPhotos] = useState<Photo[]>(photos);
+  const [contentLoading, setContentLoading] = useState(true);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
   const [failed, setFailed] = useState<Set<number>>(() => new Set());
   const [visibleCount, setVisibleCount] = useState(initialCount);
@@ -232,7 +201,8 @@ export default function PhotographyMasonry() {
         })));
         setVisibleCount(initialCount);
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => setContentLoading(false));
   }, []);
 
   useEffect(() => {
@@ -263,6 +233,14 @@ export default function PhotographyMasonry() {
     setFailed((current) => new Set(current).add(key));
     markLoaded(key);
   };
+
+  if (contentLoading) {
+    return <EmptyPhotography />;
+  }
+
+  if (renderedPhotos.length === 0) {
+    return <EmptyPhotography />;
+  }
 
   return (
     <div className="photography-gallery">

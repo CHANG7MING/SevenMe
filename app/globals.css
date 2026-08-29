@@ -1950,16 +1950,28 @@ html[data-theme="dark"] .photo-lightbox-toolbar > span { background: rgba(255, 2
   transform: translateY(0);
 }
 
+.masonry-photo-info > h3 {
+  overflow: hidden;
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .masonry-photo-info > p {
-  display: block;
+  display: -webkit-box;
+  flex: 1;
   overflow: hidden;
   margin: 0 0 5px;
   color: rgba(255, 255, 255, 0.88);
   font-size: 11px;
-  min-height: 15px;
   line-height: 15px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
 }
 
 .masonry-photo-info > div {

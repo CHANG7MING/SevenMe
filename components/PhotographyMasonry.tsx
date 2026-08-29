@@ -141,7 +141,7 @@ function PhotoLightbox({ photos, index, onClose, onChange }: { photos: Photo[]; 
             draggable={false} style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom}) rotate(${rotate}deg) scaleX(${flipX ? -1 : 1}) scaleY(${flipY ? -1 : 1})` }} />
         </div>
         <aside className="photo-lightbox-info">
-          <h3>{photo.alt}</h3><p>{photo.description || "暂无"}</p>
+          {photo.alt && photo.alt !== "未命名" && <h3>{photo.alt}</h3>}<p>{photo.description || "暂无"}</p>
           <div><span>{formatPhotoDate(photo.date)}</span><span>{photo.location}</span></div>
         </aside>
       </div>
@@ -278,6 +278,7 @@ export default function PhotographyMasonry() {
                     }}
                   />
                 <div className="masonry-photo-info">
+                  {data.alt && data.alt !== "未命名" && <h3>{data.alt}</h3>}
                   <p>{data.description || "暂无"}</p>
                   <div>
                     <span>{formatPhotoDate(data.date)}</span>

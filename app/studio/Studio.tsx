@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { StudioArticle, StudioContent, StudioPhoto } from "@/lib/studioTypes";
 
-const apiBase = process.env.NEXT_PUBLIC_STUDIO_API ?? "";
+const apiBase = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.chang7an.workers.dev";
 
 type Session = { authenticated: boolean; login?: string };
 type Tab = "photos" | "articles";

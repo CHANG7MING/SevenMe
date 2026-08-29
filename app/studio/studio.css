@@ -1,5 +1,8 @@
 :root { --studio-bg:#0b0b0c; --studio-card:#151516; --studio-line:#303033; --studio-text:#f5f5f2; --studio-muted:#aaa9ae; --studio-accent:#d8ff47; }
+html:has(.studio), html:has(.studio-login) { color-scheme:dark; background:var(--studio-bg); }
 body:has(.studio), body:has(.studio-login) { margin:0; background:var(--studio-bg); color:var(--studio-text); }
+body:has(.studio)::before, body:has(.studio)::after,
+body:has(.studio-login)::before, body:has(.studio-login)::after { display:none; }
 .studio-login { min-height:100dvh; display:grid; place-content:center; gap:16px; padding:28px; text-align:center; }
 .studio-login span,.studio-login small { color:var(--studio-muted); }
 .studio-login h1 { margin:0; font-size:clamp(36px,7vw,72px); }

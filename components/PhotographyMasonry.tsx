@@ -211,8 +211,7 @@ export default function PhotographyMasonry() {
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const endpoint = process.env.NEXT_PUBLIC_STUDIO_API;
-    if (!endpoint) return;
+    const endpoint = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.chang7an.workers.dev";
     fetch(`${endpoint}/api/content`)
       .then((response) => response.ok ? response.json() as Promise<StudioContent> : Promise.reject(new Error("摄影内容读取失败")))
       .then((value) => {

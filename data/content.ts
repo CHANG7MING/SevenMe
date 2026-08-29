@@ -10,7 +10,7 @@ export type Chapter = {
   note: string;
   items: string[];
   detailIntro: string;
-  details: Array<[string, string, string]>;
+  details: Array<[string, string, string, string?]>;
 };
 
 export const chapters: Chapter[] = [
@@ -39,13 +39,13 @@ export const chapters: Chapter[] = [
     heading: "把方法变成可复用工具。",
     description: "每个 Skill 都是一件作品，也是我对设计、工程与协作的回答。",
     note: "从意图到执行，把经验整理成可以继续生长的能力。",
-    items: ["design-core · 高完成度产品界面", "ai-native · AI 原生产品方法", "apple-design · 流体交互与材料", "team-mode · 多角色协作协议"],
-    detailIntro: "Skills 是公开作品，也是我在设计、AI、工程和协作上的个人能力体系。",
+    items: ["Write · SevenWriter", "Design · SevenDesign", "Visualize · SevenVisual", "Process · SevenCompress"],
+    detailIntro: "把设计、媒体处理、视觉表达与中文写作的方法整理成公开、可安装、可持续迭代的 Agent Skills。",
     details: [
-      ["DESIGN", "design-core", "高完成度产品界面的设计、实现与质量审查方法。"],
-      ["AI PRODUCT", "ai-native", "面向 AI 原生产品的模式、状态、信任和评估框架。"],
-      ["INTERACTION", "apple-design", "将流体反馈、空间连续性和克制的动效转译到 Web。"],
-      ["COLLABORATION", "team-mode", "拆分任务、调度多个执行者并收敛结果的协作协议。"],
+      ["WRITE", "SevenWriter", "写作、改写、诊断与内容质量控制。", "https://github.com/CHANG7MING/SevenWriter"],
+      ["DESIGN", "SevenDesign", "产品设计、UI 构建与设计复审。", "https://github.com/CHANG7MING/SevenDesign"],
+      ["VISUALIZE", "SevenVisual", "AI 视觉生成、角色一致性与空间控制。", "https://github.com/CHANG7MING/SevenVisual"],
+      ["PROCESS", "SevenCompress", "媒体工作台、压缩与媒体处理。", "https://github.com/CHANG7MING/SevenCompress"],
     ],
   },
   {

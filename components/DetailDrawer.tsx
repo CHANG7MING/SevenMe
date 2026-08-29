@@ -125,13 +125,22 @@ export default function DetailDrawer({
             <PhotographyMasonry />
           ) : (
             <div className="detail-grid">
-              {renderedChapter.details.map(([meta, title, description]) => (
-                <article className="detail-item" key={meta}>
-                  <small>{meta}</small>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
+              {renderedChapter.details.map(([meta, title, description, href]) =>
+                href ? (
+                  <a className="detail-item detail-item-link" href={href} target="_blank" rel="noreferrer" key={meta}>
+                    <small>{meta}</small>
+                    <span className="detail-item-arrow" aria-hidden="true">↗</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </a>
+                ) : (
+                  <article className="detail-item" key={meta}>
+                    <small>{meta}</small>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ),
+              )}
             </div>
           )}
         </div>

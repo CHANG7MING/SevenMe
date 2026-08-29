@@ -1243,6 +1243,7 @@ html[data-theme="dark"] .hero::before {
 }
 
 .detail-item {
+  position: relative;
   min-height: 245px;
   padding: 28px;
   border: 1px solid var(--border-subtle);
@@ -1250,6 +1251,34 @@ html[data-theme="dark"] .hero::before {
   background: var(--surface-soft);
   box-shadow: var(--detail-shadow);
   transition: var(--theme-transition);
+}
+
+.detail-item-link {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, var(--theme-transition);
+}
+
+.detail-item-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--text);
+}
+
+.detail-item-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.detail-item-arrow {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-size: 20px;
+  transition: transform 180ms ease;
+}
+
+.detail-item-link:hover .detail-item-arrow {
+  transform: translate(2px, -2px);
 }
 
 .detail-item small {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { StudioArticle, StudioContent, StudioPhoto } from "@/lib/studioTypes";
 import { useTheme } from "@/hooks/useTheme";
 import { readPhotoMetadata } from "@/lib/photoMetadata";
@@ -13,6 +13,7 @@ type PhotoDraft = { id: string; file: File; preview: string; title: string; desc
 
 let geocodeQueue: Promise<void> = Promise.resolve();
 let lastGeocodeAt = 0;
+let compressionQueue: Promise<void> = Promise.resolve();
 
 const chinaRegions: Record<string, string> = {
   AH: "安徽省", BJ: "北京市", CQ: "重庆市", FJ: "福建省", GS: "甘肃省", GD: "广东省", GX: "广西壮族自治区",
@@ -119,14 +120,14 @@ async function compressImage(file: File): Promise<Blob> {
     height = image.naturalHeight;
     cleanup = () => URL.revokeObjectURL(objectUrl);
   }
-  const scale = Math.min(1, 2560 / Math.max(width, height));
+  const scale = Math.min(1, 1920 / Math.max(width, height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(width * scale));
   canvas.height = Math.max(1, Math.round(height * scale));
   canvas.getContext("2d")?.drawImage(source, 0, 0, canvas.width, canvas.height);
   cleanup();
   return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("图片压缩失败"))), "image/webp", 0.84),
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("图片压缩失败"))), "image/webp", 0.76),
   );
 }
 
@@ -138,6 +139,7 @@ export default function Studio() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<PhotoDraft[]>([]);
+  const compressionJobs = useRef(new Map<string, Promise<Blob>>());
 
   const refresh = useCallback(async () => {
     const nextSession = await api<Session>("/api/session");
@@ -163,7 +165,7 @@ export default function Studio() {
     try {
       for (let index = 0; index < drafts.length; index += 1) {
         const draft = drafts[index];
-        const compressed = await compressImage(draft.file);
+        const compressed = await (compressionJobs.current.get(draft.id) ?? compressImage(draft.file));
         const body = new FormData();
         body.append("photo", compressed, `${crypto.randomUUID()}.webp`);
         body.append("title", draft.title || draft.file.name.replace(/\.[^.]+$/, ""));
@@ -171,6 +173,7 @@ export default function Studio() {
         body.append("date", draft.date);
         body.append("location", draft.location);
         await api<StudioPhoto>("/api/photos", { method: "POST", body });
+        compressionJobs.current.delete(draft.id);
         setMessage(`已上传 ${index + 1} / ${drafts.length}`);
       }
       drafts.forEach((draft) => URL.revokeObjectURL(draft.preview));
@@ -186,6 +189,11 @@ export default function Studio() {
         title: file.name.replace(/\.[^.]+$/, ""), description: "", date: "", location: "",
       }));
     setDrafts((current) => [...current, ...nextDrafts]);
+    for (const draft of nextDrafts) {
+      const job = compressionQueue.then(() => compressImage(draft.file));
+      compressionQueue = job.then(() => undefined, () => undefined);
+      compressionJobs.current.set(draft.id, job);
+    }
     await Promise.all(nextDrafts.map(async (draft) => {
       const metadata = await readPhotoMetadata(draft.file);
       const location = metadata.location ? await reverseGeocode(metadata.location) : "";
@@ -217,6 +225,7 @@ export default function Studio() {
     setDrafts((current) => {
       const removed = current.find((draft) => draft.id === id);
       if (removed) URL.revokeObjectURL(removed.preview);
+      compressionJobs.current.delete(id);
       return current.filter((draft) => draft.id !== id);
     });
   };

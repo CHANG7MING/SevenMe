@@ -85,6 +85,10 @@ const photos: Photo[] = cropFocus.flatMap((focus, seriesIndex) =>
 const initialCount = 16;
 const batchSize = 12;
 
+function formatPhotoDate(value: string) {
+  return value.includes("T") ? value.replace("T", " ").replaceAll("-", ".") : value;
+}
+
 function PhotoLightbox({ photos, index, onClose, onChange }: { photos: Photo[]; index: number; onClose: () => void; onChange: (index: number) => void }) {
   const photo = photos[index];
   const stageRef = useRef<HTMLDivElement>(null);
@@ -181,7 +185,7 @@ function PhotoLightbox({ photos, index, onClose, onChange }: { photos: Photo[]; 
         </div>
         <aside className="photo-lightbox-info">
           <h3>{photo.alt}</h3><p>{photo.description || "暂无"}</p>
-          <div><span>{photo.date}</span><span>{photo.location}</span></div>
+          <div><span>{formatPhotoDate(photo.date)}</span><span>{photo.location}</span></div>
         </aside>
       </div>
       <div className="photo-lightbox-toolbar">
@@ -309,7 +313,7 @@ export default function PhotographyMasonry() {
                 <div className="masonry-photo-info">
                   <p>{data.description || "暂无"}</p>
                   <div>
-                    <span>{data.date}</span>
+                    <span>{formatPhotoDate(data.date)}</span>
                     <span>{data.location}</span>
                   </div>
                 </div>

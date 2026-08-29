@@ -10,7 +10,7 @@ export type Chapter = {
   note: string;
   items: string[];
   detailIntro: string;
-  details: Array<[string, string, string, string?]>;
+  details: Array<[string, string, string, string?, string?]>;
 };
 
 export const chapters: Chapter[] = [
@@ -42,10 +42,10 @@ export const chapters: Chapter[] = [
     items: ["Write · SevenWriter", "Design · SevenDesign", "Visualize · SevenVisual", "Process · SevenCompress"],
     detailIntro: "把设计、媒体处理、视觉表达与中文写作的方法整理成公开、可安装、可持续迭代的 Agent Skills。",
     details: [
-      ["WRITE", "SevenWriter", "从内容契约、场景写作到独立复审，完成中文写作、改写、诊断与质量控制。", "https://github.com/CHANG7MING/SevenWriter"],
-      ["DESIGN", "SevenDesign", "覆盖设计原则、页面预设、组件选型、动效规则，以及代码与视觉复审的产品设计 Skill。", "https://github.com/CHANG7MING/SevenDesign"],
-      ["VISUALIZE", "SevenVisual", "用锁定角色、漫画墨线与空间规则生成风格一致、关系正确的解释性视觉。", "https://github.com/CHANG7MING/SevenVisual"],
-      ["PROCESS", "SevenCompress", "检查媒体参数并在质量、格式和目标体积之间取舍，压缩后继续验证实际结果。", "https://github.com/CHANG7MING/SevenCompress"],
+      ["WRITE", "SevenWriter", "从内容契约、场景写作到独立复审，完成中文写作、改写、诊断与质量控制。", "https://github.com/CHANG7MING/SevenWriter", "https://raw.githubusercontent.com/CHANG7MING/SevenWriter/main/assets/readme/hero.svg"],
+      ["DESIGN", "SevenDesign", "覆盖设计原则、页面预设、组件选型、动效规则，以及代码与视觉复审的产品设计 Skill。", "https://github.com/CHANG7MING/SevenDesign", "https://raw.githubusercontent.com/CHANG7MING/SevenDesign/main/assets/readme/hero.svg"],
+      ["VISUALIZE", "SevenVisual", "用锁定角色、漫画墨线与空间规则生成风格一致、关系正确的解释性视觉。", "https://github.com/CHANG7MING/SevenVisual", "https://raw.githubusercontent.com/CHANG7MING/SevenVisual/main/assets/readme/hero.svg"],
+      ["PROCESS", "SevenCompress", "检查媒体参数并在质量、格式和目标体积之间取舍，压缩后继续验证实际结果。", "https://github.com/CHANG7MING/SevenCompress", "https://raw.githubusercontent.com/CHANG7MING/SevenCompress/main/assets/readme/hero.svg"],
     ],
   },
   {

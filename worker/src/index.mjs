@@ -71,7 +71,7 @@ async function uploadPhoto(request, env) {
   if (file.size > 8 * 1024 * 1024) return json({ error: "压缩后的图片不能超过 8 MB" }, 413);
   const id = crypto.randomUUID();
   const key = `photos/${new Date().toISOString().slice(0, 7)}/${id}.webp`;
-  await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: "image/webp", cacheControl: "public, max-age=31536000, immutable" } });
+  await env.MEDIA.put(key, await file.arrayBuffer(), { metadata: { contentType: "image/webp" } });
   const value = await content(env);
   const photo = {
     id,
@@ -109,7 +109,7 @@ export default {
       else if (url.pathname === "/auth/callback") response = await githubCallback(url, env);
       else if (url.pathname === "/api/session") { const current = await session(request, env); response = json(current ? { authenticated: true, ...current } : { authenticated: false }); }
       else if (url.pathname === "/api/content") { const value = await content(env); response = json({ photos: value.photos.filter((item) => item.visible), articles: value.articles.filter((item) => item.visible) }); }
-      else if (url.pathname.startsWith("/media/") && request.method === "GET") { const object = await env.MEDIA.get(url.pathname.slice(7)); if (!object) response = new Response("Not found", { status: 404 }); else response = new Response(object.body, { headers: { "content-type": object.httpMetadata?.contentType ?? "image/webp", "cache-control": "public, max-age=31536000, immutable" } }); }
+      else if (url.pathname.startsWith("/media/") && request.method === "GET") { const object = await env.MEDIA.getWithMetadata(url.pathname.slice(7), { type: "arrayBuffer" }); if (!object.value) response = new Response("Not found", { status: 404 }); else response = new Response(object.value, { headers: { "content-type": object.metadata?.contentType ?? "image/webp", "cache-control": "public, max-age=31536000, immutable" } }); }
       else {
         const current = await session(request, env); if (!current) response = json({ error: "请先登录" }, 401);
         else if (url.pathname === "/api/manage/content") response = json(await content(env));

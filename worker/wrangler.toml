@@ -15,6 +15,6 @@ id = "REPLACE_WITH_CONTENT_KV_ID"
 binding = "SESSIONS"
 id = "REPLACE_WITH_SESSIONS_KV_ID"
 
-[[r2_buckets]]
+[[kv_namespaces]]
 binding = "MEDIA"
-bucket_name = "sevenme-media"
+id = "REPLACE_WITH_MEDIA_KV_ID"

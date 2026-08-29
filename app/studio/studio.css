@@ -40,6 +40,9 @@ body:has(.studio-login)::before, body:has(.studio-login)::after { display:none; 
 .studio-form h2 { margin:0 0 6px; }
 .studio-form label { display:grid; min-width:0; gap:7px; color:var(--studio-muted); font-size:13px; }
 .studio-form input,.studio-form textarea { box-sizing:border-box; width:100%; min-width:0; max-width:100%; padding:12px; border:1px solid var(--studio-line); border-radius:9px; background:var(--studio-bg); color:var(--studio-text); font-family:inherit; font-size:16px; }
+.studio-time-input { display:grid; min-width:0; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+.studio-time-input button { min-width:58px; padding:0 12px; border:1px solid var(--studio-line); border-radius:9px; background:var(--studio-card); color:var(--studio-text); font:inherit; }
+.studio-time-input button:disabled { cursor:not-allowed; opacity:.42; }
 .studio-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .studio-list { display:grid; gap:12px; }
 .studio-list article { display:grid; grid-template-columns:140px 1fr auto; gap:18px; align-items:center; padding:14px; }

@@ -14,6 +14,19 @@ type PhotoDraft = { id: string; file: File; preview: string; title: string; desc
 let geocodeQueue: Promise<void> = Promise.resolve();
 let lastGeocodeAt = 0;
 
+function formatAddress(address: Record<string, string>) {
+  const parts = [
+    address.country,
+    address.state || address.province || address.region,
+    address.city || address.municipality || address.town || address.county || address.village,
+    address.city_district || address.district || address.borough || address.suburb,
+    address.neighbourhood,
+    address.road || address.pedestrian || address.residential,
+    address.house_number,
+  ].filter((value, index, values): value is string => Boolean(value) && values.indexOf(value) === index);
+  return parts.join(" · ");
+}
+
 function reverseGeocode(coordinates: string) {
   const [latitude, longitude] = coordinates.split(",").map((value) => value.trim());
   if (!latitude || !longitude) return Promise.resolve("");
@@ -22,11 +35,12 @@ function reverseGeocode(coordinates: string) {
     const delay = Math.max(0, 1100 - (Date.now() - lastGeocodeAt));
     if (delay) await new Promise((resolve) => window.setTimeout(resolve, delay));
     lastGeocodeAt = Date.now();
-    const params = new URLSearchParams({ lat: latitude, lon: longitude, format: "jsonv2", zoom: "18", "accept-language": "zh-CN" });
+    const params = new URLSearchParams({ lat: latitude, lon: longitude, format: "jsonv2", zoom: "18", addressdetails: "1", "accept-language": "zh-CN" });
     const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params}`);
     if (!response.ok) return;
-    const value = await response.json() as { display_name?: string };
-    if (value.display_name) result = value.display_name;
+    const value = await response.json() as { address?: Record<string, string> };
+    const formatted = value.address ? formatAddress(value.address) : "";
+    if (formatted) result = formatted;
   });
   geocodeQueue = lookup.catch(() => undefined);
   return lookup.then(() => result).catch(() => coordinates);
@@ -170,6 +184,14 @@ export default function Studio() {
     }));
   };
 
+  const updateDraftTime = (id: string, value: string) => {
+    setDrafts((current) => current.map((draft) => {
+      if (draft.id !== id) return draft;
+      const currentDate = draft.date.split("T")[0] ?? "";
+      return { ...draft, date: currentDate ? `${currentDate}${value ? `T${value}` : ""}` : "" };
+    }));
+  };
+
   const removeDraft = (id: string) => {
     setDrafts((current) => {
       const removed = current.find((draft) => draft.id === id);
@@ -202,7 +224,7 @@ export default function Studio() {
       <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}
-      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label className="studio-title-field">标题<input value={draft.title} placeholder="请输入照片标题" onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDate(draft.id, event.target.value)} /></label><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点（© OpenStreetMap）<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<button disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
+      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label className="studio-title-field">标题<input value={draft.title} placeholder="请输入照片标题" onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDate(draft.id, event.target.value)} /></label><label>具体时间<span className="studio-time-input"><input type="time" step="60" value={draft.date.split("T")[1] ?? ""} onChange={(event) => updateDraftTime(draft.id, event.target.value)} /><button type="button" disabled={!draft.date.includes("T")} onClick={() => updateDraftTime(draft.id, "")}>清除</button></span></label><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点（© OpenStreetMap）<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<button disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
       : <section className="studio-section"><form onSubmit={saveArticle} className="studio-form"><h2>新文章</h2><label>标题<input name="title" required /></label><label>摘要<textarea name="summary" rows={3} /></label><label>日期<input name="date" type="date" /></label><label>正文（Markdown）<textarea name="body" rows={14} required /></label><button disabled={busy}>保存文章</button></form><div className="studio-list">{content.articles.map((article) => <article key={article.id}><div><small>{article.date}</small><h3>{article.title}</h3><p>{article.summary}</p></div><button onClick={() => toggle("articles", article.id, !article.visible)}>{article.visible ? "隐藏" : "显示"}</button></article>)}</div></section>}
     </main>
   );

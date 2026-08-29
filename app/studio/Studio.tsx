@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { StudioArticle, StudioContent, StudioPhoto } from "@/lib/studioTypes";
 import { useTheme } from "@/hooks/useTheme";
+import { readPhotoMetadata } from "@/lib/photoMetadata";
 
 const apiBase = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.chang7an.workers.dev";
 
@@ -103,19 +104,30 @@ export default function Studio() {
     finally { setBusy(false); }
   };
 
-  const selectPhotos = (files: FileList | null) => {
+  const selectPhotos = async (files: FileList | null) => {
     if (!files?.length) return;
-    setDrafts((current) => [
-      ...current,
-      ...Array.from(files).map((file) => ({
+    const nextDrafts = await Promise.all(Array.from(files).map(async (file) => {
+      const metadata = await readPhotoMetadata(file);
+      return {
         id: crypto.randomUUID(), file, preview: URL.createObjectURL(file),
-        title: file.name.replace(/\.[^.]+$/, ""), description: "", date: "", location: "",
-      })),
-    ]);
+        title: file.name.replace(/\.[^.]+$/, ""), description: "", date: metadata.date, location: metadata.location,
+      };
+    }));
+    setDrafts((current) => [...current, ...nextDrafts]);
   };
 
   const updateDraft = (id: string, field: keyof Pick<PhotoDraft, "title" | "description" | "date" | "location">, value: string) => {
     setDrafts((current) => current.map((draft) => draft.id === id ? { ...draft, [field]: value } : draft));
+  };
+
+  const updateDraftDatePart = (id: string, part: "date" | "time", value: string) => {
+    setDrafts((current) => current.map((draft) => {
+      if (draft.id !== id) return draft;
+      const [currentDate = "", currentTime = ""] = draft.date.split("T");
+      const nextDate = part === "date" ? value : currentDate;
+      const nextTime = part === "time" ? value : currentTime;
+      return { ...draft, date: nextDate ? `${nextDate}${nextTime ? `T${nextTime}` : ""}` : "" };
+    }));
   };
 
   const removeDraft = (id: string) => {
@@ -150,7 +162,7 @@ export default function Studio() {
       <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}
-      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><div className="studio-row"><label>标题<input value={draft.title} onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄时间<input type="datetime-local" step="60" value={draft.date} onChange={(event) => updateDraft(draft.id, "date", event.target.value)} /></label></div><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点<input value={draft.location} onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div>}<button disabled={busy || drafts.length === 0}>{busy ? "处理中…" : drafts.length ? `确认并发布 ${drafts.length} 张` : "请先选择照片"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
+      {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label>标题<input value={draft.title} onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><div className="studio-date-row"><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDatePart(draft.id, "date", event.target.value)} /></label><label>具体时间<input type="time" step="60" value={draft.date.split("T")[1] ?? ""} onChange={(event) => updateDraftDatePart(draft.id, "time", event.target.value)} /></label></div><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<button disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button></form><div className="studio-list">{content.photos.map((photo) => <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></article>)}</div></section>
       : <section className="studio-section"><form onSubmit={saveArticle} className="studio-form"><h2>新文章</h2><label>标题<input name="title" required /></label><label>摘要<textarea name="summary" rows={3} /></label><label>日期<input name="date" type="date" /></label><label>正文（Markdown）<textarea name="body" rows={14} required /></label><button disabled={busy}>保存文章</button></form><div className="studio-list">{content.articles.map((article) => <article key={article.id}><div><small>{article.date}</small><h3>{article.title}</h3><p>{article.summary}</p></div><button onClick={() => toggle("articles", article.id, !article.visible)}>{article.visible ? "隐藏" : "显示"}</button></article>)}</div></section>}
     </main>
   );

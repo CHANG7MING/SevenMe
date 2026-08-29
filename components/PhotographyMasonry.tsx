@@ -36,18 +36,7 @@ const batchSize = 12;
 function EmptyPhotography() {
   return (
     <div className="photography-empty">
-      <div className="loading-orbit" aria-hidden="true">
-        {["outer", "middle", "inner"].map((ring) => (
-          <span className={`loading-ring loading-ring-${ring}`} key={ring}>
-            {Array.from({ length: 8 }, (_, index) => (
-              <i key={index} style={{ "--dot-index": index } as CSSProperties} />
-            ))}
-          </span>
-        ))}
-        <span className="loading-avatar-wrap">
-          <img src={`${basePath}/character-head-transparent.png`} alt="" className="loading-avatar" />
-        </span>
-      </div>
+      <img src={`${basePath}/character-head-transparent.png`} alt="" className="photography-empty-illustration" />
       <p>暂无照片</p>
     </div>
   );

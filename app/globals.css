@@ -2020,6 +2020,13 @@ html[data-theme="dark"] .photo-lightbox-toolbar > span { background: rgba(255, 2
   letter-spacing: 0.08em;
 }
 
+.photography-empty-illustration {
+  display: block;
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+}
+
 .gallery-load-more i {
   width: 5px;
   height: 5px;

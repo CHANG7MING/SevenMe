@@ -128,17 +128,17 @@ export default function DetailDrawer({
               {renderedChapter.details.map(([meta, title, description, href, hero]) =>
                 href ? (
                   <a className="detail-item detail-item-link" href={href} target="_blank" rel="noreferrer" key={meta}>
-                    {hero && (
-                      <span className="detail-item-visual">
-                        <img src={hero} alt={`${title} 项目主视觉`} loading="lazy" decoding="async" />
-                      </span>
-                    )}
                     <span className="detail-item-arrow" aria-hidden="true">↗</span>
                     <span className="detail-item-copy">
                       <small>{meta}</small>
                       <h3>{title}</h3>
                       <p>{description}</p>
                     </span>
+                    {hero && (
+                      <span className="detail-item-visual">
+                        <img src={hero} alt={`${title} 项目插画`} loading="lazy" decoding="async" />
+                      </span>
+                    )}
                   </a>
                 ) : (
                   <article className="detail-item" key={meta}>

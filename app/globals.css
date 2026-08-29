@@ -1267,8 +1267,6 @@ html[data-theme="dark"] .hero::before {
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border-top: 1px solid var(--border-subtle);
-  background: #f3efe5;
 }
 
 .detail-item-visual img {

@@ -1820,6 +1820,7 @@ html[data-theme="dark"] .photo-lightbox-mask {
 .photo-lightbox-info > div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   margin-top: 24px;
   padding-top: 14px;

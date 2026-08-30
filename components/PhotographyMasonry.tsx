@@ -14,6 +14,7 @@ import {
 } from "@ant-design/icons";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import type { StudioContent } from "@/lib/studioTypes";
+import { formatPhotoLocation } from "@/lib/photoLocation";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -282,7 +283,7 @@ export default function PhotographyMasonry() {
                   <p>{data.description || "暂无"}</p>
                   <div>
                     <span>{formatPhotoDate(data.date)}</span>
-                    <span>{data.location}</span>
+                    <span>{formatPhotoLocation(data.location)}</span>
                   </div>
                 </div>
               </div>

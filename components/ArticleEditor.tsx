@@ -12,6 +12,7 @@ import {
   BoldOutlined,
   CodeOutlined,
   CommentOutlined,
+  DeleteOutlined,
   FontColorsOutlined,
   ItalicOutlined,
   LinkOutlined,
@@ -20,6 +21,7 @@ import {
   PaperClipOutlined,
   PictureOutlined,
   PlusCircleOutlined,
+  PlusOutlined,
   RedoOutlined,
   StrikethroughOutlined,
   UnderlineOutlined,
@@ -31,6 +33,7 @@ import {
   SmileOutlined,
 } from "@ant-design/icons";
 import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { createPortal } from "react-dom";
 
 type OutlineItem = { level: number; text: string; position: number };
 type Palette = "text" | "highlight" | null;
@@ -72,10 +75,14 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
   const [outline, setOutline] = useState<OutlineItem[]>([]);
   const [insertOpen, setInsertOpen] = useState(false);
   const [palette, setPalette] = useState<Palette>(null);
+  const [palettePosition, setPalettePosition] = useState({ left: 0, top: 0 });
   const [emojiOpen, setEmojiOpen] = useState(false);
+  const [tablePickerOpen, setTablePickerOpen] = useState(false);
+  const [tableHover, setTableHover] = useState({ rows: 3, cols: 3 });
+  const [tableActive, setTableActive] = useState(false);
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } }), Image, Highlight.configure({ multicolor: true }), TextStyleKit, TableKit, Placeholder.configure({ placeholder: ({ node }) => node.type.name === "heading" && node.attrs.level === 1 ? "请输入标题" : "请输入正文…" }), TitleEnterBehavior],
+    extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } }), Image, Highlight.configure({ multicolor: true }), TextStyleKit, TableKit.configure({ table: { resizable: true, lastColumnResizable: true } }), Placeholder.configure({ placeholder: ({ node }) => node.type.name === "heading" && node.attrs.level === 1 ? "请输入标题" : "请输入正文…" }), TitleEnterBehavior],
     content,
     editorProps: { attributes: { class: "studio-tiptap-content" } },
     onCreate: ({ editor: current }) => updateOutline(setOutline, current),
@@ -88,6 +95,7 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
       titleNode?.remove();
       onContentChange(title, container.innerHTML, container.textContent?.trim() ?? "");
     },
+    onSelectionUpdate: ({ editor: current }) => setTableActive(current.isActive("table")),
   });
 
   const setLink = () => {
@@ -97,6 +105,14 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
     if (href === null) return;
     if (!href.trim()) editor.chain().focus().unsetLink().run();
     else editor.chain().focus().extendMarkRange("link").setLink({ href: href.trim() }).run();
+  };
+
+  const togglePalette = (next: Exclude<Palette, null>, target: HTMLButtonElement) => {
+    setInsertOpen(false); setEmojiOpen(false);
+    if (palette === next) { setPalette(null); return; }
+    const rect = target.getBoundingClientRect();
+    setPalettePosition({ left: Math.max(10, Math.min(rect.left, window.innerWidth - 210)), top: rect.bottom + 8 });
+    setPalette(next);
   };
 
   const insertImage = () => {
@@ -138,12 +154,10 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
         {button("删除线", Boolean(editor?.isActive("strike")), () => editor?.chain().focus().toggleStrike().run(), <StrikethroughOutlined />)}
         {button("下划线", Boolean(editor?.isActive("underline")), () => editor?.chain().focus().toggleUnderline().run(), <UnderlineOutlined />)}
         <div className="studio-color-control">
-          <button type="button" className={palette === "text" ? "is-active" : ""} aria-label="字体颜色" title="字体颜色" onClick={() => { setInsertOpen(false); setEmojiOpen(false); setPalette((value) => value === "text" ? null : "text"); }}><FontColorsOutlined /></button>
-          {palette === "text" && <div className="studio-color-palette"><strong>字体颜色</strong><div>{textColors.map((color) => <button type="button" key={color} aria-label={`字体颜色 ${color}`} style={{ backgroundColor: color }} onClick={() => { editor?.chain().focus().setColor(color).run(); setPalette(null); }} />)}</div><button type="button" onClick={() => { editor?.chain().focus().unsetColor().run(); setPalette(null); }}>清除字体颜色</button></div>}
+          <button type="button" className={palette === "text" ? "is-active" : ""} aria-label="字体颜色" title="字体颜色" onClick={(event) => togglePalette("text", event.currentTarget)}><FontColorsOutlined /></button>
         </div>
         <div className="studio-color-control">
-          <button type="button" className={palette === "highlight" ? "is-active" : ""} aria-label="高亮颜色" title="高亮颜色" onClick={() => { setInsertOpen(false); setEmojiOpen(false); setPalette((value) => value === "highlight" ? null : "highlight"); }}><HighlightOutlined /></button>
-          {palette === "highlight" && <div className="studio-color-palette"><strong>高亮颜色</strong><div>{highlightColors.map((color) => <button type="button" key={color} aria-label={`高亮颜色 ${color}`} style={{ backgroundColor: color }} onClick={() => { editor?.chain().focus().setHighlight({ color }).run(); setPalette(null); }} />)}</div><button type="button" onClick={() => { editor?.chain().focus().unsetHighlight().run(); setPalette(null); }}>清除高亮</button></div>}
+          <button type="button" className={palette === "highlight" ? "is-active" : ""} aria-label="高亮颜色" title="高亮颜色" onClick={(event) => togglePalette("highlight", event.currentTarget)}><HighlightOutlined /></button>
         </div>
         <span />
         {button("无序列表", Boolean(editor?.isActive("bulletList")), () => editor?.chain().focus().toggleBulletList().run(), <UnorderedListOutlined />)}
@@ -152,12 +166,20 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
         {button("代码块", Boolean(editor?.isActive("codeBlock")), () => editor?.chain().focus().toggleCodeBlock().run(), <CodeOutlined />)}
         {button("分割线", false, () => editor?.chain().focus().setHorizontalRule().run(), <MinusOutlined />)}
         {button("链接", Boolean(editor?.isActive("link")), setLink, <LinkOutlined />)}
+        {tableActive && <div className="studio-table-controls" aria-label="表格操作">
+          <button type="button" title="在下方增加一行" onClick={() => editor?.chain().focus().addRowAfter().run()}><PlusOutlined /> 行</button>
+          <button type="button" title="删除当前行" onClick={() => editor?.chain().focus().deleteRow().run()}><MinusOutlined /> 行</button>
+          <button type="button" title="在右侧增加一列" onClick={() => editor?.chain().focus().addColumnAfter().run()}><PlusOutlined /> 列</button>
+          <button type="button" title="删除当前列" onClick={() => editor?.chain().focus().deleteColumn().run()}><MinusOutlined /> 列</button>
+          <button type="button" title="删除整个表格" onClick={() => editor?.chain().focus().deleteTable().run()}><DeleteOutlined /></button>
+        </div>}
       </div>
       <div className={`studio-editor-layout ${insertOpen ? "has-insert-panel" : ""}`}>
         {insertOpen && <aside className="studio-insert-panel">
           <header><strong>插入</strong><button type="button" onClick={() => setInsertOpen(false)}>关闭</button></header>
           <button type="button" onClick={insertImage}><PictureOutlined /><span><b>图片</b><small>通过图片链接插入</small></span></button>
-          <button type="button" onClick={() => { editor?.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(); setInsertOpen(false); }}><TableOutlined /><span><b>表格</b><small>插入 3 × 3 表格</small></span></button>
+          <button type="button" onClick={() => setTablePickerOpen((value) => !value)}><TableOutlined /><span><b>表格</b><small>选择需要的行列数</small></span></button>
+          {tablePickerOpen && <div className="studio-table-picker"><strong>{tableHover.rows} × {tableHover.cols} 表格</strong><div>{Array.from({ length: 64 }, (_, index) => { const row = Math.floor(index / 8) + 1; const col = index % 8 + 1; const active = row <= tableHover.rows && col <= tableHover.cols; return <button type="button" className={active ? "is-active" : ""} aria-label={`${row} 行 ${col} 列`} key={`${row}-${col}`} onMouseEnter={() => setTableHover({ rows: row, cols: col })} onFocus={() => setTableHover({ rows: row, cols: col })} onClick={() => { editor?.chain().focus().insertTable({ rows: row, cols: col, withHeaderRow: true }).run(); setTablePickerOpen(false); setInsertOpen(false); }} />; })}</div></div>}
           <button type="button" onClick={() => insertLinkedText("attachment")}><PaperClipOutlined /><span><b>附件</b><small>插入附件超链接</small></span></button>
           <button type="button" onClick={() => { editor?.chain().focus().toggleCodeBlock().run(); setInsertOpen(false); }}><CodeOutlined /><span><b>代码块</b><small>插入代码内容</small></span></button>
           <button type="button" onClick={() => { setPalette(null); setEmojiOpen((value) => !value); }}><SmileOutlined /><span><b>表情</b><small>从 Emoji 面板选择</small></span></button>
@@ -172,6 +194,14 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
           {outline.length ? outline.map((item, index) => <button type="button" key={`${item.position}-${index}`} style={{ paddingLeft: 10 + (item.level - 1) * 14 }} onClick={() => editor?.chain().focus().setTextSelection(item.position + 1).run()}>{item.text}</button>) : <p>添加标题后自动生成</p>}
         </aside>
       </div>
+      {palette && typeof document !== "undefined" && createPortal(
+        <div className="studio-color-palette" style={{ left: palettePosition.left, top: palettePosition.top }} role="dialog" aria-label={palette === "text" ? "字体颜色面板" : "高亮颜色面板"}>
+          <strong>{palette === "text" ? "字体颜色" : "高亮颜色"}</strong>
+          <div>{(palette === "text" ? textColors : highlightColors).map((color) => <button type="button" key={color} aria-label={`${palette === "text" ? "字体" : "高亮"}颜色 ${color}`} style={{ backgroundColor: color }} onClick={() => { if (palette === "text") editor?.chain().focus().setColor(color).run(); else editor?.chain().focus().setHighlight({ color }).run(); setPalette(null); }} />)}</div>
+          <button type="button" onClick={() => { if (palette === "text") editor?.chain().focus().unsetColor().run(); else editor?.chain().focus().unsetHighlight().run(); setPalette(null); }}>{palette === "text" ? "清除字体颜色" : "清除高亮"}</button>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }

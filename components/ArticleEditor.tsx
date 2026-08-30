@@ -6,7 +6,7 @@ import Image from "@tiptap/extension-image";
 import Highlight from "@tiptap/extension-highlight";
 import { TableKit } from "@tiptap/extension-table";
 import Placeholder from "@tiptap/extension-placeholder";
-import { Extension } from "@tiptap/core";
+import { Extension, type Editor } from "@tiptap/core";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import {
   BoldOutlined,
@@ -71,6 +71,52 @@ function updateOutline(setter: Dispatch<SetStateAction<OutlineItem[]>>, editor: 
   setter((current) => current.length === next.length && current.every((item, index) => item.level === next[index].level && item.text === next[index].text && item.position === next[index].position) ? current : next);
 }
 
+function syncTableChrome(editor: Editor) {
+  const root = editor.view.dom as HTMLElement;
+  root.querySelectorAll(".studio-table-inline-controls,.studio-table-edge-add").forEach((node) => node.remove());
+  root.querySelectorAll(".tableWrapper.has-table-chrome").forEach((node) => node.classList.remove("has-table-chrome"));
+  const selectionNode = editor.view.domAtPos(editor.state.selection.from).node;
+  const selectionElement = selectionNode instanceof HTMLElement ? selectionNode : selectionNode.parentElement;
+  const table = selectionElement?.closest("table");
+  const wrapper = table?.closest(".tableWrapper") as HTMLElement | null;
+  if (!table || !wrapper) return;
+  wrapper.classList.add("has-table-chrome");
+  const wrapperRect = wrapper.getBoundingClientRect();
+  const headers = Array.from(table.querySelectorAll("thead th")) as HTMLElement[];
+  headers.forEach((header) => {
+    const headerRect = header.getBoundingClientRect();
+    const position = editor.view.posAtDOM(header, 0) + 1;
+    const controls = document.createElement("div");
+    controls.className = "studio-table-inline-controls";
+    controls.contentEditable = "false";
+    controls.style.left = `${headerRect.left - wrapperRect.left}px`;
+    controls.style.width = `${headerRect.width}px`;
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.textContent = "−"; remove.title = "删除这一列";
+    const add = document.createElement("button");
+    add.type = "button"; add.textContent = "+"; add.title = "在右侧增加一列";
+    const run = (command: "remove" | "add") => {
+      editor.chain().focus().setTextSelection(position)[command === "add" ? "addColumnAfter" : "deleteColumn"]().run();
+      requestAnimationFrame(() => syncTableChrome(editor));
+    };
+    remove.addEventListener("mousedown", (event) => event.preventDefault());
+    add.addEventListener("mousedown", (event) => event.preventDefault());
+    remove.addEventListener("click", () => run("remove"));
+    add.addEventListener("click", () => run("add"));
+    controls.append(remove, add); wrapper.append(controls);
+  });
+  const lastHeader = headers.at(-1);
+  if (lastHeader) {
+    const position = editor.view.posAtDOM(lastHeader, 0) + 1;
+    const edgeAdd = document.createElement("button");
+    edgeAdd.type = "button"; edgeAdd.className = "studio-table-edge-add"; edgeAdd.contentEditable = "false";
+    edgeAdd.textContent = "+"; edgeAdd.title = "在表格末尾增加一列";
+    edgeAdd.addEventListener("mousedown", (event) => event.preventDefault());
+    edgeAdd.addEventListener("click", () => { editor.chain().focus().setTextSelection(position).addColumnAfter().run(); requestAnimationFrame(() => syncTableChrome(editor)); });
+    wrapper.append(edgeAdd);
+  }
+}
+
 export default function ArticleEditor({ content, onContentChange }: ArticleEditorProps) {
   const [outline, setOutline] = useState<OutlineItem[]>([]);
   const [insertOpen, setInsertOpen] = useState(false);
@@ -85,7 +131,7 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
     extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } }), Image, Highlight.configure({ multicolor: true }), TextStyleKit, TableKit.configure({ table: { resizable: true, lastColumnResizable: true } }), Placeholder.configure({ placeholder: ({ node }) => node.type.name === "heading" && node.attrs.level === 1 ? "请输入标题" : "请输入正文…" }), TitleEnterBehavior],
     content,
     editorProps: { attributes: { class: "studio-tiptap-content" } },
-    onCreate: ({ editor: current }) => updateOutline(setOutline, current),
+    onCreate: ({ editor: current }) => { updateOutline(setOutline, current); requestAnimationFrame(() => syncTableChrome(current)); },
     onUpdate: ({ editor: current }) => {
       updateOutline(setOutline, current);
       const container = document.createElement("div");
@@ -94,8 +140,9 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
       const title = titleNode?.textContent?.trim() ?? "";
       titleNode?.remove();
       onContentChange(title, container.innerHTML, container.textContent?.trim() ?? "");
+      requestAnimationFrame(() => syncTableChrome(current));
     },
-    onSelectionUpdate: ({ editor: current }) => setTableActive(current.isActive("table")),
+    onSelectionUpdate: ({ editor: current }) => { setTableActive(current.isActive("table")); requestAnimationFrame(() => syncTableChrome(current)); },
   });
 
   const setLink = () => {
@@ -166,12 +213,10 @@ export default function ArticleEditor({ content, onContentChange }: ArticleEdito
         {button("代码块", Boolean(editor?.isActive("codeBlock")), () => editor?.chain().focus().toggleCodeBlock().run(), <CodeOutlined />)}
         {button("分割线", false, () => editor?.chain().focus().setHorizontalRule().run(), <MinusOutlined />)}
         {button("链接", Boolean(editor?.isActive("link")), setLink, <LinkOutlined />)}
-        {tableActive && <div className="studio-table-controls" aria-label="表格操作">
-          <button type="button" title="在下方增加一行" onClick={() => editor?.chain().focus().addRowAfter().run()}><PlusOutlined /> 行</button>
-          <button type="button" title="删除当前行" onClick={() => editor?.chain().focus().deleteRow().run()}><MinusOutlined /> 行</button>
-          <button type="button" title="在右侧增加一列" onClick={() => editor?.chain().focus().addColumnAfter().run()}><PlusOutlined /> 列</button>
-          <button type="button" title="删除当前列" onClick={() => editor?.chain().focus().deleteColumn().run()}><MinusOutlined /> 列</button>
-          <button type="button" title="删除整个表格" onClick={() => editor?.chain().focus().deleteTable().run()}><DeleteOutlined /></button>
+        {tableActive && <div className="studio-table-controls" aria-label="表格操作" onMouseDown={(event) => event.preventDefault()}>
+          <button type="button" title="在下方增加一行" onClick={() => editor?.commands.addRowAfter()}><PlusOutlined /> 行</button>
+          <button type="button" title="删除当前行" onClick={() => editor?.commands.deleteRow()}><MinusOutlined /> 行</button>
+          <button type="button" title="删除整个表格" aria-label="删除整个表格" onClick={() => editor?.commands.deleteTable()}><DeleteOutlined /></button>
         </div>}
       </div>
       <div className={`studio-editor-layout ${insertOpen ? "has-insert-panel" : ""}`}>

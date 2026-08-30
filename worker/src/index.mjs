@@ -94,9 +94,17 @@ async function createArticle(request, env) {
   const value = await content(env); value.articles.unshift(article); await saveContent(env, value); return json(article, 201);
 }
 
-async function toggleItem(request, env, kind, id) {
+async function updateItem(request, env, kind, id) {
   const input = await request.json(); const value = await content(env); const item = value[kind].find((entry) => entry.id === id);
-  if (!item) return json({ error: "内容不存在" }, 404); item.visible = Boolean(input.visible); item.updatedAt = new Date().toISOString(); await saveContent(env, value); return json(item);
+  if (!item) return json({ error: "内容不存在" }, 404);
+  const editableFields = kind === "photos"
+    ? ["title", "description", "date", "location", "visible"]
+    : ["title", "summary", "body", "date", "visible"];
+  for (const field of editableFields) {
+    if (!(field in input)) continue;
+    item[field] = field === "visible" ? Boolean(input[field]) : String(input[field] ?? "");
+  }
+  item.updatedAt = new Date().toISOString(); await saveContent(env, value); return json(item);
 }
 
 export default {
@@ -115,7 +123,7 @@ export default {
         else if (url.pathname === "/api/manage/content") response = json(await content(env));
         else if (url.pathname === "/api/photos" && request.method === "POST") response = await uploadPhoto(request, env);
         else if (url.pathname === "/api/articles" && request.method === "POST") response = await createArticle(request, env);
-        else { const match = url.pathname.match(/^\/api\/(photos|articles)\/([^/]+)$/); response = match && request.method === "PATCH" ? await toggleItem(request, env, match[1], match[2]) : json({ error: "Not found" }, 404); }
+        else { const match = url.pathname.match(/^\/api\/(photos|articles)\/([^/]+)$/); response = match && request.method === "PATCH" ? await updateItem(request, env, match[1], match[2]) : json({ error: "Not found" }, 404); }
       }
       const next = new Headers(response.headers); Object.entries(headers).forEach(([key, value]) => next.set(key, value)); return new Response(response.body, { status: response.status, headers: next });
     } catch (error) { return json({ error: error instanceof Error ? error.message : "服务器错误" }, 500, headers); }

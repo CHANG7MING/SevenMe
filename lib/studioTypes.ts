@@ -11,6 +11,7 @@ export type StudioPhoto = {
   longitude?: number | null;
   visible: boolean;
   createdAt: string;
+  updatedAt?: string;
 };
 
 export type StudioArticle = {

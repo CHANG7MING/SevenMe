@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import type { StudioContent } from "@/lib/studioTypes";
 import { formatPhotoLocation } from "@/lib/photoLocation";
+import { comparePhotoDisplayDateDescending } from "@/lib/photoSorting";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -175,11 +176,12 @@ export default function PhotographyMasonry() {
 
   useEffect(() => {
     const endpoint = process.env.NEXT_PUBLIC_STUDIO_API ?? "https://sevenme-studio.chang7an.workers.dev";
-    fetch(`${endpoint}/api/content`)
+    fetch(`${endpoint}/api/content`, { cache: "no-store" })
       .then((response) => response.ok ? response.json() as Promise<StudioContent> : Promise.reject(new Error("摄影内容读取失败")))
       .then((value) => {
         if (!value.photos.length) return;
-        setRenderedPhotos(value.photos.map((photo, index) => ({
+        const sortedPhotos = [...value.photos].sort(comparePhotoDisplayDateDescending);
+        setRenderedPhotos(sortedPhotos.map((photo, index) => ({
           key: index,
           src: photo.imageUrl,
           ratio: photo.width && photo.height ? photo.width / photo.height : 1,

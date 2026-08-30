@@ -5,10 +5,14 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Highlight from "@tiptap/extension-highlight";
 import { TableKit } from "@tiptap/extension-table";
+import Placeholder from "@tiptap/extension-placeholder";
+import { Extension } from "@tiptap/core";
+import { TextStyleKit } from "@tiptap/extension-text-style";
 import {
   BoldOutlined,
   CodeOutlined,
   CommentOutlined,
+  FontColorsOutlined,
   ItalicOutlined,
   LinkOutlined,
   MinusOutlined,
@@ -26,16 +30,30 @@ import {
   HighlightOutlined,
   SmileOutlined,
 } from "@ant-design/icons";
-import { useState, type ReactNode } from "react";
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 
 type OutlineItem = { level: number; text: string; position: number };
+type Palette = "text" | "highlight" | null;
+
+const textColors = ["#171719", "#d4380d", "#d46b08", "#d4b106", "#389e0d", "#08979c", "#1677ff", "#531dab", "#c41d7f"];
+const highlightColors = ["#fff1a8", "#ffd8bf", "#ffccc7", "#d9f7be", "#b5f5ec", "#bae0ff", "#d3adf7", "#ffd6e7"];
+const emojis = ["😀", "😄", "😂", "🥹", "😊", "😍", "🤔", "😎", "🥳", "😭", "😡", "👍", "👏", "🙏", "💪", "🎉", "❤️", "🔥", "✨", "✅", "📌", "💡", "🚀", "📷"];
 
 type ArticleEditorProps = {
-  title: string;
   content: string;
-  onTitleChange: (value: string) => void;
-  onContentChange: (html: string, text: string) => void;
+  onContentChange: (title: string, html: string, text: string) => void;
 };
+
+const TitleEnterBehavior = Extension.create({
+  name: "titleEnterBehavior",
+  addKeyboardShortcuts() {
+    return {
+      Enter: () => this.editor.isActive("heading", { level: 1 })
+        ? this.editor.chain().splitBlock().setParagraph().run()
+        : false,
+    };
+  },
+});
 
 function editorOutline(editor: NonNullable<ReturnType<typeof useEditor>>) {
   const items: OutlineItem[] = [];
@@ -45,18 +63,30 @@ function editorOutline(editor: NonNullable<ReturnType<typeof useEditor>>) {
   return items.filter((item) => item.text.trim());
 }
 
-export default function ArticleEditor({ title, content, onTitleChange, onContentChange }: ArticleEditorProps) {
+function updateOutline(setter: Dispatch<SetStateAction<OutlineItem[]>>, editor: NonNullable<ReturnType<typeof useEditor>>) {
+  const next = editorOutline(editor);
+  setter((current) => current.length === next.length && current.every((item, index) => item.level === next[index].level && item.text === next[index].text && item.position === next[index].position) ? current : next);
+}
+
+export default function ArticleEditor({ content, onContentChange }: ArticleEditorProps) {
   const [outline, setOutline] = useState<OutlineItem[]>([]);
   const [insertOpen, setInsertOpen] = useState(false);
+  const [palette, setPalette] = useState<Palette>(null);
+  const [emojiOpen, setEmojiOpen] = useState(false);
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } }), Image, Highlight, TableKit],
+    extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } }), Image, Highlight.configure({ multicolor: true }), TextStyleKit, TableKit, Placeholder.configure({ placeholder: ({ node }) => node.type.name === "heading" && node.attrs.level === 1 ? "请输入标题" : "请输入正文…" }), TitleEnterBehavior],
     content,
     editorProps: { attributes: { class: "studio-tiptap-content" } },
-    onCreate: ({ editor: current }) => setOutline(editorOutline(current)),
+    onCreate: ({ editor: current }) => updateOutline(setOutline, current),
     onUpdate: ({ editor: current }) => {
-      setOutline(editorOutline(current));
-      onContentChange(current.getHTML(), current.getText());
+      updateOutline(setOutline, current);
+      const container = document.createElement("div");
+      container.innerHTML = current.getHTML();
+      const titleNode = container.querySelector(":scope > h1");
+      const title = titleNode?.textContent?.trim() ?? "";
+      titleNode?.remove();
+      onContentChange(title, container.innerHTML, container.textContent?.trim() ?? "");
     },
   });
 
@@ -92,17 +122,7 @@ export default function ArticleEditor({ title, content, onTitleChange, onContent
     <div className="studio-document-editor">
       <div className="studio-editor-toolbar" aria-label="文章格式工具栏">
         <div className="studio-insert-control">
-          <button type="button" className={insertOpen ? "is-active" : ""} aria-label="插入内容" title="插入内容" onClick={() => setInsertOpen((value) => !value)}><PlusCircleOutlined /></button>
-          {insertOpen && <div className="studio-insert-menu">
-            <strong>插入</strong>
-            <button type="button" onClick={insertImage}><PictureOutlined /><span><b>图片</b><small>通过图片链接插入</small></span></button>
-            <button type="button" onClick={() => { editor?.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(); setInsertOpen(false); }}><TableOutlined /><span><b>表格</b><small>插入 3 × 3 表格</small></span></button>
-            <button type="button" onClick={() => insertLinkedText("attachment")}><PaperClipOutlined /><span><b>附件</b><small>插入附件超链接</small></span></button>
-            <button type="button" onClick={() => { editor?.chain().focus().toggleHighlight().run(); setInsertOpen(false); }}><HighlightOutlined /><span><b>高亮</b><small>突出显示选中文字</small></span></button>
-            <button type="button" onClick={() => { editor?.chain().focus().toggleCodeBlock().run(); setInsertOpen(false); }}><CodeOutlined /><span><b>代码块</b><small>插入代码内容</small></span></button>
-            <button type="button" onClick={() => { editor?.chain().focus().insertContent("😀").run(); setInsertOpen(false); }}><SmileOutlined /><span><b>表情</b><small>插入表情符号</small></span></button>
-            <button type="button" onClick={() => insertLinkedText("mention")}><UserAddOutlined /><span><b>提及</b><small>以超链接格式插入</small></span></button>
-          </div>}
+          <button type="button" className={insertOpen ? "is-active" : ""} aria-label="插入内容" title="插入内容" onClick={() => { setPalette(null); setEmojiOpen(false); setInsertOpen((value) => !value); }}><PlusCircleOutlined /></button>
         </div>
         {button("撤销", false, () => editor?.chain().focus().undo().run(), <UndoOutlined />)}
         {button("重做", false, () => editor?.chain().focus().redo().run(), <RedoOutlined />)}
@@ -117,6 +137,14 @@ export default function ArticleEditor({ title, content, onTitleChange, onContent
         {button("斜体", Boolean(editor?.isActive("italic")), () => editor?.chain().focus().toggleItalic().run(), <ItalicOutlined />)}
         {button("删除线", Boolean(editor?.isActive("strike")), () => editor?.chain().focus().toggleStrike().run(), <StrikethroughOutlined />)}
         {button("下划线", Boolean(editor?.isActive("underline")), () => editor?.chain().focus().toggleUnderline().run(), <UnderlineOutlined />)}
+        <div className="studio-color-control">
+          <button type="button" className={palette === "text" ? "is-active" : ""} aria-label="字体颜色" title="字体颜色" onClick={() => { setInsertOpen(false); setEmojiOpen(false); setPalette((value) => value === "text" ? null : "text"); }}><FontColorsOutlined /></button>
+          {palette === "text" && <div className="studio-color-palette"><strong>字体颜色</strong><div>{textColors.map((color) => <button type="button" key={color} aria-label={`字体颜色 ${color}`} style={{ backgroundColor: color }} onClick={() => { editor?.chain().focus().setColor(color).run(); setPalette(null); }} />)}</div><button type="button" onClick={() => { editor?.chain().focus().unsetColor().run(); setPalette(null); }}>清除字体颜色</button></div>}
+        </div>
+        <div className="studio-color-control">
+          <button type="button" className={palette === "highlight" ? "is-active" : ""} aria-label="高亮颜色" title="高亮颜色" onClick={() => { setInsertOpen(false); setEmojiOpen(false); setPalette((value) => value === "highlight" ? null : "highlight"); }}><HighlightOutlined /></button>
+          {palette === "highlight" && <div className="studio-color-palette"><strong>高亮颜色</strong><div>{highlightColors.map((color) => <button type="button" key={color} aria-label={`高亮颜色 ${color}`} style={{ backgroundColor: color }} onClick={() => { editor?.chain().focus().setHighlight({ color }).run(); setPalette(null); }} />)}</div><button type="button" onClick={() => { editor?.chain().focus().unsetHighlight().run(); setPalette(null); }}>清除高亮</button></div>}
+        </div>
         <span />
         {button("无序列表", Boolean(editor?.isActive("bulletList")), () => editor?.chain().focus().toggleBulletList().run(), <UnorderedListOutlined />)}
         {button("有序列表", Boolean(editor?.isActive("orderedList")), () => editor?.chain().focus().toggleOrderedList().run(), <OrderedListOutlined />)}
@@ -125,9 +153,18 @@ export default function ArticleEditor({ title, content, onTitleChange, onContent
         {button("分割线", false, () => editor?.chain().focus().setHorizontalRule().run(), <MinusOutlined />)}
         {button("链接", Boolean(editor?.isActive("link")), setLink, <LinkOutlined />)}
       </div>
-      <div className="studio-editor-layout">
+      <div className={`studio-editor-layout ${insertOpen ? "has-insert-panel" : ""}`}>
+        {insertOpen && <aside className="studio-insert-panel">
+          <header><strong>插入</strong><button type="button" onClick={() => setInsertOpen(false)}>关闭</button></header>
+          <button type="button" onClick={insertImage}><PictureOutlined /><span><b>图片</b><small>通过图片链接插入</small></span></button>
+          <button type="button" onClick={() => { editor?.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(); setInsertOpen(false); }}><TableOutlined /><span><b>表格</b><small>插入 3 × 3 表格</small></span></button>
+          <button type="button" onClick={() => insertLinkedText("attachment")}><PaperClipOutlined /><span><b>附件</b><small>插入附件超链接</small></span></button>
+          <button type="button" onClick={() => { editor?.chain().focus().toggleCodeBlock().run(); setInsertOpen(false); }}><CodeOutlined /><span><b>代码块</b><small>插入代码内容</small></span></button>
+          <button type="button" onClick={() => { setPalette(null); setEmojiOpen((value) => !value); }}><SmileOutlined /><span><b>表情</b><small>从 Emoji 面板选择</small></span></button>
+          {emojiOpen && <div className="studio-emoji-grid">{emojis.map((emoji) => <button type="button" key={emoji} onClick={() => { editor?.chain().focus().insertContent(emoji).run(); setEmojiOpen(false); setInsertOpen(false); }}>{emoji}</button>)}</div>}
+          <button type="button" onClick={() => insertLinkedText("mention")}><UserAddOutlined /><span><b>提及</b><small>以超链接格式插入</small></span></button>
+        </aside>}
         <main className="studio-editor-page">
-          <input className="studio-editor-title" value={title} placeholder="请输入标题" aria-label="文章标题" onChange={(event) => onTitleChange(event.target.value)} />
           <EditorContent editor={editor} />
         </main>
         <aside className="studio-editor-outline" aria-label="文章大纲">

@@ -12,12 +12,17 @@ type Session = { authenticated: boolean; login?: string };
 type Tab = "photos" | "articles";
 type PhotoDraft = { id: string; file: File; preview: string; title: string; description: string; date: string; location: string };
 type PhotoEditDraft = Pick<StudioPhoto, "id" | "title" | "description" | "date" | "location">;
-type ArticleEditDraft = { id: string; title: string; body: string; plainText: string; date: string };
+type ArticleEditDraft = { id: string; date: string; content: string };
 type PublishProgress = { index: number; total: number; percent: number; stage: "preparing" | "uploading" };
 
 let geocodeQueue: Promise<void> = Promise.resolve();
 let lastGeocodeAt = 0;
 let compressionQueue: Promise<void> = Promise.resolve();
+
+function articleEditorDocument(title = "", body = "") {
+  const safeTitle = title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return `<h1>${safeTitle}</h1>${body || "<p></p>"}`;
+}
 
 const chinaRegions: Record<string, string> = {
   AH: "安徽省", BJ: "北京市", CQ: "重庆市", FJ: "福建省", GS: "甘肃省", GD: "广东省", GX: "广西壮族自治区",
@@ -173,11 +178,9 @@ export default function Studio() {
   const [publishProgress, setPublishProgress] = useState<PublishProgress | null>(null);
   const [photoEdit, setPhotoEdit] = useState<PhotoEditDraft | null>(null);
   const [articleEdit, setArticleEdit] = useState<ArticleEditDraft | null>(null);
-  const [articleTitle, setArticleTitle] = useState("");
-  const [articleBody, setArticleBody] = useState("");
-  const [articlePlainText, setArticlePlainText] = useState("");
   const [articleEditorKey, setArticleEditorKey] = useState(0);
   const compressionJobs = useRef(new Map<string, Promise<Blob>>());
+  const articleDraftRef = useRef({ title: "", body: "", plainText: "" });
 
   const refresh = useCallback(async () => {
     const nextSession = await api<Session>("/api/session");
@@ -281,10 +284,11 @@ export default function Studio() {
   const saveArticle = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setBusy(true);
     try {
-      if (!articleTitle.trim() || !articlePlainText.trim()) throw new Error("请填写标题和正文");
+      const article = articleDraftRef.current;
+      if (!article.title.trim() || !article.plainText.trim()) throw new Error("请填写标题和正文");
       const date = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
-      await api<StudioArticle>("/api/articles", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: articleTitle.trim(), body: articleBody, summary: articlePlainText.trim().slice(0, 120), date }) });
-      setArticleTitle(""); setArticleBody(""); setArticlePlainText(""); setArticleEditorKey((value) => value + 1); await refresh(); setMessage("文章已发布。");
+      await api<StudioArticle>("/api/articles", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: article.title.trim(), body: article.body, summary: article.plainText.trim().slice(0, 120), date }) });
+      articleDraftRef.current = { title: "", body: "", plainText: "" }; setArticleEditorKey((value) => value + 1); await refresh(); setMessage("文章已发布。");
     } catch (error) { setMessage(error instanceof Error ? error.message : "保存失败"); }
     finally { setBusy(false); }
   };
@@ -310,8 +314,9 @@ export default function Studio() {
     if (!articleEdit) return;
     setBusy(true);
     try {
-      if (!articleEdit.title.trim() || !articleEdit.plainText.trim()) throw new Error("请填写标题和正文");
-      await api(`/api/articles/${articleEdit.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: articleEdit.title.trim(), body: articleEdit.body, summary: articleEdit.plainText.trim().slice(0, 120), date: articleEdit.date }) });
+      const article = articleDraftRef.current;
+      if (!article.title.trim() || !article.plainText.trim()) throw new Error("请填写标题和正文");
+      await api(`/api/articles/${articleEdit.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: article.title.trim(), body: article.body, summary: article.plainText.trim().slice(0, 120), date: articleEdit.date }) });
       setArticleEdit(null); await refresh(); setMessage("文章已更新。");
     } catch (error) { setMessage(error instanceof Error ? error.message : "保存失败"); }
     finally { setBusy(false); }
@@ -323,11 +328,11 @@ export default function Studio() {
 
   return (
     <main className="studio">
-      <header><div><small>CHANG7AN / STUDIO</small><h1>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
+      <header><div><small>CHANG7AN / STUDIO</small><h1 style={{ fontSize: 36 }}>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}
       {tab === "photos" ? <section className="studio-section"><form onSubmit={uploadPhotos} className="studio-form studio-photo-form"><h2>上传摄影作品</h2><label className="studio-file-picker">选择照片（可多选）<input name="photos" type="file" accept="image/*" multiple onChange={(event) => { void selectPhotos(event.target.files); event.target.value = ""; }} /></label>{drafts.length > 0 && <><h3 className="studio-preview-title">发布前预览 · {drafts.length} 张</h3><div className="studio-drafts">{drafts.map((draft, index) => <article key={draft.id}><div className="studio-draft-preview"><img src={draft.preview} alt={`待发布照片 ${index + 1}`} /><button type="button" onClick={() => removeDraft(draft.id)}>移除</button></div><div className="studio-draft-fields"><label className="studio-title-field">标题<input value={draft.title} placeholder="请输入照片标题" onChange={(event) => updateDraft(draft.id, "title", event.target.value)} /></label><label>拍摄日期<input type="date" value={draft.date.split("T")[0] ?? ""} onChange={(event) => updateDraftDate(draft.id, event.target.value)} /></label><label>具体时间<span className="studio-time-input"><input type="time" step="60" value={draft.date.split("T")[1] ?? ""} onChange={(event) => updateDraftTime(draft.id, event.target.value)} /><button type="button" disabled={!draft.date.includes("T")} onClick={() => updateDraftTime(draft.id, "")}>清除</button></span></label><label>内容<textarea rows={3} value={draft.description} onChange={(event) => updateDraft(draft.id, "description", event.target.value)} /></label><label>地点（© OpenStreetMap）<input value={draft.location} placeholder="照片有定位信息时自动回填" onChange={(event) => updateDraft(draft.id, "location", event.target.value)} /></label></div></article>)}</div></>}<div className="studio-publish-controls"><button type="submit" disabled={busy || drafts.length === 0}>{busy ? "正在压缩并发布…" : drafts.length ? `压缩并发布 ${drafts.length} 张` : "请先选择照片"}</button>{drafts.length > 0 && <div className="studio-publish-progress" aria-live="polite"><div><span>{publishProgress ? publishProgress.stage === "preparing" ? `正在准备第 ${publishProgress.index} / ${publishProgress.total} 张` : `正在上传第 ${publishProgress.index} / ${publishProgress.total} 张` : `已准备 ${drafts.filter((draft) => preparedIds.has(draft.id)).length} / ${drafts.length} 张`}</span><strong>{publishProgress?.stage === "uploading" ? `${publishProgress.percent}%` : ""}</strong></div><progress max="100" value={publishProgress?.stage === "uploading" ? publishProgress.percent : drafts.length ? drafts.filter((draft) => preparedIds.has(draft.id)).length / drafts.length * 100 : 0} /></div>}</div></form><div className="studio-list">{content.photos.map((photo) => photoEdit?.id === photo.id ? <form className="studio-form studio-edit-form" key={photo.id} onSubmit={savePhotoEdit}><h2>编辑照片</h2><label>标题<input required value={photoEdit.title} onChange={(event) => setPhotoEdit({ ...photoEdit, title: event.target.value })} /></label><label>显示时间<input type="datetime-local" value={photoEdit.date} onChange={(event) => setPhotoEdit({ ...photoEdit, date: event.target.value })} /></label><label>内容<textarea rows={4} value={photoEdit.description} onChange={(event) => setPhotoEdit({ ...photoEdit, description: event.target.value })} /></label><label>完整地点<input value={photoEdit.location} onChange={(event) => setPhotoEdit({ ...photoEdit, location: event.target.value })} /></label><div className="studio-edit-actions"><button type="submit" disabled={busy}>保存</button><button type="button" onClick={() => setPhotoEdit(null)}>取消</button></div></form> : <article key={photo.id}><img src={photo.imageUrl} alt="" /><div><small>{photo.date.replace("T", " ")} · {photo.location}</small><h3>{photo.title}</h3><p>{photo.description}</p></div><div className="studio-list-actions"><button onClick={() => setPhotoEdit({ id: photo.id, title: photo.title, description: photo.description, date: photo.date, location: photo.location })}>编辑</button><button onClick={() => toggle("photos", photo.id, !photo.visible)}>{photo.visible ? "隐藏" : "显示"}</button></div></article>)}</div></section>
-      : <section className="studio-article-workspace"><aside className="studio-document-list"><header><strong>文档</strong><button type="button" onClick={() => setArticleEdit(null)}>＋ 新建</button></header>{content.articles.length ? content.articles.map((article) => <article className={articleEdit?.id === article.id ? "is-active" : ""} key={article.id}><button type="button" onClick={() => setArticleEdit({ id: article.id, title: article.title, body: article.body, plainText: article.summary, date: article.date })}><small>{article.date || "未设置日期"}</small><strong>{article.title}</strong><span>{article.summary || "暂无摘要"}</span></button><button type="button" onClick={() => toggle("articles", article.id, !article.visible)}>{article.visible ? "隐藏" : "显示"}</button></article>) : <p>暂无文档</p>}</aside><form onSubmit={articleEdit ? saveArticleEdit : saveArticle} className="studio-document-main"><header><div><small>{articleEdit ? "编辑文章" : "新建文章"}</small><strong>{articleEdit ? "修改后重新发布" : "内容会在发布后展示"}</strong></div><div>{articleEdit && <button type="button" onClick={() => setArticleEdit(null)}>取消编辑</button>}<button type="submit" disabled={busy}>{busy ? "正在保存…" : articleEdit ? "更新" : "发布"}</button></div></header>{articleEdit ? <ArticleEditor key={articleEdit.id} title={articleEdit.title} content={articleEdit.body} onTitleChange={(title) => setArticleEdit({ ...articleEdit, title })} onContentChange={(body, plainText) => setArticleEdit({ ...articleEdit, body, plainText })} /> : <ArticleEditor key={articleEditorKey} title={articleTitle} content={articleBody} onTitleChange={setArticleTitle} onContentChange={(body, plainText) => { setArticleBody(body); setArticlePlainText(plainText); }} />}</form></section>}
+      : <section className="studio-article-workspace"><aside className="studio-document-list"><header><strong>文档</strong><button type="button" onClick={() => { articleDraftRef.current = { title: "", body: "", plainText: "" }; setArticleEdit(null); setArticleEditorKey((value) => value + 1); }}>＋ 新建</button></header>{content.articles.length ? content.articles.map((article) => <article className={articleEdit?.id === article.id ? "is-active" : ""} key={article.id}><button type="button" onClick={() => { articleDraftRef.current = { title: article.title, body: article.body, plainText: article.summary }; setArticleEdit({ id: article.id, date: article.date, content: articleEditorDocument(article.title, article.body) }); }}><small>{article.date || "未设置日期"}</small><strong>{article.title}</strong><span>{article.summary || "暂无摘要"}</span></button><button type="button" onClick={() => toggle("articles", article.id, !article.visible)}>{article.visible ? "隐藏" : "显示"}</button></article>) : <p>暂无文档</p>}</aside><form onSubmit={articleEdit ? saveArticleEdit : saveArticle} className="studio-document-main"><header><div><small>{articleEdit ? "编辑文章" : "新建文章"}</small><strong>{articleEdit ? "修改后重新发布" : "内容会在发布后展示"}</strong></div><div>{articleEdit && <button type="button" onClick={() => { articleDraftRef.current = { title: "", body: "", plainText: "" }; setArticleEdit(null); setArticleEditorKey((value) => value + 1); }}>取消编辑</button>}<button type="submit" disabled={busy}>{busy ? "正在保存…" : articleEdit ? "更新" : "发布"}</button></div></header><ArticleEditor key={articleEdit?.id ?? articleEditorKey} content={articleEdit?.content ?? articleEditorDocument()} onContentChange={(title, body, plainText) => { articleDraftRef.current = { title, body, plainText }; }} /></form></section>}
     </main>
   );
 }

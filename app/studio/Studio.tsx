@@ -327,7 +327,7 @@ export default function Studio() {
   if (!session.authenticated) return <main className="studio-login"><StudioThemeToggle theme={theme} onClick={toggleTheme} /><span>CHANG7AN / STUDIO</span><h1>管理摄影与文章</h1><p>只有 GitHub 用户 CHANG7MING 可以进入。</p><a href={`${apiBase}/auth/github`}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.02c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.76.4-1.28.74-1.57-2.59-.3-5.31-1.3-5.31-5.68 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.49.12-3.06 0 0 .98-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.64 1.57.24 2.76.12 3.06.75.81 1.2 1.84 1.2 3.1 0 4.39-2.73 5.37-5.33 5.66.42.36.8 1.08.8 2.18v3.23c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>使用 GitHub 登录</a>{message && <small>{message}</small>}</main>;
 
   return (
-    <main className="studio">
+    <main className={`studio ${tab === "articles" ? "studio-articles-mode" : ""}`}>
       <header><div><small>CHANG7AN / STUDIO</small><h1 style={{ fontSize: 36 }}>内容工作台</h1></div><div className="studio-header-actions"><span className="studio-user">@{session.login}</span><StudioThemeToggle theme={theme} onClick={toggleTheme} /></div></header>
       <nav><button className={tab === "photos" ? "active" : ""} onClick={() => setTab("photos")}>摄影 {content.photos.length}</button><button className={tab === "articles" ? "active" : ""} onClick={() => setTab("articles")}>文章 {content.articles.length}</button></nav>
       {message && <p className="studio-message">{message}</p>}

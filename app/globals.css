@@ -2361,6 +2361,10 @@ html[data-embedded="true"] .article-footer {
   display: none !important;
 }
 
+html[data-embedded="true"] {
+  scroll-behavior: auto;
+}
+
 html[data-embedded="true"] .article-main {
   padding-top: 72px !important;
 }

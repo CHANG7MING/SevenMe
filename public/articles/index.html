@@ -1517,6 +1517,7 @@
       const BLOB_DELAYS = [0, 120, 220, 300, 360, 420, 180];
       const BLOB_MAX = 720;
       const ALL_PAGE_SIZE = 6;
+      const SHELF_STATE_KEY = "chang7an-articles-state";
       const previewCache = new Map();
       let activeView = "featured";
       let allPage = 1;
@@ -1653,6 +1654,44 @@
 
       function allFilmSource() {
         return ALL_FILMS.slice().reverse();
+      }
+
+      function readShelfState() {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(SHELF_STATE_KEY) || "null");
+          if (!saved || typeof saved !== "object") return null;
+          const page = Number(saved.page);
+          return {
+            view: saved.view === "all" ? "all" : "featured",
+            page: Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1,
+            query: typeof saved.query === "string" ? saved.query : "",
+          };
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function saveShelfState(overrides = {}) {
+        try {
+          sessionStorage.setItem(
+            SHELF_STATE_KEY,
+            JSON.stringify({
+              view: overrides.view ?? activeView,
+              page: overrides.page ?? allPage,
+              query: overrides.query ?? ALL_SEARCH.value,
+            }),
+          );
+        } catch (error) {
+          // State persistence is a convenience; the shelf still works without it.
+        }
+      }
+
+      function restoreShelfState() {
+        const saved = readShelfState();
+        if (!saved) return;
+        ALL_SEARCH.value = saved.query;
+        allPage = saved.page;
+        if (saved.view === "all") setView("all");
       }
 
       function pageItems(total, current) {
@@ -1867,6 +1906,7 @@
         } else {
           renderPager(pageCount);
         }
+        saveShelfState();
       }
 
       function setView(view) {
@@ -1881,6 +1921,7 @@
         hidePreview();
         if (view === "all") renderAll();
         else layout();
+        saveShelfState({ view });
       }
 
       function activeFilmIndex() {
@@ -2405,7 +2446,9 @@
       preloadSheets();
       buildTapes();
       layout();
+      restoreShelfState();
       renderAll();
+      window.addEventListener("pagehide", () => saveShelfState());
       requestAnimationFrame(frame);
     })();
   </script>

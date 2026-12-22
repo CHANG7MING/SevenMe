@@ -2356,6 +2356,40 @@ html[data-theme="dark"] .nav.glass {
   color: var(--ink);
 }
 
+.section-page {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.section-page .section-nav {
+  flex: 0 0 auto;
+}
+
+.section-page .detail-shell {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.section-page .section-intro {
+  flex: 0 0 auto;
+}
+
+.section-page .section-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
 html[data-embedded="true"] .article-nav,
 html[data-embedded="true"] .article-footer {
   display: none !important;

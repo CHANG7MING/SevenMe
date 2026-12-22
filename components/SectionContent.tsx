@@ -9,35 +9,37 @@ export default function SectionContent({ chapter }: { chapter: Chapter }) {
         <h1 className="section-title">{chapter.heading}</h1>
         <p className="section-copy">{chapter.detailIntro}</p>
       </div>
-      {chapter.key === "photography" ? (
-        <PhotographyMasonry />
-      ) : (
-        <div className="detail-grid">
-          {chapter.details.map(([meta, title, description, href, hero]) =>
-            href ? (
-              <a className="detail-item detail-item-link" href={href} target="_blank" rel="noreferrer" key={meta}>
-                <span className="detail-item-arrow" aria-hidden="true">↗</span>
-                <span className="detail-item-copy">
+      <div className="section-body">
+        {chapter.key === "photography" ? (
+          <PhotographyMasonry />
+        ) : (
+          <div className="detail-grid">
+            {chapter.details.map(([meta, title, description, href, hero]) =>
+              href ? (
+                <a className="detail-item detail-item-link" href={href} target="_blank" rel="noreferrer" key={meta}>
+                  <span className="detail-item-arrow" aria-hidden="true">↗</span>
+                  <span className="detail-item-copy">
+                    <small>{meta}</small>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </span>
+                  {hero && (
+                    <span className="detail-item-visual">
+                      <img src={hero} alt={`${title} 项目插画`} loading="lazy" decoding="async" />
+                    </span>
+                  )}
+                </a>
+              ) : (
+                <article className="detail-item" key={meta}>
                   <small>{meta}</small>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                </span>
-                {hero && (
-                  <span className="detail-item-visual">
-                    <img src={hero} alt={`${title} 项目插画`} loading="lazy" decoding="async" />
-                  </span>
-                )}
-              </a>
-            ) : (
-              <article className="detail-item" key={meta}>
-                <small>{meta}</small>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ),
-          )}
-        </div>
-      )}
+                </article>
+              ),
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

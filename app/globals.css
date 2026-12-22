@@ -10,7 +10,7 @@
   --glass-heavy: rgba(248, 248, 250, 0.88);
   --blue: #1671e8;
   --green: #35c759;
-  --dot: rgba(92, 95, 103, 0.12);
+  --dot: rgba(74, 78, 88, 0.2);
   --page: #f2f2f0;
   --hero-surface: #ffffff;
   --border: rgba(255, 255, 255, 0.72);
@@ -43,6 +43,7 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --blue: #b493ff;
   --ink: #f5f5f7;
   --muted: #a1a1a8;
   --muted-strong: #d0d0d5;
@@ -60,7 +61,7 @@ html[data-theme="dark"] {
   --control-hover: rgba(255, 255, 255, 0.16);
   --active: rgba(255, 255, 255, 0.12);
   --strong: #fff;
-  --dot: rgba(210, 216, 228, 0.16);
+  --dot: rgba(210, 216, 228, 0.24);
   --muted-strong: #d0d0d5;
   --line-strong: rgba(255, 255, 255, 0.34);
   --hero-halo: rgba(255, 255, 255, 0.025);
@@ -172,7 +173,7 @@ body.loading-lock {
 }
 
 html[data-theme="dark"] .loading-screen {
-  --loader-accent: rgb(165, 148, 252);
+  --loader-accent: #b493ff;
 }
 
 .loading-panel {
@@ -326,19 +327,19 @@ html[data-theme="dark"] .loading-panel {
 
 body::before {
   position: fixed;
-  z-index: -2;
+  z-index: -1;
   inset: 0;
   background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px);
   background-position: 0 0;
   background-size: 22px 22px;
   content: "";
-  opacity: 0.64;
+  opacity: 1;
   pointer-events: none;
 }
 
 body::after {
   position: fixed;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
   background:
     radial-gradient(ellipse at 50% 8%, rgba(255, 255, 255, 0.96), transparent 42%),
@@ -348,7 +349,7 @@ body::after {
 }
 
 html[data-theme="dark"] body::after {
-  background: #000;
+  background: transparent;
 }
 
 a {
@@ -2305,7 +2306,7 @@ html[data-theme="dark"] .nav.glass {
 .article-page {
   position: relative;
   min-height: 100vh;
-  background: var(--page);
+  background: transparent;
   color: var(--ink);
 }
 

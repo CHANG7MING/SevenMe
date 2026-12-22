@@ -1089,6 +1089,7 @@
 
       const mod = (n, m) => ((n % m) + m) % m;
       const clampTarget = (value) => Math.max(0, Math.min(FILM_COUNT - 1, Math.round(value)));
+      const clampPosition = (value) => Math.max(0, Math.min(FILM_COUNT - 1, value));
       const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
       const smoothstep = (n) => n * n * (3 - 2 * n);
       const smoothstepClamped = (n) => smoothstep(clamp(n));
@@ -1114,11 +1115,9 @@
       let dragStartX = 0;
       let dragT0 = 0;
       let dragMoved = false;
-      let dragDx = 0;
       let suppressClick = false;
       let wheelTimer = 0;
       let wheelAccum = 0;
-      let wheelLock = false;
       let detailOpen = false;
       let closingDetail = false;
       let articleOpen = false;
@@ -1561,7 +1560,7 @@
         const dx = event.clientX - dragStartX;
         if (Math.abs(dx) > 5) dragMoved = true;
         if (dragMoved) {
-          dragDx = dx;
+          T = clampPosition(dragT0 - dx / (ws + gap));
         }
       }
 
@@ -1569,9 +1568,6 @@
         if (!dragging) return;
         dragging = false;
         if (dragMoved) {
-          if (dragDx !== 0) {
-            T = clampTarget(T + (dragDx < 0 ? 1 : -1));
-          }
           T = clampTarget(T);
           suppressClick = true;
           window.setTimeout(() => { suppressClick = false; }, 80);
@@ -1582,8 +1578,8 @@
         if (detailOpen || FILM_COUNT <= 1 || event.button !== 0) return;
         dragging = true;
         dragMoved = false;
-        dragDx = 0;
         dragStartX = event.clientX;
+        dragT0 = T;
       });
 
       window.addEventListener("pointermove", onPointerMove);
@@ -1596,22 +1592,18 @@
           if (detailOpen || FILM_COUNT <= 1) return;
           event.preventDefault();
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-          if (wheelLock) {
-            window.clearTimeout(wheelTimer);
-            wheelTimer = window.setTimeout(() => { wheelLock = false; wheelAccum = 0; }, 160);
-            return;
-          }
-          wheelAccum += delta;
-          if (Math.abs(wheelAccum) > 8) {
-            T = clampTarget(T + Math.sign(wheelAccum));
+          if (Math.abs(delta) >= 16) {
+            T = clampTarget(T + Math.sign(delta));
             wheelAccum = 0;
-            wheelLock = true;
+          } else {
+            wheelAccum += delta;
+            while (Math.abs(wheelAccum) >= 16) {
+              T = clampTarget(T + Math.sign(wheelAccum));
+              wheelAccum -= Math.sign(wheelAccum) * 16;
+            }
           }
           window.clearTimeout(wheelTimer);
-          wheelTimer = window.setTimeout(() => {
-            wheelLock = false;
-            wheelAccum = 0;
-          }, 160);
+          wheelTimer = window.setTimeout(() => { T = clampTarget(T); wheelAccum = 0; }, 160);
         },
         { passive: false },
       );

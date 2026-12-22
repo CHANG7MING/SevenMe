@@ -11,8 +11,8 @@ export default function ArticleNav() {
       <a className="detail-title" href={`${basePath}/`}>CHANG7AN / WRITING</a>
       <div className="detail-actions">
         <div className="detail-tabs" aria-label="站点栏目">
-          <a href={`${basePath}/#skills`}>Skills</a>
-          <a href={`${basePath}/#photography`}>摄影</a>
+          <a href={`${basePath}/?detail=skills`}>Skills</a>
+          <a href={`${basePath}/?detail=photography`}>摄影</a>
           <a className="is-active" href={`${basePath}/articles/`} aria-current="page">文章</a>
         </div>
         <button

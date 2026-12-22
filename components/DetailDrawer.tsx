@@ -24,6 +24,8 @@ type DetailDrawerProps = {
   onVisibilityChange?: (visible: boolean) => void;
 };
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function DetailDrawer({
   chapter,
   origin,
@@ -83,16 +85,26 @@ export default function DetailDrawer({
         </span>
         <div className="detail-actions">
           <div className="detail-tabs" aria-label="切换详情栏目">
-            {chapters.map((item) => (
-              <button
-                className={renderedChapter?.key === item.key ? "is-active" : ""}
-                type="button"
-                key={item.key}
-                onClick={() => onSelectChapter(item.key)}
-              >
-                {item.label}
-              </button>
-            ))}
+            {chapters.map((item) =>
+              item.key === "articles" ? (
+                <a
+                  className={renderedChapter?.key === item.key ? "is-active" : ""}
+                  href={`${basePath}/articles/`}
+                  key={item.key}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <button
+                  className={renderedChapter?.key === item.key ? "is-active" : ""}
+                  type="button"
+                  key={item.key}
+                  onClick={() => onSelectChapter(item.key)}
+                >
+                  {item.label}
+                </button>
+              ),
+            )}
           </div>
           <button
             className="theme-toggle detail-theme-toggle"

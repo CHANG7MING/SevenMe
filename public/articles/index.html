@@ -684,18 +684,15 @@
       color: var(--ink);
       clip-path: circle(0 at var(--origin-x, 50%) var(--origin-y, 50%));
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
       will-change: clip-path, opacity;
-      transition: clip-path 480ms cubic-bezier(.22, .8, .2, 1), opacity 120ms ease-out, visibility 0s linear 480ms;
+      transition: clip-path 480ms cubic-bezier(.22, .8, .2, 1), opacity 120ms ease-out;
     }
 
     .article-detail.is-open {
       clip-path: circle(150vmax at var(--origin-x, 50%) var(--origin-y, 50%));
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
-      transition: clip-path 480ms cubic-bezier(.22, .8, .2, 1), opacity 120ms ease-out, visibility 0s;
     }
 
     .article-detail-frame {
@@ -850,8 +847,8 @@
   <nav class="nav glass shelf-nav" aria-label="文章书架导航">
     <a class="brand" href="../">CHANG7AN / WRITING</a>
     <div class="nav-links">
-      <a href="../#skills">Skills</a>
-      <a href="../#photography">摄影</a>
+      <a href="../?detail=skills">Skills</a>
+      <a href="../?detail=photography">摄影</a>
       <a class="is-active" href="./" aria-current="page">文章</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -911,12 +908,12 @@
     </div>
   </section>
 
-  <section class="article-detail" id="articleDetail" role="dialog" aria-modal="true" aria-label="文章详情" aria-hidden="true">
+  <section class="article-detail" id="articleDetail" role="dialog" aria-modal="true" aria-label="文章详情" aria-hidden="true" inert>
     <nav class="nav glass article-detail-nav" aria-label="文章详情导航">
       <a class="brand" href="./">CHANG7AN / WRITING</a>
       <div class="nav-links">
-        <a href="../#skills">Skills</a>
-        <a href="../#photography">摄影</a>
+        <a href="../?detail=skills">Skills</a>
+        <a href="../?detail=photography">摄影</a>
         <a class="is-active" href="./" aria-current="page">文章</a>
         <button class="theme-toggle" id="articleThemeToggle" type="button" aria-label="切换主题" title="切换主题">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -946,8 +943,8 @@
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const SHEET = {
-        bookCover: ["./apple-memoji-3d-avatar/book-cover.png", 948, 1800],
-        bookSpine: ["./apple-memoji-3d-avatar/book-spine.png", 284, 1680],
+        bookCover: ["./apple-memoji-3d-avatar/book-cover.png?v=3", 948, 1800],
+        bookSpine: ["./apple-memoji-3d-avatar/book-spine.png?v=2", 284, 1680],
       };
 
       const CROP = {
@@ -1247,11 +1244,13 @@
         articleOpen = true;
         PAGE.inert = true;
         if (SHELF_NAV) SHELF_NAV.inert = true;
-        ARTICLE_DETAIL.classList.add("is-open");
+        ARTICLE_DETAIL.inert = false;
+        ARTICLE_DETAIL.classList.remove("is-open");
+        void ARTICLE_DETAIL.offsetWidth;
         ARTICLE_DETAIL.setAttribute("aria-hidden", "false");
-        window.setTimeout(() => {
-          if (articleOpen) ARTICLE_CLOSE.focus({ preventScroll: true });
-        }, reduced ? 0 : 500);
+        window.requestAnimationFrame(() => {
+          if (articleOpen) ARTICLE_DETAIL.classList.add("is-open");
+        });
       }
 
       function closeArticle() {
@@ -1259,6 +1258,7 @@
         articleOpen = false;
         ARTICLE_DETAIL.classList.remove("is-open");
         ARTICLE_DETAIL.setAttribute("aria-hidden", "true");
+        ARTICLE_DETAIL.inert = true;
         PAGE.inert = false;
         if (SHELF_NAV) SHELF_NAV.inert = false;
         const target = articleLastFocus;

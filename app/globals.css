@@ -2585,6 +2585,12 @@ html[data-theme="dark"] .nav.glass {
   color: var(--ink);
 }
 
+.article-toc-item a.is-active {
+  border-left-color: var(--blue);
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .article-toc-h3 a {
   padding-left: 26px;
   font-size: 11.5px;

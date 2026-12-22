@@ -57,6 +57,15 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
+    if (loadingPhase !== "done") return;
+    const requested = new URLSearchParams(window.location.search).get("detail");
+    if (requested !== "skills" && requested !== "photography") return;
+    setDetailOrigin({ x: "50%", y: "50%" });
+    setDetailKey(requested);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+  }, [loadingPhase]);
+
+  useEffect(() => {
     const journey = journeyRef.current;
     const wind = journey?.querySelector<HTMLElement>(".wind");
     const chaptersElements = Array.from(journey?.querySelectorAll<HTMLElement>(".chapter") ?? []);

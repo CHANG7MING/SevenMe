@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import ArticleNav from "@/components/ArticleNav";
+import ArticleToc from "@/components/ArticleToc";
 import PointerTrail from "@/components/PointerTrail";
 import { articles, getArticle } from "@/lib/articles";
 
@@ -100,18 +101,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </ReactMarkdown>
           </div>
 
-          {headings.length > 0 && (
-            <nav className="article-toc" aria-label="文章目录">
-              <p className="article-toc-title">目录</p>
-              <ol>
-                {headings.map((heading) => (
-                  <li className={`article-toc-item article-toc-h${heading.level}`} key={heading.id}>
-                    <a href={`#${heading.id}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
+          {headings.length > 0 && <ArticleToc headings={headings} />}
         </div>
 
         <footer className="article-footer">

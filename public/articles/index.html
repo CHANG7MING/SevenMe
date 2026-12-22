@@ -1329,7 +1329,9 @@
         const rect = getCoverRect();
         ARTICLE_DETAIL.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
         ARTICLE_DETAIL.style.setProperty("--origin-y", `${rect.top + rect.height / 2}px`);
-        if (ARTICLE_FRAME.getAttribute("src") !== film.href) {
+        const framePath = ARTICLE_FRAME.contentWindow?.location.pathname ?? "";
+        const filmPath = new URL(film.href, window.location.href).pathname;
+        if (framePath !== filmPath) {
           ARTICLE_FRAME.src = film.href;
         }
         articleLastFocus = document.activeElement;

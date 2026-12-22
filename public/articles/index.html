@@ -1116,6 +1116,7 @@
       let dragMoved = false;
       let suppressClick = false;
       let wheelTimer = 0;
+      let wheelAccum = 0;
       let detailOpen = false;
       let closingDetail = false;
       let articleOpen = false;
@@ -1599,6 +1600,17 @@
           if (detailOpen || FILM_COUNT <= 1) return;
           event.preventDefault();
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          if (FILM_COUNT === 2) {
+            // With two books, let one scroll gesture switch once instead of
+            // accumulating fractional positions that snap in the wrong direction.
+            wheelAccum += delta;
+            window.clearTimeout(wheelTimer);
+            wheelTimer = window.setTimeout(() => {
+              if (Math.abs(wheelAccum) > 24) T = normalizeTarget(T + Math.sign(wheelAccum));
+              wheelAccum = 0;
+            }, 160);
+            return;
+          }
           T += (delta / (ws + gap)) * 0.5;
           window.clearTimeout(wheelTimer);
           wheelTimer = window.setTimeout(() => { T = normalizeTarget(T); }, 160);

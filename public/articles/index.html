@@ -89,7 +89,8 @@
       --page: #f2f2f0;
       --dot: rgba(74, 78, 88, .2);
       --ease: cubic-bezier(.2, .8, .2, 1);
-      --H: min(38vh, 28vw);
+      --H: min(36vh, 28vw);
+      --shelf-shift: 24px;
       --ws: 0px;
       --d: 0px;
       color-scheme: light;
@@ -342,7 +343,7 @@
     .shelf-intro {
       position: fixed;
       z-index: 6;
-      top: 84px;
+      top: calc(68px + clamp(36px, 5vh, 48px));
       left: 50%;
       width: min(760px, calc(100% - 32px));
       transform: translateX(-50%);
@@ -351,36 +352,39 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
 
-    .shelf-intro-eyebrow {
-      margin: 0 0 9px;
+    .section-eyebrow {
+      margin: 0 0 12px;
       color: var(--cobalt);
-      font-size: 12px;
-      font-weight: 680;
-      letter-spacing: .06em;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .04em;
       text-transform: uppercase;
     }
 
-    .shelf-intro-title {
+    .section-title {
       margin: 0;
       color: var(--ink);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 690;
+      font-size: clamp(30px, 3.4vw, 46px);
+      font-weight: 680;
       line-height: 1.15;
       letter-spacing: 0;
+      text-wrap: balance;
     }
 
-    .shelf-intro-copy {
-      max-width: 560px;
-      margin: 10px auto 0;
+    .section-copy {
+      max-width: 620px;
+      min-height: 3.1em;
+      margin: 14px auto 0;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.55;
+      text-wrap: pretty;
     }
 
     .shelf {
       position: fixed;
       z-index: 5;
-      top: calc(50% - var(--H) / 2 - 40px);
+      top: calc(50% - var(--H) / 2 - 40px + var(--shelf-shift));
       left: 0;
       right: 0;
       height: calc(var(--H) + 80px);
@@ -445,7 +449,7 @@
     .caption {
       position: fixed;
       z-index: 10;
-      top: calc(50% + var(--H) / 2 + 30px);
+      top: calc(50% + var(--H) / 2 + 30px + var(--shelf-shift));
       left: 50%;
       display: flex;
       width: min(92vw, 760px);
@@ -770,8 +774,12 @@
       .nav.article-detail-nav .theme-toggle { margin-left: auto; }
     }
 
+    @media (max-height: 820px) and (min-width: 768px) {
+      :root { --H: min(29vh, 24vw); }
+    }
+
     @media (max-width: 767px) {
-      :root { --H: min(60vw, 40svh); }
+      :root { --H: min(60vw, 40svh); --shelf-shift: 0px; }
 
       .nav.shelf-nav {
         min-height: 60px;
@@ -821,15 +829,12 @@
       .article-detail-frame { inset: 60px 0 0; }
 
       .shelf-intro {
-        top: 78px;
+        top: calc(60px + clamp(36px, 5vh, 48px));
         width: calc(100% - 32px);
       }
 
-      .shelf-intro-title { font-size: 28px; }
-      .shelf-intro-copy {
-        max-width: 340px;
-        margin-top: 9px;
-        font-size: 13px;
+      .section-copy {
+        min-height: 4.65em;
       }
 
       .caption .mask-title { font-size: 24px; }
@@ -873,9 +878,9 @@
 <body>
   <div id="page">
     <header class="shelf-intro">
-      <p class="shelf-intro-eyebrow">SELECTED WRITING</p>
-      <h1 class="shelf-intro-title">公开我的判断与过程。</h1>
-      <p class="shelf-intro-copy">关于 AI 应用、Agent、全栈工程与产品设计；这里记录我的判断、过程，以及尚未得到答案的问题。</p>
+      <p class="section-eyebrow">SELECTED WRITING</p>
+      <h1 class="section-title">公开我的判断与过程。</h1>
+      <p class="section-copy">关于 AI 应用、Agent、全栈工程与产品设计；这里记录我的判断、过程，以及尚未得到答案的问题。</p>
     </header>
 
     <section class="shelf" id="shelf" aria-label="文章书架">

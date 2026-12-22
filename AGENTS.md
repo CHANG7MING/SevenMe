@@ -6,3 +6,4 @@
 - 移动端（≤600px）的 detail-nav 隐藏 `CHANG7AN / SECTION` 标签，只保留栏目 tabs、主题切换和关闭 X；文章书架不例外。
 - 详情/书架头部的栏目行为：Skills、摄影进入各自详情，文章进入书架；书架条目数量不设 12 本上限，新增文章时按书籍数据数组扩容。
 - Skills、摄影、文章已拆为独立路由（`/skills/`、`/photography/`、`/articles/`）；顶部栏目跨路由跳转，不要再通过 `?detail=` 打开遮罩。三个路由页背景都使用站点同款点阵。
+- Skills、摄影、文章三处的 section 简介使用同一套排版和上下留白：eyebrow 使用主题 accent 色、标题字号/字重、二行 copy 的最小高度与内容起点保持一致，不要单独放大 hero 或缩小 intro。

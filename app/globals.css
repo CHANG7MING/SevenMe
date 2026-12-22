@@ -1241,6 +1241,46 @@ html[data-theme="dark"] .hero::before {
   line-height: 1.5;
 }
 
+.detail-hero .detail-eyebrow {
+  color: var(--blue);
+}
+
+.section-intro {
+  padding: clamp(36px, 5vh, 48px) 0 clamp(28px, 4vh, 38px);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+
+.section-eyebrow {
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  max-width: 860px;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.section-copy {
+  max-width: 620px;
+  min-height: 3.1em;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2672,5 +2712,16 @@ html[data-theme="dark"] .nav.glass {
 
   .article-footer {
     margin-top: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-nav {
+    min-height: 60px;
+    padding: 8px 16px;
+  }
+
+  .section-copy {
+    min-height: 4.65em;
   }
 }

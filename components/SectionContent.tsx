@@ -4,12 +4,10 @@ import PhotographyMasonry from "./PhotographyMasonry";
 export default function SectionContent({ chapter }: { chapter: Chapter }) {
   return (
     <div className="detail-shell">
-      <div className="detail-hero">
-        <div>
-          <p className="detail-eyebrow">{chapter.detailEyebrow}</p>
-          <h1 className="detail-hero-title">{chapter.heading}</h1>
-          <p>{chapter.detailIntro}</p>
-        </div>
+      <div className="section-intro">
+        <p className="section-eyebrow">{chapter.detailEyebrow}</p>
+        <h1 className="section-title">{chapter.heading}</h1>
+        <p className="section-copy">{chapter.detailIntro}</p>
       </div>
       {chapter.key === "photography" ? (
         <PhotographyMasonry />

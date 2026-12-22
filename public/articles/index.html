@@ -1172,11 +1172,8 @@
                 suppressClick = false;
                 return;
               }
-              if (Math.abs(tape.r) < 0.5) {
-                openArticle();
-              } else {
-                T = clampTarget(T + tape.r);
-              }
+              T = clampTarget(tape.filmIndex);
+              openArticle(tape.filmIndex);
             });
 
             STAGE.appendChild(el);
@@ -1324,11 +1321,11 @@
         }
       }
 
-      function openArticle() {
+      function openArticle(filmIndex = activeFilm) {
         if (articleOpen) return;
-        const film = FILMS[activeFilm];
+        const film = FILMS[filmIndex];
         if (!film?.href) return;
-        openedTape = clampTarget(s);
+        openedTape = clampTarget(filmIndex);
         const rect = getCoverRect();
         ARTICLE_DETAIL.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
         ARTICLE_DETAIL.style.setProperty("--origin-y", `${rect.top + rect.height / 2}px`);

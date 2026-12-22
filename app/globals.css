@@ -2356,6 +2356,15 @@ html[data-theme="dark"] .nav.glass {
   color: var(--ink);
 }
 
+html[data-embedded="true"] .article-nav,
+html[data-embedded="true"] .article-footer {
+  display: none !important;
+}
+
+html[data-embedded="true"] .article-main {
+  padding-top: 72px !important;
+}
+
 .article-nav-link[aria-current="page"] {
   background: var(--active);
   color: var(--strong);

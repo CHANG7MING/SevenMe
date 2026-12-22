@@ -27,6 +27,7 @@ export default function ArticleToc({ headings }: { headings: TocHeading[] }) {
         if (element.getBoundingClientRect().top <= threshold) current = element.id;
         else break;
       }
+      if (!current) current = elements[0].id;
       setActiveId((previous) => (previous === current ? previous : current));
     };
     const schedule = () => {

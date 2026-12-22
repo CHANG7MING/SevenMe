@@ -24,6 +24,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               } catch (error) {
                 document.documentElement.dataset.theme = "light";
               }
+              try {
+                if (window.parent !== window) document.documentElement.dataset.embedded = "true";
+              } catch (error) {}
             `,
           }}
         />

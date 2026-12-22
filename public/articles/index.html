@@ -600,7 +600,7 @@
       bottom: 56px;
       left: 50%;
       display: none;
-      width: min(1200px, calc(100% - clamp(36px, 6vw, 72px)));
+      width: min(1040px, calc(100% - clamp(36px, 6vw, 72px)));
       flex-direction: column;
       transform: translateX(-50%);
       overflow: hidden;
@@ -1834,7 +1834,6 @@
           const card = document.createElement("a");
           card.className = "all-card";
           card.href = film.href;
-          card.title = film.detailTitle;
           card.setAttribute("aria-label", `阅读：${film.detailTitle}`);
           const cover = document.createElement("div");
           cover.className = "all-cover";

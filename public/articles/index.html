@@ -1114,6 +1114,7 @@
       let dragStartX = 0;
       let dragT0 = 0;
       let dragMoved = false;
+      let dragDx = 0;
       let suppressClick = false;
       let wheelTimer = 0;
       let wheelAccum = 0;
@@ -1568,7 +1569,8 @@
         const dx = event.clientX - dragStartX;
         if (Math.abs(dx) > 5) dragMoved = true;
         if (dragMoved) {
-          T = dragT0 - dx / (ws + gap);
+          if (FILM_COUNT === 2) dragDx = dx;
+          else T = dragT0 - dx / (ws + gap);
         }
       }
 
@@ -1576,6 +1578,9 @@
         if (!dragging) return;
         dragging = false;
         if (dragMoved) {
+          if (FILM_COUNT === 2 && dragDx !== 0) {
+            T = normalizeTarget(T + (dragDx < 0 ? 1 : -1));
+          }
           T = normalizeTarget(T);
           suppressClick = true;
           window.setTimeout(() => { suppressClick = false; }, 80);
@@ -1586,6 +1591,7 @@
         if (detailOpen || FILM_COUNT <= 1 || event.button !== 0) return;
         dragging = true;
         dragMoved = false;
+        dragDx = 0;
         dragStartX = event.clientX;
         dragT0 = T;
       });

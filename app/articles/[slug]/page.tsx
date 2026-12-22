@@ -1,0 +1,122 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import ArticleNav from "@/components/ArticleNav";
+import { articles, getArticle } from "@/lib/articles";
+
+type ArticleHeading = {
+  level: 2 | 3;
+  text: string;
+  id: string;
+};
+
+function cleanHeadingText(text: string) {
+  return text.replace(/[*_`]/g, "").replace(/\s+#+$/, "").trim();
+}
+
+function getArticleHeadings(markdown: string): ArticleHeading[] {
+  const headings: ArticleHeading[] = [];
+  for (const line of markdown.split(/\r?\n/)) {
+    const match = line.match(/^(#{2,3})\s+(.+)$/);
+    if (!match) continue;
+    headings.push({
+      level: match[1].length as 2 | 3,
+      text: cleanHeadingText(match[2]),
+      id: `article-section-${headings.length + 1}`,
+    });
+  }
+  return headings;
+}
+
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return articles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) return { title: "文章 — CHANG7AN" };
+
+  return {
+    title: `${article.title} — CHANG7AN`,
+    description: article.description,
+    openGraph: {
+      title: article.title,
+      description: article.description,
+      type: "article",
+    },
+  };
+}
+
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) notFound();
+
+  const raw = fs.readFileSync(
+    path.join(process.cwd(), "content", "articles", `${article.slug}.md`),
+    "utf8",
+  );
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const content = raw.replace(/\]\(\/articles\//g, `](${basePath}/articles/`);
+
+  const headings = getArticleHeadings(content);
+  let headingIndex = 0;
+  const markdownComponents: Components = {
+    h2: ({ children }: { children?: ReactNode }) => {
+      const id = `article-section-${++headingIndex}`;
+      return <h2 id={id}>{children}</h2>;
+    },
+    h3: ({ children }: { children?: ReactNode }) => {
+      const id = `article-section-${++headingIndex}`;
+      return <h3 id={id}>{children}</h3>;
+    },
+  };
+
+  return (
+    <div className="article-page">
+      <ArticleNav />
+      <main className="article-main">
+        <header className="article-header">
+          <p className="article-eyebrow">
+            {article.meta} · {article.date}
+          </p>
+          <h1 id="article-title">{article.title}</h1>
+          <p className="article-subtitle">{article.subtitle}</p>
+        </header>
+
+        <div className="article-content-grid">
+          <div className="article-prose">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+              {content}
+            </ReactMarkdown>
+          </div>
+
+          {headings.length > 0 && (
+            <nav className="article-toc" aria-label="文章目录">
+              <p className="article-toc-title">目录</p>
+              <ol>
+                {headings.map((heading) => (
+                  <li className={`article-toc-item article-toc-h${heading.level}`} key={heading.id}>
+                    <a href={`#${heading.id}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+        </div>
+
+        <footer className="article-footer">
+          <a href={`${basePath}/articles/`}>← 返回书架</a>
+          <span>CHANG7AN</span>
+        </footer>
+      </main>
+    </div>
+  );
+}

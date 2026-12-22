@@ -22,7 +22,6 @@ const photographyPreviewImages = [
 ];
 
 const chapterIllustrations: Partial<Record<ChapterKey, string>> = {
-  research: `${basePath}/chapter-art/research.webp`,
   skills: `${basePath}/chapter-art/skills.webp`,
   photography: `${basePath}/chapter-art/photography.webp`,
   articles: `${basePath}/chapter-art/about.webp`,
@@ -145,7 +144,7 @@ export default function Portfolio() {
         if (!moving) windTimeout = window.setTimeout(() => wind.classList.remove("is-moving"), 120);
       }
 
-      if (progressText) progressText.textContent = `${String(nearest + 1).padStart(2, "0")} / 04`;
+      if (progressText) progressText.textContent = `${String(nearest + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
       if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
       lastPosition = rawPosition;
     };
@@ -328,24 +327,30 @@ export default function Portfolio() {
                       )}
                       <div className="chapter-foot">
                         <span className="chapter-note">{chapter.note}</span>
-                        <button
-                          className="more"
-                          type="button"
-                          onClick={(event) => {
-                            const rect = event.currentTarget.getBoundingClientRect();
-                            setDetailOrigin({ x: `${rect.left + rect.width / 2}px`, y: `${rect.top + rect.height / 2}px` });
-                            setDetailKey(chapter.key);
-                          }}
-                        >
-                          查看更多 <span aria-hidden="true">↗</span>
-                        </button>
+                        {chapter.key === "articles" ? (
+                          <a className="more" href={`${basePath}/articles/`}>
+                            进入书架 <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <button
+                            className="more"
+                            type="button"
+                            onClick={(event) => {
+                              const rect = event.currentTarget.getBoundingClientRect();
+                              setDetailOrigin({ x: `${rect.left + rect.width / 2}px`, y: `${rect.top + rect.height / 2}px` });
+                              setDetailKey(chapter.key);
+                            }}
+                          >
+                            查看更多 <span aria-hidden="true">↗</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   </article>
                 );
               })}
             </div>
-            <div className="progress"><span className="progress-text">01 / 04</span><span className="progress-track"><span className="progress-fill" /></span></div>
+            <div className="progress"><span className="progress-text">{`01 / ${String(chapters.length).padStart(2, "0")}`}</span><span className="progress-track"><span className="progress-fill" /></span></div>
           </div>
         </section>
 

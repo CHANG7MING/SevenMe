@@ -79,7 +79,7 @@ export default function DetailDrawer({
         <span className="detail-title">
           {renderedChapter
             ? `CHANG7AN / ${renderedChapter.key === "articles" ? "WRITING" : renderedChapter.key.toUpperCase()}`
-            : "CHANG7AN / RESEARCH"}
+            : "CHANG7AN / WORK"}
         </span>
         <div className="detail-actions">
           <div className="detail-tabs" aria-label="切换详情栏目">

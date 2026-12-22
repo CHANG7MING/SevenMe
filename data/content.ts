@@ -1,4 +1,8 @@
-export type ChapterKey = "research" | "skills" | "photography" | "articles";
+import { articles } from "@/lib/articles";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export type ChapterKey = "skills" | "photography" | "articles";
 
 export type Chapter = {
   key: ChapterKey;
@@ -14,23 +18,6 @@ export type Chapter = {
 };
 
 export const chapters: Chapter[] = [
-  {
-    key: "research",
-    label: "研究",
-    eyebrow: "RESEARCH & PRACTICE",
-    detailEyebrow: "RESEARCH & PRACTICE",
-    heading: "研究正在发生的未来。",
-    description: "以真实原型验证 Agent、长期记忆与 AI 产品交互，不只讨论可能性。",
-    note: "把正在发生的问题，做成可以被使用、被验证的工具。",
-    items: ["长期记忆与上下文选择", "多 Agent 协作与交付接口", "可被打断的生成式界面"],
-    detailIntro: "以原型、实验和长期观察，记录 AI 产品从概念进入真实工作流的过程。",
-    details: [
-      ["FIELD NOTE 024", "让 AI 产品拥有工作记忆", "关于长期记忆、上下文选择和可控遗忘的一次产品实验。"],
-      ["EXPERIMENT 017", "多 Agent 协作不等于多人聊天", "从角色拆分、交付接口和验证机制重新理解团队式智能。"],
-      ["PROTOTYPE 011", "可被打断的生成式界面", "探索流式反馈、即时控制和可逆交互如何共同建立信任。"],
-      ["ONGOING", "AI 原生产品观察", "持续收集那些只有模型参与后才成立的新交互模式。"],
-    ],
-  },
   {
     key: "skills",
     label: "Skills",
@@ -73,9 +60,10 @@ export const chapters: Chapter[] = [
     heading: "公开我的判断与过程。",
     description: "关于 AI 应用、Agent、全栈工程、产品设计，以及尚未得到答案的问题。",
     note: "文章是思考留下的痕迹，也是和别人建立连接的方式。",
-    items: ["Agent 产品真正的边界", "把 Skills 当成软件来设计", "关于 CHANG7AN"],
+    items: [articles[0].title, "Agent 产品真正的边界", "把 Skills 当成软件来设计", "关于 CHANG7AN"],
     detailIntro: "文章覆盖 AI 应用、Agent、全栈工程和产品设计，并保留一个完整的个人介绍页面。",
     details: [
+      [articles[0].meta, articles[0].title, articles[0].description, `${basePath}/articles/${articles[0].slug}/`],
       ["AI NATIVE", "Agent 产品真正的边界", "从聊天框走向可执行、可验证、可恢复的工作系统。"],
       ["ENGINEERING", "把 Skills 当成软件来设计", "版本、接口、测试和文档为何同样适用于个人方法。"],
       ["PRODUCT", "技术选择背后的产品判断", "什么时候追求能力上限，什么时候优先可靠与清晰。"],

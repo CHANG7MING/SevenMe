@@ -15,19 +15,19 @@ test("initial theme uses the theme already resolved on the document", () => {
 test("closing preserves detail content until its animation completes", () => {
   const openState: DetailState<string> = {
     phase: "open",
-    rendered: "research",
+    rendered: "skills",
   };
 
   assert.deepEqual(detailStateAfterChapterChange(openState, null), {
     phase: "closing",
-    rendered: "research",
+    rendered: "skills",
   });
 });
 
 test("reopening during close cancels the closing state", () => {
   const closingState: DetailState<string> = {
     phase: "closing",
-    rendered: "research",
+    rendered: "skills",
   };
 
   assert.deepEqual(detailStateAfterChapterChange(closingState, "skills"), {

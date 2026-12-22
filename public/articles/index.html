@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="CHANG7AN 的文章书架。">
+  <title>文章 — CHANG7AN</title>
+  <link rel="icon" href="../character-head-transparent.png" type="image/png">
+  <link rel="apple-touch-icon" href="../character-head-transparent.png">
+  <link rel="preload" href="../fonts/leon-vasari/newsreader-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/leon-vasari/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/leon-vasari/inter-tight-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/leon-vasari/noto-sans-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/leon-vasari/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/leon-vasari/noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      var saved = localStorage.getItem("chang7an-theme");
+      var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved === "dark" || saved === "light"
+        ? saved
+        : systemDark ? "dark" : "light";
+    } catch (error) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("../fonts/leon-vasari/newsreader-regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Newsreader";
+      src: url("../fonts/leon-vasari/newsreader-italic.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("../fonts/leon-vasari/inter-tight-500.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("../fonts/leon-vasari/noto-sans-sc-600.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("../fonts/leon-vasari/noto-serif-sc-400.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("../fonts/leon-vasari/noto-serif-sc-700.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f2f4f9;
+      --sheet: #ffffff;
+      --ink: #171719;
+      --strong: #111111;
+      --muted: #6e6e73;
+      --muted-strong: #4b4b50;
+      --cobalt: #1671e8;
+      --rule: rgba(20, 20, 24, .85);
+      --line: rgba(20, 20, 24, .13);
+      --control: rgba(255, 255, 255, .68);
+      --control-hover: rgba(255, 255, 255, .82);
+      --active: rgba(20, 20, 24, .07);
+      --nav-bg: rgba(255, 255, 255, .72);
+      --nav-border: rgba(255, 255, 255, .72);
+      --nav-shadow: 0 18px 60px rgba(30, 30, 35, .09);
+      --play-bg: rgba(255, 255, 255, .82);
+      --body-bg: radial-gradient(circle at 50% 0%, rgba(22, 113, 232, .12), transparent 42%), linear-gradient(180deg, #ffffff 0%, #eef3fb 100%);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --H: min(46vh, 31vw);
+      --ws: 0px;
+      --d: 0px;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #000000;
+      --sheet: #08060f;
+      --ink: #f5f5f7;
+      --strong: #ffffff;
+      --muted: #a1a1a8;
+      --muted-strong: #d0d0d5;
+      --cobalt: #b493ff;
+      --rule: rgba(255, 255, 255, .82);
+      --line: rgba(255, 255, 255, .16);
+      --control: rgba(255, 255, 255, .09);
+      --control-hover: rgba(255, 255, 255, .16);
+      --active: rgba(255, 255, 255, .12);
+      --nav-bg: rgba(17, 17, 19, .78);
+      --nav-border: rgba(255, 255, 255, .18);
+      --nav-shadow: 0 18px 60px rgba(0, 0, 0, .48);
+      --play-bg: rgba(18, 16, 24, .78);
+      --body-bg: radial-gradient(circle at 50% 0%, rgba(148, 73, 248, .18), transparent 44%), #05030a;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--body-bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; padding: 0; }
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    .lbl {
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+      line-height: 1;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .box {
+      display: inline-flex;
+      height: 21px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
+    }
+
+    #page {
+      position: relative;
+      z-index: 0;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 80;
+      top: 18px;
+      left: 50%;
+      display: flex;
+      width: min(820px, calc(100% - 32px));
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 8px 18px;
+      border-radius: 8px;
+      transform: translateX(-50%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .glass {
+      border: 1px solid var(--nav-border);
+      background: var(--nav-bg);
+      box-shadow: var(--nav-shadow);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      transition: background-color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 680;
+    }
+
+    .nav-links {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-links > a {
+      padding: 9px 11px;
+      border-radius: 6px;
+      color: var(--muted-strong);
+      font-size: 12px;
+      white-space: nowrap;
+      transition: background-color 160ms ease-out, color 160ms ease-out;
+    }
+
+    .nav-links > a:hover {
+      background: var(--control-hover);
+      color: var(--strong);
+    }
+
+    .nav-links > a.is-active {
+      background: var(--active);
+      color: var(--strong);
+    }
+
+    .theme-toggle {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      margin-left: 3px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--control);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      box-shadow: none;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 120ms ease-out;
+    }
+
+    .theme-toggle:hover {
+      background: var(--control-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active { transform: translateY(0) scale(.95); }
+
+    .theme-icon {
+      display: none;
+      width: 17px;
+      height: 17px;
+    }
+
+    html[data-theme="light"] .theme-icon-moon,
+    html[data-theme="dark"] .theme-icon-sun { display: block; }
+    .theme-icon-sun { color: #f5a524; }
+    .theme-icon-moon { color: #1668dc; }
+
+    .site-close {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin-left: 1px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 24px;
+      font-weight: 300;
+      line-height: 1;
+      transition: background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+    }
+
+    .site-close:hover {
+      background: var(--control-hover);
+      color: var(--strong);
+      transform: rotate(6deg) scale(1.04);
+    }
+
+    .site-close[hidden] { display: none; }
+
+    .tabs {
+      position: fixed;
+      z-index: 10;
+      top: calc(50% - var(--H) / 2 - 86px);
+      left: 50%;
+      display: flex;
+      width: max-content;
+      transform: translateX(-50%);
+    }
+
+    .tab {
+      position: relative;
+      z-index: 1;
+      height: 23px;
+      margin-left: -1px;
+      padding: 0 11px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color .45s var(--ease);
+    }
+
+    .tab:first-child { margin-left: 0; }
+    .tab.is-active { color: #fff; }
+
+    .tab-indicator {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      height: 23px;
+      background: var(--cobalt);
+      transition: width .6s var(--ease), transform .6s var(--ease);
+      pointer-events: none;
+    }
+
+    .shelf {
+      position: fixed;
+      z-index: 5;
+      top: calc(50% - var(--H) / 2 - 40px);
+      left: 0;
+      right: 0;
+      height: calc(var(--H) + 80px);
+      perspective: 2200px;
+      perspective-origin: 50% 50%;
+      touch-action: pan-y;
+    }
+
+    .stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .tape {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .sp,
+    .cv {
+      position: absolute;
+      top: calc(var(--H) / -2);
+      height: var(--H);
+      border-radius: 2px;
+      background-repeat: no-repeat;
+      backface-visibility: hidden;
+    }
+
+    .sp {
+      left: calc(var(--ws) / -2);
+      width: var(--ws);
+      transform: translateZ(calc(var(--d) / 2));
+    }
+
+    .cv {
+      left: calc(var(--d) / -2);
+      width: var(--d);
+      transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+      box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
+    }
+
+    .sp::after,
+    .cv::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      background: #000;
+      content: "";
+      opacity: var(--shade, 0);
+      pointer-events: none;
+    }
+
+    .play-ring {
+      position: fixed;
+      z-index: 15;
+      top: calc(50% + var(--H) * .36);
+      left: calc(50% - var(--d) / 2 - 6px);
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--cobalt);
+      border-radius: 50%;
+      background: var(--play-bg);
+      color: var(--cobalt);
+      transform: translate(-50%, -50%);
+      transform-origin: center;
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    .play-ring::before {
+      width: 0;
+      height: 0;
+      margin-left: 2px;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 12px solid currentColor;
+      content: "";
+    }
+
+    .caption {
+      position: fixed;
+      z-index: 10;
+      top: calc(50% + var(--H) / 2 + 30px);
+      left: 50%;
+      display: flex;
+      width: min(92vw, 760px);
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .caption .mask {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .caption .mask span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .caption .mask-title {
+      height: 1.12em;
+      font-size: 31px;
+      line-height: 1.12;
+    }
+
+    .caption .mask-title span {
+      font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -.01em;
+      line-height: 1.12;
+    }
+
+    .caption .mask-sub {
+      height: 1.2em;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+
+    .caption .mask-sub span {
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      font-weight: 500;
+      letter-spacing: .09em;
+      line-height: 1.2;
+      color: var(--cobalt);
+      text-transform: uppercase;
+    }
+
+    .caption .mask-year {
+      height: 1.2em;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .caption .mask-year span {
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      font-weight: 500;
+      letter-spacing: .08em;
+      line-height: 1.2;
+    }
+
+    .arrow {
+      position: fixed;
+      z-index: 15;
+      top: calc(50% + var(--H) / 2 + 40px);
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .arrow.prev { left: 20px; }
+    .arrow.next { right: 20px; }
+
+    .arrow svg {
+      width: 18px;
+      height: 10px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .footer {
+      position: fixed;
+      z-index: 10;
+      right: 32px;
+      bottom: 26px;
+      left: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      pointer-events: none;
+    }
+
+    .footer a { pointer-events: auto; }
+
+    .detail {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: var(--sheet);
+      color: var(--ink);
+      visibility: hidden;
+    }
+
+    .detail-grid {
+      display: grid;
+      width: 100%;
+      min-height: 100vh;
+      height: 100vh;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 110px 6vw 56px 7vw;
+    }
+
+    .detail-left {
+      display: flex;
+      width: 100%;
+      max-width: 520px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-self: center;
+      gap: 18px;
+    }
+
+    .d-mask {
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .d-mask > * {
+      display: block;
+      margin: 0;
+      transform: translateY(110%);
+    }
+
+    .detail-sub {
+      color: var(--cobalt);
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .detail-title {
+      font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(44px, 5.4vw, 84px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.025em;
+    }
+
+    .detail-meta {
+      color: var(--muted);
+      font-family: "Inter Tight", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .detail-synopsis {
+      max-width: 42ch;
+      font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .detail-credit {
+      color: var(--muted);
+      font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+      font-size: 15px;
+      font-style: normal;
+      line-height: 1.5;
+    }
+
+    .detail-watch {
+      display: inline-flex;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--cobalt);
+      background: transparent;
+      color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .detail-poster {
+      display: flex;
+      height: min(78vh, 100%);
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      aspect-ratio: 474 / 900;
+    }
+
+    .detail-poster svg {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+    }
+
+    .h-probe {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 1px;
+      height: var(--H);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (pointer: fine) {
+      html,
+      body,
+      body * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='22' height='22'%3E%3Cpath fill='%23171719' stroke='%23ffffff' stroke-width='1.2' stroke-linejoin='round' d='M5.5 3.2 L18.8 11.4 L12.6 12.8 L9.9 19.6 Z'/%3E%3C/svg%3E") 5 3, auto !important;
+      }
+
+      html[data-theme="dark"],
+      html[data-theme="dark"] body,
+      html[data-theme="dark"] body * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='22' height='22'%3E%3Cpath fill='%23ffffff' stroke='%23171719' stroke-width='1.2' stroke-linejoin='round' d='M5.5 3.2 L18.8 11.4 L12.6 12.8 L9.9 19.6 Z'/%3E%3C/svg%3E") 5 3, auto !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root { --H: min(60vw, 40svh); }
+
+      .tabs { top: calc(50% - var(--H) / 2 - 70px); }
+      .tab { height: 23px; padding: 0 7px; font-size: 9px; }
+
+      .caption .mask-title { font-size: 24px; }
+      .caption .mask-sub,
+      .caption .mask-year { font-size: 9px; }
+
+      .arrow.prev { left: 6px; }
+      .arrow.next { right: 6px; }
+
+      .footer {
+        right: 16px;
+        bottom: 18px;
+        left: 16px;
+      }
+
+      .footer .lbl { font-size: 9px; }
+
+      .detail-grid {
+        height: auto;
+        min-height: 100%;
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 24px;
+        padding: 84px 22px 40px;
+      }
+
+      .detail-poster {
+        order: -1;
+        width: 100%;
+        height: 46svh;
+        aspect-ratio: auto;
+      }
+
+      .detail-poster svg { height: 100%; width: auto; }
+
+      .detail-title { font-size: 42px; }
+      .detail-synopsis { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page">
+    <nav class="tabs" aria-label="年代">
+      <button class="lbl box tab" type="button" data-decade="all" aria-pressed="false">全部</button>
+      <button class="lbl box tab" type="button" data-decade="1950s" aria-pressed="false">1950年代</button>
+      <button class="lbl box tab" type="button" data-decade="1960s" aria-pressed="false">1960年代</button>
+      <button class="lbl box tab" type="button" data-decade="1970s" aria-pressed="false">1970年代</button>
+      <button class="lbl box tab" type="button" data-decade="1980s" aria-pressed="false">1980年代</button>
+      <span class="tab-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <section class="shelf" id="shelf" aria-label="电影作品书架">
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <button class="play-ring" id="playRing" type="button" aria-label="打开电影"></button>
+
+    <div class="caption" aria-live="polite">
+      <div class="mask mask-title"><span>灰烬正午</span></div>
+      <div class="mask mask-sub"><span>NOON IN ASHES</span></div>
+      <div class="mask mask-year"><span>1971</span></div>
+    </div>
+
+    <button class="arrow prev" id="prevBtn" type="button" aria-label="上一部电影">
+      <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1 L1 5 L5 9"/><path d="M1 5 H17"/></svg>
+    </button>
+    <button class="arrow next" id="nextBtn" type="button" aria-label="下一部电影">
+      <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1 L17 5 L13 9"/><path d="M17 5 H1"/></svg>
+    </button>
+
+    <footer class="footer">
+      <span class="lbl">© 莱昂·瓦萨里 保留所有权利</span>
+      <span class="lbl"><a href="./apple-memoji-3d-avatar/">最新文章</a> · <a href="#">微博</a> / <a href="#">X</a></span>
+    </footer>
+  </div>
+
+  <nav class="nav glass" aria-label="站点导航">
+    <a class="brand" href="../">CHANG7AN</a>
+    <div class="nav-links">
+      <a class="is-active" href="../#articles" aria-current="page">文章</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+          <path d="M12 2.2v2.1M12 19.7v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M19.2 15.8A7.8 7.8 0 0 1 8.2 4.8 8.4 8.4 0 1 0 19.2 15.8Z" fill="currentColor" />
+          <circle cx="17.2" cy="6.2" r="1" fill="currentColor" opacity=".72" />
+        </svg>
+      </button>
+      <button class="site-close" id="siteClose" type="button" aria-label="关闭文章" title="关闭文章" hidden>×</button>
+    </div>
+  </nav>
+
+  <section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="detail-grid">
+      <div class="detail-left">
+        <div class="d-mask"><span class="detail-sub" id="detailSub"></span></div>
+        <div class="d-mask"><h2 class="detail-title" id="detailTitle"></h2></div>
+        <div class="d-mask"><span class="detail-meta" id="detailMeta"></span></div>
+        <div class="d-mask"><p class="detail-synopsis" id="detailSynopsis"></p></div>
+        <div class="d-mask"><p class="detail-credit">莱昂·瓦萨里 编导</p></div>
+        <div class="d-mask"><button class="detail-watch lbl" type="button">阅读全文</button></div>
+      </div>
+
+      <div class="detail-poster">
+        <svg viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <clipPath id="posterClip">
+              <rect width="474" height="900"/>
+            </clipPath>
+            <mask id="inkMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+              <rect x="-200" y="-200" width="874" height="1300" fill="#000"/>
+              <g filter="url(#inkFilter)" fill="#fff">
+                <circle class="blob" cx="150" cy="330" r="0"/>
+                <circle class="blob" cx="340" cy="600" r="0"/>
+                <circle class="blob" cx="250" cy="120" r="0"/>
+                <circle class="blob" cx="90" cy="760" r="0"/>
+                <circle class="blob" cx="400" cy="250" r="0"/>
+                <circle class="blob" cx="260" cy="860" r="0"/>
+                <circle class="blob" cx="230" cy="470" r="0"/>
+              </g>
+            </mask>
+            <filter id="inkFilter" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+          <g clip-path="url(#posterClip)">
+            <g mask="url(#inkMask)">
+              <image id="posterImage" x="0" y="0" width="474" height="900" preserveAspectRatio="none" href=""/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="h-probe" id="hProbe" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      const EASE = "cubic-bezier(.2,.8,.2,1)";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const SHEET = {
+        covers: [
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010644_837e04ca-2418-45c1-b8e0-0233265c4cd5.png&w=1744&q=85",
+          1744,
+          2336,
+        ],
+        spines: [
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010738_a3e47ead-18f2-4974-9468-06d16a25edc5.png&w=2688&q=85",
+          2688,
+          1152,
+        ],
+        fix: [
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010831_3ebb874b-93dc-433e-87ed-6299aba720f0.png&w=1520&q=85",
+          1520,
+          2688,
+        ],
+        fix2: [
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_092020_f96bc094-db7b-46de-9298-074a24e0a3b8.png&w=1520&q=85",
+          1520,
+          2688,
+        ],
+      };
+
+      const CROP = {
+        "spine-valley": ["spines", 266, 31, 189, 1089],
+        "spine-bluehour": ["spines", 492, 31, 189, 1089],
+        "spine-river": ["fix", 197, 54, 324, 2566],
+        "spine-summer": ["spines", 937, 31, 188, 1089],
+        "spine-green": ["spines", 1157, 31, 185, 1090],
+        "spine-noon": ["spines", 44, 32, 184, 1088],
+        "spine-observer": ["fix2", 371, 15, 349, 2655],
+        "spine-birds": ["spines", 1573, 31, 183, 1089],
+        "spine-storm": ["fix2", 808, 15, 347, 2656],
+        "spine-tide": ["spines", 2012, 31, 188, 1089],
+        "spine-war": ["spines", 2236, 31, 189, 1089],
+        "spine-door": ["spines", 2462, 31, 188, 1089],
+        "cover-valley": ["covers", 497, 72, 344, 659],
+        "cover-bluehour": ["covers", 914, 72, 342, 659],
+        "cover-river": ["covers", 1332, 72, 344, 659],
+        "cover-summer": ["covers", 74, 813, 344, 676],
+        "cover-green": ["covers", 497, 815, 344, 674],
+        "cover-noon": ["covers", 74, 72, 347, 659],
+        "cover-observer": ["covers", 915, 815, 342, 675],
+        "cover-birds": ["covers", 1331, 815, 345, 675],
+        "cover-storm": ["covers", 74, 1571, 345, 681],
+        "cover-tide": ["covers", 496, 1577, 343, 678],
+        "cover-war": ["covers", 913, 1579, 343, 676],
+        "cover-door": ["covers", 1331, 1579, 344, 677],
+      };
+
+      const FILMS = [
+        {
+          id: "valley", title: "寂静山谷", original: "The Silent Valley",
+          year: 1958, genre: "剧情", minutes: 104,
+          synopsis: "一位女教师回到当年放逐她父亲的山村，发现山谷一直替她保守着所有秘密。",
+          spine: "spine-valley", cover: "cover-valley",
+        },
+        {
+          id: "bluehour", title: "蓝色时刻", original: "The Blue Hour",
+          year: 1962, genre: "爱情", minutes: 97,
+          synopsis: "港口小镇漫长的一夜里，一位寡妇与一个陌生人用一个个小谎言彼此试探，直到天光耗尽。",
+          spine: "spine-bluehour", cover: "cover-bluehour",
+        },
+        {
+          id: "river", title: "盐河", original: "River of Salt",
+          year: 1964, genre: "剧情", minutes: 121,
+          synopsis: "兄弟俩拖着盐船顺流而下，要把盐送到一座早已不再需要他们的城市。",
+          spine: "spine-river", cover: "cover-river",
+        },
+        {
+          id: "summer", title: "最后的夏天", original: "The Last Summer",
+          year: 1966, genre: "剧情", minutes: 109,
+          synopsis: "水坝淹没村庄前的最后一个夏天，三个朋友点燃了一切无法带走的东西。",
+          spine: "spine-summer", cover: "cover-summer",
+        },
+        {
+          id: "green", title: "绿道", original: "The Green Road",
+          year: 1969, genre: "悬疑", minutes: 101,
+          synopsis: "一名测绘员在绘制林间道路时，总发现同一串脚印，永远比他早一天。",
+          spine: "spine-green", cover: "cover-green",
+        },
+        {
+          id: "noon", title: "灰烬正午", original: "Noon in Ashes",
+          year: 1971, genre: "西部", minutes: 112,
+          synopsis: "一名骑手穿过白色荒漠去了结旧债，却在最后一刻发现是谁派他来的。",
+          spine: "spine-noon", cover: "cover-noon",
+        },
+        {
+          id: "observer", title: "观察者", original: "The Observer",
+          year: 1973, genre: "惊悚", minutes: 96,
+          synopsis: "一名夜班守夜人开始怀疑，他看守的大楼也在暗中注视着他。",
+          spine: "spine-observer", cover: "cover-observer",
+        },
+        {
+          id: "birds", title: "坠落之鸟", original: "The Fallen Birds",
+          year: 1975, genre: "剧情", minutes: 118,
+          synopsis: "当边境小镇上空的鸟不再鸣叫，镇长女儿是唯一出去寻找原因的人。",
+          spine: "spine-birds", cover: "cover-birds",
+        },
+        {
+          id: "storm", title: "风暴中的灯", original: "Light in the Storm",
+          year: 1978, genre: "剧情", minutes: 127,
+          synopsis: "灯塔看守人和儿子在暴风雨中守了三天，同船漂来一个不肯说出名字的水手。",
+          spine: "spine-storm", cover: "cover-storm",
+        },
+        {
+          id: "tide", title: "长潮", original: "The Long Tide",
+          year: 1981, genre: "剧情", minutes: 99,
+          synopsis: "渔夫的妻子在码头墙上数着潮水，等待丈夫的船归来。",
+          spine: "spine-tide", cover: "cover-tide",
+        },
+        {
+          id: "war", title: "静默之战", original: "A Quiet War",
+          year: 1985, genre: "喜剧", minutes: 103,
+          synopsis: "两位邻居为一道花园墙打了三十年无声的仗，谁都不肯先说清一切从何而起。",
+          spine: "spine-war", cover: "cover-war",
+        },
+        {
+          id: "door", title: "红门", original: "Red Door",
+          year: 1989, genre: "惊悚", minutes: 114,
+          synopsis: "一家影院放映的最后夜晚，放映员跟着一卷来历不明的胶片穿过走廊。",
+          spine: "spine-door", cover: "cover-door",
+        },
+      ];
+
+      const PAGE = document.getElementById("page");
+      const SHELF = document.getElementById("shelf");
+      const STAGE = document.getElementById("stage");
+      const TABS = document.querySelector(".tabs");
+      const TAB_INDICATOR = document.querySelector(".tab-indicator");
+      const TAB_BUTTONS = [...document.querySelectorAll(".tab")];
+      const CAPTION_TITLE = document.querySelector(".caption .mask-title");
+      const CAPTION_SUB = document.querySelector(".caption .mask-sub");
+      const CAPTION_YEAR = document.querySelector(".caption .mask-year");
+      const PLAY_RING = document.getElementById("playRing");
+      const PREV_BTN = document.getElementById("prevBtn");
+      const NEXT_BTN = document.getElementById("nextBtn");
+      const DETAIL = document.getElementById("detail");
+      const SITE_CLOSE = document.getElementById("siteClose");
+      const THEME_TOGGLE = document.getElementById("themeToggle");
+      const DETAIL_SUB = document.getElementById("detailSub");
+      const DETAIL_TITLE = document.getElementById("detailTitle");
+      const DETAIL_META = document.getElementById("detailMeta");
+      const DETAIL_SYNOPSIS = document.getElementById("detailSynopsis");
+      const POSTER_IMAGE = document.getElementById("posterImage");
+      const BLOBS = [...document.querySelectorAll(".blob")];
+      const DETAIL_LINES = [...document.querySelectorAll(".detail .d-mask > *")];
+      const H_PROBE = document.getElementById("hProbe");
+      const BLOB_DELAYS = [0, 120, 220, 300, 360, 420, 180];
+      const BLOB_MAX = 720;
+
+      const COPIES = 3;
+      const FILM_COUNT = FILMS.length;
+      const TAPE_COUNT = FILM_COUNT * COPIES;
+      const DEFAULT_TAPE = 17;
+
+      const mod = (n, m) => ((n % m) + m) % m;
+      const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+      const smoothstep = (n) => n * n * (3 - 2 * n);
+      const smoothstepClamped = (n) => smoothstep(clamp(n));
+      const stepB = (r) => (Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : (r > 0 ? 0.5 : -0.5));
+      const easeOutCubic = (n) => 1 - Math.pow(1 - n, 3);
+
+      let W = window.innerWidth;
+      let H = 0;
+      let cy = window.innerHeight / 2;
+      let ws = 0;
+      let d = 0;
+      let gap = 0;
+      let s = DEFAULT_TAPE;
+      let T = DEFAULT_TAPE;
+      let hover = -1;
+      let activeFilm = FILMS.findIndex((film) => film.id === "noon");
+      let mx = W / 2;
+      let my = window.innerHeight / 2;
+      let tiltX = 0;
+      let tiltY = 0;
+      let onCover = false;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragT0 = 0;
+      let dragMoved = false;
+      let suppressClick = false;
+      let wheelTimer = 0;
+      let detailOpen = false;
+      let closingDetail = false;
+      let openedTape = DEFAULT_TAPE;
+      let lastFocus = null;
+      let blobRaf = 0;
+      const tapes = [];
+
+      function applyCrop(el, key) {
+        const crop = CROP[key];
+        const [sheetId, x, y, w, h] = crop;
+        const [url, Ws, Hs] = SHEET[sheetId];
+        el.style.backgroundImage = `url("${url}")`;
+        el.style.backgroundSize = `${(Ws / w) * 100}% ${(Hs / h) * 100}%`;
+        el.style.backgroundPosition = `${(x / (Ws - w)) * 100}% ${(y / (Hs - h)) * 100}%`;
+      }
+
+      function buildTapes() {
+        for (let copy = 0; copy < COPIES; copy++) {
+          for (let i = 0; i < FILM_COUNT; i++) {
+            const film = FILMS[i];
+            const v = copy * FILM_COUNT + i;
+            const el = document.createElement("div");
+            el.className = "tape";
+            const sp = document.createElement("div");
+            sp.className = "sp";
+            const cv = document.createElement("div");
+            cv.className = "cv";
+            applyCrop(sp, film.spine);
+            applyCrop(cv, film.cover);
+            el.appendChild(sp);
+            el.appendChild(cv);
+
+            const tape = { el, sp, cv, v, filmIndex: i, r: 0, lift: 0 };
+            tapes[v] = tape;
+
+            el.addEventListener("pointerenter", () => {
+              if (Math.abs(tape.r) > 0.5) hover = v;
+            });
+            el.addEventListener("pointerleave", () => {
+              if (hover === v) hover = -1;
+            });
+            el.addEventListener("click", () => {
+              if (suppressClick) {
+                suppressClick = false;
+                return;
+              }
+              if (Math.abs(tape.r) < 0.5) {
+                openDetail();
+              } else {
+                T = Math.round(T + tape.r);
+              }
+            });
+
+            STAGE.appendChild(el);
+          }
+        }
+      }
+
+      function preloadSheets() {
+        Object.values(SHEET).forEach(([url]) => {
+          const image = new Image();
+          image.src = url;
+        });
+      }
+
+      function layout() {
+        W = window.innerWidth;
+        cy = window.innerHeight / 2;
+        H = H_PROBE.getBoundingClientRect().height;
+        ws = H * 142 / 840;
+        d = H * 474 / 900;
+        gap = H * 0.03;
+        document.documentElement.style.setProperty("--ws", `${ws}px`);
+        document.documentElement.style.setProperty("--d", `${d}px`);
+        updateTabs(activeFilm);
+      }
+
+      function activeFilmIndex() {
+        return mod(Math.round(s), FILM_COUNT);
+      }
+
+      function captionLine(mask, text, dir, animate) {
+        const old = [...mask.children];
+        const span = document.createElement("span");
+        span.textContent = text;
+        mask.appendChild(span);
+
+        if (!animate || reduced) {
+          old.forEach((node) => node.remove());
+          return;
+        }
+
+        old.forEach((node) => {
+          const current = getComputedStyle(node).transform;
+          const from = current === "none" ? "translateY(0)" : current;
+          const animation = node.animate(
+            [{ transform: from }, { transform: `translateY(${-dir * 105}%)` }],
+            { duration: 650, easing: EASE, fill: "both" },
+          );
+          animation.finished.then(() => node.remove()).catch(() => {});
+        });
+
+        span.animate(
+          [{ transform: `translateY(${dir * 105}%)` }, { transform: "translateY(0)" }],
+          { duration: 650, easing: EASE, fill: "both" },
+        );
+      }
+
+      function setCaption(filmIndex, dir = 1, animate = true) {
+        const film = FILMS[filmIndex];
+        captionLine(CAPTION_TITLE, film.title, dir, animate);
+        captionLine(CAPTION_SUB, film.original, dir, animate);
+        captionLine(CAPTION_YEAR, String(film.year), dir, animate);
+      }
+
+      function updateTabs(filmIndex) {
+        const film = FILMS[filmIndex];
+        const decade = `${Math.floor(film.year / 10) * 10}s`;
+        let activeTab = null;
+        TAB_BUTTONS.forEach((button) => {
+          const active = button.dataset.decade === decade;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+          if (active) activeTab = button;
+        });
+        if (activeTab) {
+          TAB_INDICATOR.style.width = `${activeTab.offsetWidth}px`;
+          TAB_INDICATOR.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+        }
+      }
+
+      function jumpToFilm(filmIndex) {
+        const current = mod(Math.round(T), FILM_COUNT);
+        let delta = mod(filmIndex - current, FILM_COUNT);
+        if (delta > FILM_COUNT / 2) delta -= FILM_COUNT;
+        T = Math.round(T) + delta;
+      }
+
+      function getCoverRect() {
+        const tape = tapes[mod(openedTape, TAPE_COUNT)];
+        return tape.cv.getBoundingClientRect();
+      }
+
+      function setBlobs(radius) {
+        BLOBS.forEach((blob) => blob.setAttribute("r", String(radius)));
+      }
+
+      function resetDetailLines() {
+        DETAIL_LINES.forEach((line) => {
+          line.getAnimations().forEach((animation) => animation.cancel());
+          line.style.transform = "translateY(110%)";
+        });
+      }
+
+      function animateBlobs() {
+        cancelAnimationFrame(blobRaf);
+        if (reduced) {
+          setBlobs(BLOB_MAX);
+          return;
+        }
+        const start = performance.now() + 520;
+        const lastAllowed = 2400;
+        const loop = (now) => {
+          const elapsed = now - start;
+          BLOBS.forEach((blob, index) => {
+            const progress = clamp((elapsed - BLOB_DELAYS[index]) / 1250);
+            blob.setAttribute("r", String(BLOB_MAX * easeOutCubic(progress)));
+          });
+          if (elapsed < lastAllowed) blobRaf = requestAnimationFrame(loop);
+        };
+        blobRaf = requestAnimationFrame(loop);
+      }
+
+      function fillDetail(film) {
+        DETAIL_SUB.textContent = film.original;
+        DETAIL_TITLE.textContent = film.title;
+        DETAIL_META.textContent = `${film.year} / ${film.genre} / ${film.minutes} 分钟`;
+        DETAIL_SYNOPSIS.textContent = film.synopsis;
+
+        const crop = CROP[film.cover];
+        const [sheetId, x, y, w, h] = crop;
+        const [url, Ws, Hs] = SHEET[sheetId];
+        POSTER_IMAGE.setAttribute("href", url);
+        POSTER_IMAGE.setAttribute("x", String(-x * 474 / w));
+        POSTER_IMAGE.setAttribute("y", String(-y * 900 / h));
+        POSTER_IMAGE.setAttribute("width", String(Ws * 474 / w));
+        POSTER_IMAGE.setAttribute("height", String(Hs * 900 / h));
+      }
+
+      function openDetail() {
+        if (detailOpen || closingDetail) return;
+        const filmIndex = activeFilm;
+        const film = FILMS[filmIndex];
+        openedTape = mod(Math.round(s), TAPE_COUNT);
+        T = Math.round(T);
+        hover = -1;
+
+        fillDetail(film);
+        setBlobs(0);
+        resetDetailLines();
+
+        const rect = getCoverRect();
+        const coverCenterX = rect.left + rect.width / 2;
+        const coverCenterY = rect.top + rect.height / 2;
+        const top = rect.top;
+        const right = window.innerWidth - rect.right;
+        const bottom = window.innerHeight - rect.bottom;
+        const left = rect.left;
+
+        detailOpen = true;
+        lastFocus = document.activeElement;
+        PAGE.inert = true;
+        SITE_CLOSE.hidden = false;
+        DETAIL.style.visibility = "visible";
+        DETAIL.setAttribute("aria-hidden", "false");
+        DETAIL.style.transformOrigin = `${coverCenterX}px ${coverCenterY}px`;
+        DETAIL.style.transform = "rotate(-4.5deg)";
+        DETAIL.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`;
+
+        DETAIL.getAnimations().forEach((animation) => animation.cancel());
+        const sheet = DETAIL.animate(
+          [
+            {
+              clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`,
+              transform: "rotate(-4.5deg)",
+            },
+            {
+              clipPath: "inset(0px 0px 0px 0px round 0px)",
+              transform: "rotate(0deg)",
+            },
+          ],
+          { duration: reduced ? 1 : 1050, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" },
+        );
+
+        if (sheet.finished) {
+          sheet.finished.catch(() => {}).then(() => {
+            if (detailOpen) {
+              DETAIL.style.transform = "rotate(0deg)";
+              DETAIL.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+            }
+          });
+        }
+
+        DETAIL_LINES.forEach((line, index) => {
+          line.style.transform = "translateY(110%)";
+          line.animate(
+            [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
+            {
+              duration: reduced ? 1 : 900,
+              delay: reduced ? 0 : 620 + index * 75,
+              easing: EASE,
+              fill: "both",
+            },
+          );
+        });
+
+        animateBlobs();
+        window.setTimeout(() => {
+          if (detailOpen) SITE_CLOSE.focus({ preventScroll: true });
+        }, reduced ? 0 : 650);
+      }
+
+      function hideDetail() {
+        DETAIL.style.visibility = "hidden";
+        DETAIL.setAttribute("aria-hidden", "true");
+        DETAIL.getAnimations().forEach((animation) => animation.cancel());
+        DETAIL_LINES.forEach((line) => line.getAnimations().forEach((animation) => animation.cancel()));
+        cancelAnimationFrame(blobRaf);
+        DETAIL.style.transform = "";
+        DETAIL.style.clipPath = "";
+        DETAIL.style.transformOrigin = "";
+        PAGE.inert = false;
+        SITE_CLOSE.hidden = true;
+        detailOpen = false;
+        closingDetail = false;
+        setBlobs(0);
+        resetDetailLines();
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+      }
+
+      function closeDetail() {
+        if (!detailOpen || closingDetail) return;
+        closingDetail = true;
+        cancelAnimationFrame(blobRaf);
+        DETAIL_LINES.forEach((line) => line.getAnimations().forEach((animation) => animation.cancel()));
+
+        const rect = getCoverRect();
+        const coverCenterX = rect.left + rect.width / 2;
+        const coverCenterY = rect.top + rect.height / 2;
+        const top = rect.top;
+        const right = window.innerWidth - rect.right;
+        const bottom = window.innerHeight - rect.bottom;
+        const left = rect.left;
+
+        DETAIL.style.transformOrigin = `${coverCenterX}px ${coverCenterY}px`;
+        DETAIL.style.transform = "rotate(0deg)";
+        DETAIL.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+        DETAIL.getAnimations().forEach((animation) => animation.cancel());
+
+        const sheet = DETAIL.animate(
+          [
+            {
+              clipPath: "inset(0px 0px 0px 0px round 0px)",
+              transform: "rotate(0deg)",
+            },
+            {
+              clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`,
+              transform: "rotate(-4.5deg)",
+            },
+          ],
+          { duration: reduced ? 1 : 850, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" },
+        );
+
+        sheet.finished.catch(() => {}).then(() => {
+          hideDetail();
+        });
+      }
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - (frame.last || now)) / 1000);
+        frame.last = now;
+
+        const spring = dragging ? 18 : 5.2;
+        if (reduced) {
+          s = T;
+        } else {
+          s += (T - s) * (1 - Math.exp(-spring * dt));
+          if (Math.abs(T - s) < 0.0001) s = T;
+        }
+
+        if (s > 4 * TAPE_COUNT || s < -4 * TAPE_COUNT) {
+          const shift = Math.round(s / TAPE_COUNT) * TAPE_COUNT;
+          s -= shift;
+          T -= shift;
+        }
+
+        const active = activeFilmIndex();
+        if (active !== activeFilm) {
+          const dir = Math.sign(T - s) || 1;
+          activeFilm = active;
+          setCaption(activeFilm, dir, true);
+          updateTabs(activeFilm);
+        }
+
+        const settled = Math.abs(T - s) < 0.3;
+        onCover =
+          !detailOpen &&
+          settled &&
+          Math.abs(mx - W / 2) < 0.55 * d &&
+          Math.abs(my - cy) < 0.55 * H;
+
+        const targetTiltY = onCover ? ((mx - W / 2) / (0.55 * d)) * 9 : ((mx - W / 2) / W) * 5;
+        const targetTiltX = onCover ? (-(my - cy) / (H / 2)) * 6 : 0;
+        const tiltFactor = reduced ? 1 : 1 - Math.exp(-7 * dt);
+        tiltY += (targetTiltY - tiltY) * tiltFactor;
+        tiltX += (targetTiltX - tiltX) * tiltFactor;
+
+        let nearestV = mod(Math.round(s), TAPE_COUNT);
+
+        tapes.forEach((tape) => {
+          const r = ((tape.v - s + TAPE_COUNT / 2) % TAPE_COUNT + TAPE_COUNT) % TAPE_COUNT - TAPE_COUNT / 2;
+          tape.r = r;
+          const openness = smoothstepClamped(1 - Math.abs(r));
+          const liftTarget = hover === tape.v && Math.abs(r) > 0.5 ? 1 : 0;
+          const liftFactor = reduced ? 1 : 1 - Math.exp(-12 * dt);
+          tape.lift += (liftTarget - tape.lift) * liftFactor;
+
+          const x = r * (ws + gap) + (d - ws + 1.6 * gap) * stepB(r);
+          const y = -openness * 0.025 * H - tape.lift * 0.045 * H;
+          const z = openness * 0.2 * H;
+          const rotateZ = -4.5 * openness;
+          const rotateX = tiltX * openness;
+          const rotateY = -90 * openness + tiltY * openness;
+
+          tape.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rotateZ}deg) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+          tape.el.style.zIndex = String(Math.round(100 - Math.abs(r) * 4));
+          tape.sp.style.setProperty("--shade", String(openness * 0.55));
+          tape.cv.style.setProperty("--shade", String((1 - openness) * 0.5));
+          tape.el.style.visibility = Math.abs(x) > W / 2 + 1.5 * d ? "hidden" : "visible";
+
+          if (tape.v === nearestV) nearestV = tape.v;
+        });
+
+        const playScale = detailOpen
+          ? 0
+          : smoothstepClamped(1 - Math.abs(T - s) * 3);
+        PLAY_RING.style.transform = `translate(-50%, -50%) scale(${playScale})`;
+
+        requestAnimationFrame(frame);
+      }
+
+      function onPointerMove(event) {
+        mx = event.clientX;
+        my = event.clientY;
+
+        if (!dragging) return;
+        const dx = event.clientX - dragStartX;
+        if (Math.abs(dx) > 5) dragMoved = true;
+        if (dragMoved) {
+          T = dragT0 - dx / (ws + gap);
+        }
+      }
+
+      function onPointerUp() {
+        if (!dragging) return;
+        dragging = false;
+        if (dragMoved) {
+          T = Math.round(T);
+          suppressClick = true;
+          window.setTimeout(() => { suppressClick = false; }, 80);
+        }
+      }
+
+      SHELF.addEventListener("pointerdown", (event) => {
+        if (detailOpen || event.button !== 0) return;
+        dragging = true;
+        dragMoved = false;
+        dragStartX = event.clientX;
+        dragT0 = T;
+      });
+
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (detailOpen) return;
+          event.preventDefault();
+          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          T += (delta / (ws + gap)) * 0.5;
+          window.clearTimeout(wheelTimer);
+          wheelTimer = window.setTimeout(() => { T = Math.round(T); }, 160);
+        },
+        { passive: false },
+      );
+
+      window.addEventListener("keydown", (event) => {
+        if (detailOpen) {
+          if (event.key === "Escape") closeDetail();
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          T = Math.round(T) - 1;
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          T = Math.round(T) + 1;
+        } else if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
+          openDetail();
+        }
+      });
+
+      PLAY_RING.addEventListener("click", openDetail);
+      PREV_BTN.addEventListener("click", () => { T = Math.round(T) - 1; });
+      NEXT_BTN.addEventListener("click", () => { T = Math.round(T) + 1; });
+      SITE_CLOSE.addEventListener("click", closeDetail);
+
+      function syncThemeToggle() {
+        const dark = document.documentElement.dataset.theme === "dark";
+        THEME_TOGGLE.setAttribute("aria-pressed", String(dark));
+        THEME_TOGGLE.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
+        THEME_TOGGLE.title = dark ? "切换到浅色模式" : "切换到深色模式";
+      }
+
+      THEME_TOGGLE.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try {
+          window.localStorage.setItem("chang7an-theme", next);
+        } catch (error) {
+          // Keep the theme for this session when storage is unavailable.
+        }
+        syncThemeToggle();
+      });
+
+      syncThemeToggle();
+
+      TAB_BUTTONS.forEach((button) => {
+        button.addEventListener("click", () => {
+          const map = { all: 0, "1950s": 0, "1960s": 1, "1970s": 5, "1980s": 9 };
+          jumpToFilm(map[button.dataset.decade] ?? 0);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        layout();
+      });
+
+      preloadSheets();
+      buildTapes();
+      layout();
+      updateTabs(activeFilm);
+      window.setTimeout(() => updateTabs(activeFilm), 400);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateTabs(activeFilm));
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

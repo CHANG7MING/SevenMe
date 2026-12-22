@@ -85,7 +85,7 @@
       --control-hover: rgba(255, 255, 255, .82);
       --active: rgba(20, 20, 24, .07);
       --nav-bg: rgba(255, 255, 255, .72);
-      --preview-bg: rgba(255, 255, 255, .6);
+      --preview-bg: rgba(255, 255, 255, .52);
       --nav-border: rgba(255, 255, 255, .72);
       --nav-shadow: 0 18px 60px rgba(30, 30, 35, .09);
       --play-bg: rgba(255, 255, 255, .82);
@@ -116,7 +116,7 @@
       --control-hover: rgba(255, 255, 255, .16);
       --active: rgba(255, 255, 255, .12);
       --nav-bg: rgba(17, 17, 19, .78);
-      --preview-bg: rgba(18, 18, 20, .64);
+      --preview-bg: rgba(18, 18, 20, .58);
       --nav-border: rgba(255, 255, 255, .18);
       --nav-shadow: 0 18px 60px rgba(0, 0, 0, .48);
       --play-bg: rgba(18, 16, 24, .78);
@@ -694,7 +694,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      aspect-ratio: 3 / 5;
+      aspect-ratio: 948 / 1800;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: var(--control);
@@ -706,7 +706,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
     }
 
@@ -832,17 +832,19 @@
     .all-preview {
       position: fixed;
       z-index: 70;
-      display: block;
+      display: flex;
       width: min(390px, calc(100vw - 32px));
-      max-height: min(440px, calc(100vh - 120px));
-      overflow-y: auto;
+      height: 360px;
+      max-height: calc(100vh - 120px);
+      flex-direction: column;
+      overflow: hidden;
       padding: 20px 22px 18px;
       border: 1px solid var(--nav-border);
       border-radius: 12px;
       background: var(--preview-bg);
       box-shadow: var(--nav-shadow);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -857,6 +859,7 @@
     }
 
     .all-preview-kicker {
+      flex: none;
       margin: 0 0 9px;
       color: var(--cobalt);
       font-size: 9.5px;
@@ -866,27 +869,42 @@
     }
 
     .all-preview-title {
+      display: -webkit-box;
+      flex: none;
+      overflow: hidden;
       margin: 0;
       font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
       font-size: 25px;
       font-weight: 400;
       line-height: 1.2;
       text-wrap: balance;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
     }
 
     .all-preview-subtitle {
+      display: -webkit-box;
+      flex: none;
+      overflow: hidden;
       margin: 10px 0 0;
       color: var(--muted-strong);
       font-size: 12px;
       line-height: 1.55;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
     .all-preview-excerpt {
+      min-height: 0;
+      flex: 1;
+      overflow: hidden;
       margin: 14px 0 0;
       color: var(--muted);
       font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
       font-size: 13.5px;
       line-height: 1.65;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%);
     }
 
     .all-preview-excerpt::after {
@@ -1617,12 +1635,13 @@
         d = H * 474 / 900;
         gap = H * 0.03;
         const introBottom = SHELF_INTRO.getBoundingClientRect().bottom;
-        const desiredTop = introBottom + 18;
-        const shift = desiredTop - (window.innerHeight / 2 - H / 2);
+        const allTop = introBottom + 18;
+        const shelfTop = introBottom + 44;
+        const shift = shelfTop - (window.innerHeight / 2 - H / 2);
         document.documentElement.style.setProperty("--ws", `${ws}px`);
         document.documentElement.style.setProperty("--d", `${d}px`);
         document.documentElement.style.setProperty("--shelf-shift", `${Math.max(0, shift)}px`);
-        document.documentElement.style.setProperty("--all-top", `${Math.round(desiredTop)}px`);
+        document.documentElement.style.setProperty("--all-top", `${Math.round(allTop)}px`);
       }
 
       function filmCoverUrl(film) {
@@ -1658,11 +1677,23 @@
         const rect = card.getBoundingClientRect();
         const previewRect = ALL_PREVIEW.getBoundingClientRect();
         const margin = 16;
-        let left = rect.right + 18;
-        if (left + previewRect.width > window.innerWidth - margin) left = rect.left - previewRect.width - 18;
-        left = Math.max(margin, Math.min(left, window.innerWidth - previewRect.width - margin));
+        const gap = 18;
+        const spaceRight = window.innerWidth - rect.right - margin;
+        const spaceLeft = rect.left - margin;
+        let left;
+        if (previewRect.width + gap <= spaceRight) {
+          left = rect.right + gap;
+        } else if (previewRect.width + gap <= spaceLeft) {
+          left = rect.left - previewRect.width - gap;
+        } else {
+          left = Math.max(margin, Math.min(rect.left, window.innerWidth - previewRect.width - margin));
+        }
         let top = rect.top;
-        if (top + previewRect.height > window.innerHeight - margin) top = window.innerHeight - previewRect.height - margin;
+        const spaceBelow = window.innerHeight - rect.top - margin;
+        if (previewRect.height > spaceBelow) {
+          const aboveTop = rect.top - previewRect.height - gap;
+          top = aboveTop >= 84 ? aboveTop : window.innerHeight - previewRect.height - margin;
+        }
         top = Math.max(84, top);
         ALL_PREVIEW.style.left = `${left}px`;
         ALL_PREVIEW.style.top = `${top}px`;
@@ -1679,7 +1710,7 @@
           const blocks = [...prose.querySelectorAll("p, li")]
             .map((node) => node.textContent.replace(/\s+/g, " ").trim())
             .filter(Boolean);
-          const text = blocks.slice(0, 4).join(" ");
+          const text = blocks.slice(0, 8).join(" ");
           return text ? (text.length > 360 ? `${text.slice(0, 360)}…` : text) : film.synopsis;
         } catch (error) {
           return film.synopsis;

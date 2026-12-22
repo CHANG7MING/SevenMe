@@ -544,6 +544,12 @@
       stroke-linejoin: round;
     }
 
+    .arrow:disabled {
+      opacity: 0.22;
+      cursor: default;
+      pointer-events: none;
+    }
+
     .footer {
       position: fixed;
       z-index: 10;
@@ -1077,18 +1083,12 @@
       const BLOB_MAX = 720;
 
       const FILM_COUNT = FILMS.length;
-      const COPIES = FILM_COUNT > 2 ? 3 : 1;
+      const COPIES = 1;
       const TAPE_COUNT = FILM_COUNT * COPIES;
-      const DEFAULT_TAPE = Math.floor(TAPE_COUNT / 2);
+      const DEFAULT_TAPE = Math.max(0, FILM_COUNT - 1);
 
       const mod = (n, m) => ((n % m) + m) % m;
-      // With exactly two books, one copy of each makes the same book appear
-      // with its neighbour on either side depending on the travel direction.
-      // Keep the closed book consistently on the left while they share the shelf.
-      const normalizeTarget = (value) => {
-        if (FILM_COUNT !== 2) return Math.round(value);
-        return mod(Math.round(value), FILM_COUNT) === 1 ? 1 : 2;
-      };
+      const clampTarget = (value) => Math.max(0, Math.min(FILM_COUNT - 1, Math.round(value)));
       const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
       const smoothstep = (n) => n * n * (3 - 2 * n);
       const smoothstepClamped = (n) => smoothstep(clamp(n));
@@ -1174,7 +1174,7 @@
               if (Math.abs(tape.r) < 0.5) {
                 openArticle();
               } else {
-                T = normalizeTarget(T + tape.r);
+                T = clampTarget(T + tape.r);
               }
             });
 
@@ -1202,7 +1202,7 @@
       }
 
       function activeFilmIndex() {
-        return mod(Math.round(s), FILM_COUNT);
+        return clampTarget(s);
       }
 
       function captionLine(mask, text, dir, animate) {
@@ -1240,14 +1240,11 @@
       }
 
       function jumpToFilm(filmIndex) {
-        const current = mod(Math.round(T), FILM_COUNT);
-        let delta = mod(filmIndex - current, FILM_COUNT);
-        if (delta > FILM_COUNT / 2) delta -= FILM_COUNT;
-        T = normalizeTarget(T + delta);
+        T = clampTarget(filmIndex);
       }
 
       function getCoverRect() {
-        const tape = tapes[mod(openedTape, TAPE_COUNT)];
+        const tape = tapes[clampTarget(openedTape)];
         return tape.cv.getBoundingClientRect();
       }
 
@@ -1330,7 +1327,7 @@
         if (articleOpen) return;
         const film = FILMS[activeFilm];
         if (!film?.href) return;
-        openedTape = mod(Math.round(s), TAPE_COUNT);
+        openedTape = clampTarget(s);
         const rect = getCoverRect();
         ARTICLE_DETAIL.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
         ARTICLE_DETAIL.style.setProperty("--origin-y", `${rect.top + rect.height / 2}px`);
@@ -1371,8 +1368,8 @@
           window.location.assign(film.href);
           return;
         }
-        openedTape = mod(Math.round(s), TAPE_COUNT);
-        T = normalizeTarget(T);
+        openedTape = clampTarget(s);
+        T = clampTarget(T);
         hover = -1;
 
         fillDetail(film);
@@ -1506,18 +1503,16 @@
           if (Math.abs(T - s) < 0.0001) s = T;
         }
 
-        if (s > 4 * TAPE_COUNT || s < -4 * TAPE_COUNT) {
-          const shift = Math.round(s / TAPE_COUNT) * TAPE_COUNT;
-          s -= shift;
-          T -= shift;
-        }
-
         const active = activeFilmIndex();
         if (active !== activeFilm) {
           const dir = Math.sign(T - s) || 1;
           activeFilm = active;
           setCaption(activeFilm, dir, true);
         }
+        const atStart = T <= 0;
+        const atEnd = T >= FILM_COUNT - 1;
+        if (PREV_BTN.disabled !== atStart) PREV_BTN.disabled = atStart;
+        if (NEXT_BTN.disabled !== atEnd) NEXT_BTN.disabled = atEnd;
 
         const settled = Math.abs(T - s) < 0.3;
         onCover =
@@ -1532,10 +1527,8 @@
         tiltY += (targetTiltY - tiltY) * tiltFactor;
         tiltX += (targetTiltX - tiltX) * tiltFactor;
 
-        let nearestV = mod(Math.round(s), TAPE_COUNT);
-
         tapes.forEach((tape) => {
-          const r = ((tape.v - s + TAPE_COUNT / 2) % TAPE_COUNT + TAPE_COUNT) % TAPE_COUNT - TAPE_COUNT / 2;
+          const r = tape.v - s;
           tape.r = r;
           const openness = smoothstepClamped(1 - Math.abs(r));
           const liftTarget = hover === tape.v && Math.abs(r) > 0.5 ? 1 : 0;
@@ -1555,7 +1548,6 @@
           tape.cv.style.setProperty("--shade", String((1 - openness) * 0.5));
           tape.el.style.visibility = Math.abs(x) > W / 2 + 1.5 * d ? "hidden" : "visible";
 
-          if (tape.v === nearestV) nearestV = tape.v;
         });
 
         requestAnimationFrame(frame);
@@ -1569,8 +1561,7 @@
         const dx = event.clientX - dragStartX;
         if (Math.abs(dx) > 5) dragMoved = true;
         if (dragMoved) {
-          if (FILM_COUNT === 2) dragDx = dx;
-          else T = dragT0 - dx / (ws + gap);
+          dragDx = dx;
         }
       }
 
@@ -1578,10 +1569,10 @@
         if (!dragging) return;
         dragging = false;
         if (dragMoved) {
-          if (FILM_COUNT === 2 && dragDx !== 0) {
-            T = normalizeTarget(T + (dragDx < 0 ? 1 : -1));
+          if (dragDx !== 0) {
+            T = clampTarget(T + (dragDx < 0 ? 1 : -1));
           }
-          T = normalizeTarget(T);
+          T = clampTarget(T);
           suppressClick = true;
           window.setTimeout(() => { suppressClick = false; }, 80);
         }
@@ -1593,7 +1584,6 @@
         dragMoved = false;
         dragDx = 0;
         dragStartX = event.clientX;
-        dragT0 = T;
       });
 
       window.addEventListener("pointermove", onPointerMove);
@@ -1606,20 +1596,12 @@
           if (detailOpen || FILM_COUNT <= 1) return;
           event.preventDefault();
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-          if (FILM_COUNT === 2) {
-            // With two books, let one scroll gesture switch once instead of
-            // accumulating fractional positions that snap in the wrong direction.
-            wheelAccum += delta;
-            window.clearTimeout(wheelTimer);
-            wheelTimer = window.setTimeout(() => {
-              if (Math.abs(wheelAccum) > 24) T = normalizeTarget(T + Math.sign(wheelAccum));
-              wheelAccum = 0;
-            }, 160);
-            return;
-          }
-          T += (delta / (ws + gap)) * 0.5;
+          wheelAccum += delta;
           window.clearTimeout(wheelTimer);
-          wheelTimer = window.setTimeout(() => { T = normalizeTarget(T); }, 160);
+          wheelTimer = window.setTimeout(() => {
+            if (Math.abs(wheelAccum) > 24) T = clampTarget(T + Math.sign(wheelAccum));
+            wheelAccum = 0;
+          }, 160);
         },
         { passive: false },
       );
@@ -1641,10 +1623,10 @@
         }
         if (event.key === "ArrowLeft") {
           event.preventDefault();
-          T = normalizeTarget(T - 1);
+          T = clampTarget(T - 1);
         } else if (event.key === "ArrowRight") {
           event.preventDefault();
-          T = normalizeTarget(T + 1);
+          T = clampTarget(T + 1);
         } else if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
           openArticle();
         }
@@ -1657,8 +1639,8 @@
         if (filmIndex >= 0) jumpToFilm(filmIndex);
       });
 
-      PREV_BTN.addEventListener("click", () => { T = normalizeTarget(T - 1); });
-      NEXT_BTN.addEventListener("click", () => { T = normalizeTarget(T + 1); });
+      PREV_BTN.addEventListener("click", () => { T = clampTarget(T - 1); });
+      NEXT_BTN.addEventListener("click", () => { T = clampTarget(T + 1); });
       ARTICLE_CLOSE.addEventListener("click", closeArticle);
       SITE_CLOSE.addEventListener("click", () => {
         if (articleOpen) {

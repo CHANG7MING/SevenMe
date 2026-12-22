@@ -2420,10 +2420,11 @@ html[data-embedded="true"] .article-main {
 
 .article-header h1 {
   margin: 0;
-  font-size: clamp(38px, 4.6vw, 64px);
+  font-size: 36px;
   line-height: 1.05;
   font-weight: 690;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .article-subtitle {
@@ -2759,7 +2760,7 @@ html[data-embedded="true"] .article-main {
   }
 
   .article-header h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .article-pager {

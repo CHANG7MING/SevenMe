@@ -33,7 +33,7 @@ export const chapters: Chapter[] = [
       ["DESIGN", "SevenDesign", "覆盖设计原则、页面预设、组件选型、动效规则，以及代码与视觉复审的产品设计 Skill。", "https://github.com/CHANG7MING/SevenDesign", "/SevenMe/skill-art/seven-design.png"],
       ["VISUALIZE", "SevenVisual", "用锁定角色、漫画墨线与空间规则生成风格一致、关系正确的解释性视觉。", "https://github.com/CHANG7MING/SevenVisual", "/SevenMe/skill-art/seven-visual.png"],
       ["PROCESS", "SevenCompress", "检查媒体参数并在质量、格式和目标体积之间取舍，压缩后继续验证实际结果。", "https://github.com/CHANG7MING/SevenCompress", "/SevenMe/skill-art/seven-compress.png"],
-      ["AVATAR", "Seven3DAvatar", "把一张正面参考图变成可旋转、能眨眼、能张嘴的 3D 悬浮头像，含绑定、表情与六角度验收。", "https://github.com/CHANG7MING/Seven3DAvatar", "/SevenMe/skill-art/seven-3d-avatar.png"],
+      ["AVATAR", "Seven3DAvatar", "把一张正面参考图变成可旋转、能眨眼、能张嘴的 3D 悬浮头像，含绑定、表情与六角度验收。", "https://github.com/CHANG7MING/Seven3DAvatar", "/SevenMe/skill-art/seven-3d-avatar.png?v=2"],
     ],
   },
   {

@@ -888,8 +888,8 @@
     </section>
 
     <div class="caption" aria-live="polite">
-      <div class="mask mask-title"><span>3D 头像</span></div>
-      <div class="mask mask-sub"><span>APPLE MEMOJI</span></div>
+      <div class="mask mask-title"><span>工作流落地</span></div>
+      <div class="mask mask-sub"><span>AI NATIVE</span></div>
       <div class="mask mask-year"><span>2026 年 12 月</span></div>
     </div>
 
@@ -1006,11 +1006,15 @@
       const SHEET = {
         bookCover: ["./apple-memoji-3d-avatar/book-cover.png?v=3", 948, 1800],
         bookSpine: ["./apple-memoji-3d-avatar/book-spine.png?v=2", 284, 1680],
+        bookCoverAi: ["./ai-native-implementation/book-cover.png?v=1", 948, 1800],
+        bookSpineAi: ["./ai-native-implementation/book-spine.png?v=1", 284, 1680],
       };
 
       const CROP = {
         "cover-3d": ["bookCover", 0, 0, 948, 1800, true],
         "spine-3d": ["bookSpine", 0, 0, 284, 1680, true],
+        "cover-ai": ["bookCoverAi", 0, 0, 948, 1800, true],
+        "spine-ai": ["bookSpineAi", 0, 0, 284, 1680, true],
       };
 
       // One entry per article. As the article list grows, add entries here:
@@ -1029,6 +1033,19 @@
           href: "./apple-memoji-3d-avatar/?v=2",
           spine: "spine-3d",
           cover: "cover-3d",
+        },
+        {
+          id: "ai-native-implementation",
+          title: "工作流落地",
+          original: "AI NATIVE",
+          date: "2026 年 12 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 15,
+          synopsis: "从 AGENTS.md 到独立审核：一套可以照着落地并检查的 AI Native 工作流。",
+          href: "./ai-native-implementation/?v=1",
+          spine: "spine-ai",
+          cover: "cover-ai",
         },
       ];
 
@@ -1080,7 +1097,7 @@
       let s = DEFAULT_TAPE;
       let T = DEFAULT_TAPE;
       let hover = -1;
-      let activeFilm = 0;
+      let activeFilm = DEFAULT_TAPE % FILM_COUNT;
       let mx = W / 2;
       let my = window.innerHeight / 2;
       let tiltX = 0;

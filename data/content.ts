@@ -61,10 +61,11 @@ export const chapters: Chapter[] = [
     heading: "公开我的判断与过程。",
     description: "关于 AI 应用、Agent、全栈工程、产品设计，以及尚未得到答案的问题。",
     note: "文章是思考留下的痕迹，也是和别人建立连接的方式。",
-    items: [articles[0].title, "Agent 产品真正的边界", "把 Skills 当成软件来设计", "关于 CHANG7AN"],
+    items: [articles[0].title, articles[1].title, "Agent 产品真正的边界", "把 Skills 当成软件来设计", "关于 CHANG7AN"],
     detailIntro: "文章覆盖 AI 应用、Agent、全栈工程和产品设计，并保留一个完整的个人介绍页面。",
     details: [
       [articles[0].meta, articles[0].title, articles[0].description, `${basePath}/articles/${articles[0].slug}/`],
+      [articles[1].meta, articles[1].title, articles[1].description, `${basePath}/articles/${articles[1].slug}/`],
       ["AI NATIVE", "Agent 产品真正的边界", "从聊天框走向可执行、可验证、可恢复的工作系统。"],
       ["ENGINEERING", "把 Skills 当成软件来设计", "版本、接口、测试和文档为何同样适用于个人方法。"],
       ["PRODUCT", "技术选择背后的产品判断", "什么时候追求能力上限，什么时候优先可靠与清晰。"],

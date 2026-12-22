@@ -1082,6 +1082,13 @@
       const DEFAULT_TAPE = Math.floor(TAPE_COUNT / 2);
 
       const mod = (n, m) => ((n % m) + m) % m;
+      // With exactly two books, one copy of each makes the same book appear
+      // with its neighbour on either side depending on the travel direction.
+      // Keep the closed book consistently on the left while they share the shelf.
+      const normalizeTarget = (value) => {
+        if (FILM_COUNT !== 2) return Math.round(value);
+        return mod(Math.round(value), FILM_COUNT) === 1 ? 1 : 2;
+      };
       const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
       const smoothstep = (n) => n * n * (3 - 2 * n);
       const smoothstepClamped = (n) => smoothstep(clamp(n));
@@ -1165,7 +1172,7 @@
               if (Math.abs(tape.r) < 0.5) {
                 openArticle();
               } else {
-                T = Math.round(T + tape.r);
+                T = normalizeTarget(T + tape.r);
               }
             });
 
@@ -1234,7 +1241,7 @@
         const current = mod(Math.round(T), FILM_COUNT);
         let delta = mod(filmIndex - current, FILM_COUNT);
         if (delta > FILM_COUNT / 2) delta -= FILM_COUNT;
-        T = Math.round(T) + delta;
+        T = normalizeTarget(T + delta);
       }
 
       function getCoverRect() {
@@ -1304,6 +1311,16 @@
           doc.addEventListener("keydown", (event) => {
             if (event.key === "Escape") closeArticle();
           });
+          doc.addEventListener("click", (event) => {
+            const target = event.target;
+            const link = target && typeof target.closest === "function" ? target.closest(".article-pager a") : null;
+            if (!link) return;
+            const frameWindow = doc.defaultView;
+            const slug = new URL(link.href, frameWindow.location.href).pathname.split("/").filter(Boolean).pop();
+            if (slug) {
+              frameWindow.parent.postMessage({ type: "shelf-article-navigate", slug }, frameWindow.location.origin);
+            }
+          });
         }
       }
 
@@ -1353,7 +1370,7 @@
           return;
         }
         openedTape = mod(Math.round(s), TAPE_COUNT);
-        T = Math.round(T);
+        T = normalizeTarget(T);
         hover = -1;
 
         fillDetail(film);
@@ -1558,7 +1575,7 @@
         if (!dragging) return;
         dragging = false;
         if (dragMoved) {
-          T = Math.round(T);
+          T = normalizeTarget(T);
           suppressClick = true;
           window.setTimeout(() => { suppressClick = false; }, 80);
         }
@@ -1584,7 +1601,7 @@
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
           T += (delta / (ws + gap)) * 0.5;
           window.clearTimeout(wheelTimer);
-          wheelTimer = window.setTimeout(() => { T = Math.round(T); }, 160);
+          wheelTimer = window.setTimeout(() => { T = normalizeTarget(T); }, 160);
         },
         { passive: false },
       );
@@ -1606,17 +1623,24 @@
         }
         if (event.key === "ArrowLeft") {
           event.preventDefault();
-          T = Math.round(T) - 1;
+          T = normalizeTarget(T - 1);
         } else if (event.key === "ArrowRight") {
           event.preventDefault();
-          T = Math.round(T) + 1;
+          T = normalizeTarget(T + 1);
         } else if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
           openArticle();
         }
       });
 
-      PREV_BTN.addEventListener("click", () => { T = Math.round(T) - 1; });
-      NEXT_BTN.addEventListener("click", () => { T = Math.round(T) + 1; });
+      window.addEventListener("message", (event) => {
+        if (event.origin !== window.location.origin) return;
+        if (!event.data || event.data.type !== "shelf-article-navigate") return;
+        const filmIndex = FILMS.findIndex((film) => film.id === event.data.slug);
+        if (filmIndex >= 0) jumpToFilm(filmIndex);
+      });
+
+      PREV_BTN.addEventListener("click", () => { T = normalizeTarget(T - 1); });
+      NEXT_BTN.addEventListener("click", () => { T = normalizeTarget(T + 1); });
       ARTICLE_CLOSE.addEventListener("click", closeArticle);
       SITE_CLOSE.addEventListener("click", () => {
         if (articleOpen) {

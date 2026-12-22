@@ -21,7 +21,13 @@ function cleanHeadingText(text: string) {
 
 function getArticleHeadings(markdown: string): ArticleHeading[] {
   const headings: ArticleHeading[] = [];
+  let inCodeFence = false;
   for (const line of markdown.split(/\r?\n/)) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+    if (inCodeFence) continue;
     const match = line.match(/^(#{2,3})\s+(.+)$/);
     if (!match) continue;
     headings.push({
@@ -67,6 +73,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   );
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const content = raw.replace(/\]\(\/articles\//g, `](${basePath}/articles/`);
+  const articleIndex = articles.findIndex((item) => item.slug === article.slug);
+  const previousArticle = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
+  const nextArticle = articleIndex >= 0 && articleIndex < articles.length - 1 ? articles[articleIndex + 1] : undefined;
 
   const headings = getArticleHeadings(content);
   let headingIndex = 0;
@@ -103,6 +112,37 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           {headings.length > 0 && <ArticleToc headings={headings} />}
         </div>
+
+        <nav className="article-pager" aria-label="文章导航">
+          {previousArticle ? (
+            <a
+              className="article-pager-link previous"
+              href={`${basePath}/articles/${previousArticle.slug}/`}
+            >
+              <span className="article-pager-label">← 上一篇</span>
+              <span className="article-pager-title">{previousArticle.title}</span>
+            </a>
+          ) : (
+            <span className="article-pager-link previous is-disabled" aria-disabled="true">
+              <span className="article-pager-label">← 上一篇</span>
+              <span className="article-pager-title">已经是第一篇</span>
+            </span>
+          )}
+          {nextArticle ? (
+            <a
+              className="article-pager-link next"
+              href={`${basePath}/articles/${nextArticle.slug}/`}
+            >
+              <span className="article-pager-label">下一篇 →</span>
+              <span className="article-pager-title">{nextArticle.title}</span>
+            </a>
+          ) : (
+            <span className="article-pager-link next is-disabled" aria-disabled="true">
+              <span className="article-pager-label">下一篇 →</span>
+              <span className="article-pager-title">已经是最后一篇</span>
+            </span>
+          )}
+        </nav>
 
         <footer className="article-footer">
           <a href={`${basePath}/articles/`}>← 返回书架</a>

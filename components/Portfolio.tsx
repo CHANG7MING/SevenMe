@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { chapters, type ChapterKey } from "@/data/content";
-import DetailDrawer from "./DetailDrawer";
 import { useHeroCanvas } from "@/hooks/useHeroCanvas";
 import { useTheme } from "@/hooks/useTheme";
 
@@ -33,13 +32,10 @@ export default function Portfolio() {
   const pointerCanvasRef = useRef<HTMLCanvasElement>(null);
   const journeyRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [detailKey, setDetailKey] = useState<ChapterKey | null>(null);
-  const [detailVisible, setDetailVisible] = useState(false);
-  const [detailOrigin, setDetailOrigin] = useState({ x: "50%", y: "50%" });
   const [loadingPhase, setLoadingPhase] = useState<LoadingPhase>("loading");
   const { theme, toggleTheme } = useTheme();
 
-  useHeroCanvas(heroRef, heroCanvasRef, pointerCanvasRef, theme, Boolean(detailKey) || detailVisible);
+  useHeroCanvas(heroRef, heroCanvasRef, pointerCanvasRef, theme);
 
   useEffect(() => {
     document.body.classList.add("loading-lock");
@@ -55,15 +51,6 @@ export default function Portfolio() {
       document.body.classList.remove("loading-lock");
     };
   }, []);
-
-  useEffect(() => {
-    if (loadingPhase !== "done") return;
-    const requested = new URLSearchParams(window.location.search).get("detail");
-    if (requested !== "skills" && requested !== "photography") return;
-    setDetailOrigin({ x: "50%", y: "50%" });
-    setDetailKey(requested);
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
-  }, [loadingPhase]);
 
   useEffect(() => {
     const journey = journeyRef.current;
@@ -177,14 +164,6 @@ export default function Portfolio() {
     };
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDetailKey(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   const scrollToChapter = (index: number) => {
     const journey = journeyRef.current;
     if (!journey) return;
@@ -195,7 +174,6 @@ export default function Portfolio() {
     });
   };
 
-  const detailChapter = detailKey ? chapters.find((chapter) => chapter.key === detailKey) ?? null : null;
   const visibleChapterIndex = activeIndex ?? 0;
 
   return (
@@ -229,14 +207,9 @@ export default function Portfolio() {
             {chapters.map((chapter, index) => (
               <a
                 className={index === activeIndex ? "is-active" : ""}
-                href={chapter.key === "articles" ? `${basePath}/articles/` : `#${chapter.key}`}
+                href={`${basePath}/${chapter.key}/`}
                 key={chapter.key}
                 aria-current={index === activeIndex ? "page" : undefined}
-                onClick={(event) => {
-                  if (chapter.key === "articles") return;
-                  event.preventDefault();
-                  scrollToChapter(index);
-                }}
               >
                 {chapter.label}
               </a>
@@ -337,23 +310,9 @@ export default function Portfolio() {
                       )}
                       <div className="chapter-foot">
                         <span className="chapter-note">{chapter.note}</span>
-                        {chapter.key === "articles" ? (
-                          <a className="more" href={`${basePath}/articles/`}>
-                            查看全部 <span aria-hidden="true">↗</span>
-                          </a>
-                        ) : (
-                          <button
-                            className="more"
-                            type="button"
-                            onClick={(event) => {
-                              const rect = event.currentTarget.getBoundingClientRect();
-                              setDetailOrigin({ x: `${rect.left + rect.width / 2}px`, y: `${rect.top + rect.height / 2}px` });
-                              setDetailKey(chapter.key);
-                            }}
-                          >
-                            查看更多 <span aria-hidden="true">↗</span>
-                          </button>
-                        )}
+                        <a className="more" href={`${basePath}/${chapter.key}/`}>
+                          {chapter.key === "articles" ? "查看全部" : "查看更多"} <span aria-hidden="true">↗</span>
+                        </a>
                       </div>
                     </div>
                   </article>
@@ -371,15 +330,6 @@ export default function Portfolio() {
           </div>
         </section>
       </main>
-      <DetailDrawer
-        chapter={detailChapter}
-        origin={detailOrigin}
-        onClose={() => setDetailKey(null)}
-        onSelectChapter={setDetailKey}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onVisibilityChange={setDetailVisible}
-      />
     </>
   );
 }

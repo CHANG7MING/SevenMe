@@ -89,7 +89,7 @@
       --page: #f2f2f0;
       --dot: rgba(74, 78, 88, .2);
       --ease: cubic-bezier(.2, .8, .2, 1);
-      --H: min(46vh, 31vw);
+      --H: min(38vh, 28vw);
       --ws: 0px;
       --d: 0px;
       color-scheme: light;
@@ -338,6 +338,44 @@
     }
 
     .site-close[hidden] { display: none; }
+
+    .shelf-intro {
+      position: fixed;
+      z-index: 6;
+      top: 84px;
+      left: 50%;
+      width: min(760px, calc(100% - 32px));
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .shelf-intro-eyebrow {
+      margin: 0 0 9px;
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 680;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .shelf-intro-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 690;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .shelf-intro-copy {
+      max-width: 560px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
 
     .shelf {
       position: fixed;
@@ -782,6 +820,18 @@
 
       .article-detail-frame { inset: 60px 0 0; }
 
+      .shelf-intro {
+        top: 78px;
+        width: calc(100% - 32px);
+      }
+
+      .shelf-intro-title { font-size: 28px; }
+      .shelf-intro-copy {
+        max-width: 340px;
+        margin-top: 9px;
+        font-size: 13px;
+      }
+
       .caption .mask-title { font-size: 24px; }
       .caption .mask-sub,
       .caption .mask-year { font-size: 9px; }
@@ -822,6 +872,12 @@
 </head>
 <body>
   <div id="page">
+    <header class="shelf-intro">
+      <p class="shelf-intro-eyebrow">SELECTED WRITING</p>
+      <h1 class="shelf-intro-title">公开我的判断与过程。</h1>
+      <p class="shelf-intro-copy">关于 AI 应用、Agent、全栈工程与产品设计；这里记录我的判断、过程，以及尚未得到答案的问题。</p>
+    </header>
+
     <section class="shelf" id="shelf" aria-label="文章书架">
       <div class="stage" id="stage"></div>
     </section>
@@ -847,8 +903,8 @@
   <nav class="nav glass shelf-nav" aria-label="文章书架导航">
     <a class="brand" href="../">CHANG7AN / WRITING</a>
     <div class="nav-links">
-      <a href="../?detail=skills">Skills</a>
-      <a href="../?detail=photography">摄影</a>
+      <a href="../skills/">Skills</a>
+      <a href="../photography/">摄影</a>
       <a class="is-active" href="./" aria-current="page">文章</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -912,8 +968,8 @@
     <nav class="nav glass article-detail-nav" aria-label="文章详情导航">
       <a class="brand" href="./">CHANG7AN / WRITING</a>
       <div class="nav-links">
-        <a href="../?detail=skills">Skills</a>
-        <a href="../?detail=photography">摄影</a>
+        <a href="../skills/">Skills</a>
+        <a href="../photography/">摄影</a>
         <a class="is-active" href="./" aria-current="page">文章</a>
         <button class="theme-toggle" id="articleThemeToggle" type="button" aria-label="切换主题" title="切换主题">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -965,7 +1021,7 @@
           genre: "笔记",
           minutes: 12,
           synopsis: "从一张正面照到会说话的角色：我们做了什么、怎么做的、为什么这么做。",
-          href: "./apple-memoji-3d-avatar/",
+          href: "./apple-memoji-3d-avatar/?v=2",
           spine: "spine-3d",
           cover: "cover-3d",
         },

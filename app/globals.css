@@ -1222,7 +1222,8 @@ html[data-theme="dark"] .hero::before {
   font-weight: 650;
 }
 
-.detail-hero h2 {
+.detail-hero h2,
+.detail-hero-title {
   max-width: 860px;
   margin: 0 auto;
   font-size: clamp(34px, 4.4vw, 56px);
@@ -2155,7 +2156,8 @@ html[data-theme="dark"] .photo-lightbox-toolbar > span { background: rgba(255, 2
     padding: 88px 0 56px;
   }
 
-  .detail-hero h2 {
+  .detail-hero h2,
+  .detail-hero-title {
     font-size: clamp(30px, 8.5vw, 42px);
     line-height: 1.14;
   }
@@ -2587,7 +2589,8 @@ html[data-theme="dark"] .nav.glass {
 
 .article-toc-item a.is-active {
   border-left-color: var(--blue);
-  color: var(--ink);
+  background: var(--active);
+  color: var(--strong);
   font-weight: 650;
 }
 

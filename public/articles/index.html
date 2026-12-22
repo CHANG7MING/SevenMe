@@ -285,43 +285,6 @@
 
     .site-close[hidden] { display: none; }
 
-    .tabs {
-      position: fixed;
-      z-index: 10;
-      top: calc(50% - var(--H) / 2 - 86px);
-      left: 50%;
-      display: flex;
-      width: max-content;
-      transform: translateX(-50%);
-    }
-
-    .tab {
-      position: relative;
-      z-index: 1;
-      height: 23px;
-      margin-left: -1px;
-      padding: 0 11px;
-      border: 1px solid var(--rule);
-      background: transparent;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: color .45s var(--ease);
-    }
-
-    .tab:first-child { margin-left: 0; }
-    .tab.is-active { color: #fff; }
-
-    .tab-indicator {
-      position: absolute;
-      z-index: 0;
-      top: 0;
-      left: 0;
-      height: 23px;
-      background: var(--cobalt);
-      transition: width .6s var(--ease), transform .6s var(--ease);
-      pointer-events: none;
-    }
-
     .shelf {
       position: fixed;
       z-index: 5;
@@ -672,9 +635,6 @@
     @media (max-width: 767px) {
       :root { --H: min(60vw, 40svh); }
 
-      .tabs { top: calc(50% - var(--H) / 2 - 70px); }
-      .tab { height: 23px; padding: 0 7px; font-size: 9px; }
-
       .caption .mask-title { font-size: 24px; }
       .caption .mask-sub,
       .caption .mask-year { font-size: 9px; }
@@ -715,43 +675,36 @@
 </head>
 <body>
   <div id="page">
-    <nav class="tabs" aria-label="年代">
-      <button class="lbl box tab" type="button" data-decade="all" aria-pressed="false">全部</button>
-      <button class="lbl box tab" type="button" data-decade="1950s" aria-pressed="false">1950年代</button>
-      <button class="lbl box tab" type="button" data-decade="1960s" aria-pressed="false">1960年代</button>
-      <button class="lbl box tab" type="button" data-decade="1970s" aria-pressed="false">1970年代</button>
-      <button class="lbl box tab" type="button" data-decade="1980s" aria-pressed="false">1980年代</button>
-      <span class="tab-indicator" aria-hidden="true"></span>
-    </nav>
-
-    <section class="shelf" id="shelf" aria-label="电影作品书架">
+    <section class="shelf" id="shelf" aria-label="文章书架">
       <div class="stage" id="stage"></div>
     </section>
 
-    <button class="play-ring" id="playRing" type="button" aria-label="打开电影"></button>
+    <button class="play-ring" id="playRing" type="button" aria-label="打开文章"></button>
 
     <div class="caption" aria-live="polite">
-      <div class="mask mask-title"><span>灰烬正午</span></div>
-      <div class="mask mask-sub"><span>NOON IN ASHES</span></div>
-      <div class="mask mask-year"><span>1971</span></div>
+      <div class="mask mask-title"><span>3D 头像</span></div>
+      <div class="mask mask-sub"><span>APPLE MEMOJI</span></div>
+      <div class="mask mask-year"><span>2026 年 12 月</span></div>
     </div>
 
-    <button class="arrow prev" id="prevBtn" type="button" aria-label="上一部电影">
+    <button class="arrow prev" id="prevBtn" type="button" aria-label="上一篇文章">
       <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1 L1 5 L5 9"/><path d="M1 5 H17"/></svg>
     </button>
-    <button class="arrow next" id="nextBtn" type="button" aria-label="下一部电影">
+    <button class="arrow next" id="nextBtn" type="button" aria-label="下一篇文章">
       <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1 L17 5 L13 9"/><path d="M17 5 H1"/></svg>
     </button>
 
     <footer class="footer">
-      <span class="lbl">© 莱昂·瓦萨里 保留所有权利</span>
-      <span class="lbl"><a href="./apple-memoji-3d-avatar/">最新文章</a> · <a href="#">微博</a> / <a href="#">X</a></span>
+      <span class="lbl">© CHANG7AN</span>
+      <span class="lbl"><a href="#">微博</a> / <a href="#">X</a></span>
     </footer>
   </div>
 
   <nav class="nav glass" aria-label="站点导航">
     <a class="brand" href="../">CHANG7AN</a>
     <div class="nav-links">
+      <a href="../#skills">Skills</a>
+      <a href="../#photography">摄影</a>
       <a class="is-active" href="../#articles" aria-current="page">文章</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -819,136 +772,37 @@
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const SHEET = {
-        covers: [
-          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010644_837e04ca-2418-45c1-b8e0-0233265c4cd5.png&w=1744&q=85",
-          1744,
-          2336,
-        ],
-        spines: [
-          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010738_a3e47ead-18f2-4974-9468-06d16a25edc5.png&w=2688&q=85",
-          2688,
-          1152,
-        ],
-        fix: [
-          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010831_3ebb874b-93dc-433e-87ed-6299aba720f0.png&w=1520&q=85",
-          1520,
-          2688,
-        ],
-        fix2: [
-          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_092020_f96bc094-db7b-46de-9298-074a24e0a3b8.png&w=1520&q=85",
-          1520,
-          2688,
-        ],
+        bookCover: ["./apple-memoji-3d-avatar/book-cover.png", 948, 1800],
+        bookSpine: ["./apple-memoji-3d-avatar/book-spine.png", 284, 1680],
       };
 
       const CROP = {
-        "spine-valley": ["spines", 266, 31, 189, 1089],
-        "spine-bluehour": ["spines", 492, 31, 189, 1089],
-        "spine-river": ["fix", 197, 54, 324, 2566],
-        "spine-summer": ["spines", 937, 31, 188, 1089],
-        "spine-green": ["spines", 1157, 31, 185, 1090],
-        "spine-noon": ["spines", 44, 32, 184, 1088],
-        "spine-observer": ["fix2", 371, 15, 349, 2655],
-        "spine-birds": ["spines", 1573, 31, 183, 1089],
-        "spine-storm": ["fix2", 808, 15, 347, 2656],
-        "spine-tide": ["spines", 2012, 31, 188, 1089],
-        "spine-war": ["spines", 2236, 31, 189, 1089],
-        "spine-door": ["spines", 2462, 31, 188, 1089],
-        "cover-valley": ["covers", 497, 72, 344, 659],
-        "cover-bluehour": ["covers", 914, 72, 342, 659],
-        "cover-river": ["covers", 1332, 72, 344, 659],
-        "cover-summer": ["covers", 74, 813, 344, 676],
-        "cover-green": ["covers", 497, 815, 344, 674],
-        "cover-noon": ["covers", 74, 72, 347, 659],
-        "cover-observer": ["covers", 915, 815, 342, 675],
-        "cover-birds": ["covers", 1331, 815, 345, 675],
-        "cover-storm": ["covers", 74, 1571, 345, 681],
-        "cover-tide": ["covers", 496, 1577, 343, 678],
-        "cover-war": ["covers", 913, 1579, 343, 676],
-        "cover-door": ["covers", 1331, 1579, 344, 677],
+        "cover-3d": ["bookCover", 0, 0, 948, 1800, true],
+        "spine-3d": ["bookSpine", 0, 0, 284, 1680, true],
       };
 
+      // One entry per article. As the article list grows, add entries here:
+      // title is shown in the caption, cover/spine point at the generated book art,
+      // and href opens the article detail page.
       const FILMS = [
         {
-          id: "valley", title: "寂静山谷", original: "The Silent Valley",
-          year: 1958, genre: "剧情", minutes: 104,
-          synopsis: "一位女教师回到当年放逐她父亲的山村，发现山谷一直替她保守着所有秘密。",
-          spine: "spine-valley", cover: "cover-valley",
-        },
-        {
-          id: "bluehour", title: "蓝色时刻", original: "The Blue Hour",
-          year: 1962, genre: "爱情", minutes: 97,
-          synopsis: "港口小镇漫长的一夜里，一位寡妇与一个陌生人用一个个小谎言彼此试探，直到天光耗尽。",
-          spine: "spine-bluehour", cover: "cover-bluehour",
-        },
-        {
-          id: "river", title: "盐河", original: "River of Salt",
-          year: 1964, genre: "剧情", minutes: 121,
-          synopsis: "兄弟俩拖着盐船顺流而下，要把盐送到一座早已不再需要他们的城市。",
-          spine: "spine-river", cover: "cover-river",
-        },
-        {
-          id: "summer", title: "最后的夏天", original: "The Last Summer",
-          year: 1966, genre: "剧情", minutes: 109,
-          synopsis: "水坝淹没村庄前的最后一个夏天，三个朋友点燃了一切无法带走的东西。",
-          spine: "spine-summer", cover: "cover-summer",
-        },
-        {
-          id: "green", title: "绿道", original: "The Green Road",
-          year: 1969, genre: "悬疑", minutes: 101,
-          synopsis: "一名测绘员在绘制林间道路时，总发现同一串脚印，永远比他早一天。",
-          spine: "spine-green", cover: "cover-green",
-        },
-        {
-          id: "noon", title: "灰烬正午", original: "Noon in Ashes",
-          year: 1971, genre: "西部", minutes: 112,
-          synopsis: "一名骑手穿过白色荒漠去了结旧债，却在最后一刻发现是谁派他来的。",
-          spine: "spine-noon", cover: "cover-noon",
-        },
-        {
-          id: "observer", title: "观察者", original: "The Observer",
-          year: 1973, genre: "惊悚", minutes: 96,
-          synopsis: "一名夜班守夜人开始怀疑，他看守的大楼也在暗中注视着他。",
-          spine: "spine-observer", cover: "cover-observer",
-        },
-        {
-          id: "birds", title: "坠落之鸟", original: "The Fallen Birds",
-          year: 1975, genre: "剧情", minutes: 118,
-          synopsis: "当边境小镇上空的鸟不再鸣叫，镇长女儿是唯一出去寻找原因的人。",
-          spine: "spine-birds", cover: "cover-birds",
-        },
-        {
-          id: "storm", title: "风暴中的灯", original: "Light in the Storm",
-          year: 1978, genre: "剧情", minutes: 127,
-          synopsis: "灯塔看守人和儿子在暴风雨中守了三天，同船漂来一个不肯说出名字的水手。",
-          spine: "spine-storm", cover: "cover-storm",
-        },
-        {
-          id: "tide", title: "长潮", original: "The Long Tide",
-          year: 1981, genre: "剧情", minutes: 99,
-          synopsis: "渔夫的妻子在码头墙上数着潮水，等待丈夫的船归来。",
-          spine: "spine-tide", cover: "cover-tide",
-        },
-        {
-          id: "war", title: "静默之战", original: "A Quiet War",
-          year: 1985, genre: "喜剧", minutes: 103,
-          synopsis: "两位邻居为一道花园墙打了三十年无声的仗，谁都不肯先说清一切从何而起。",
-          spine: "spine-war", cover: "cover-war",
-        },
-        {
-          id: "door", title: "红门", original: "Red Door",
-          year: 1989, genre: "惊悚", minutes: 114,
-          synopsis: "一家影院放映的最后夜晚，放映员跟着一卷来历不明的胶片穿过走廊。",
-          spine: "spine-door", cover: "cover-door",
+          id: "apple-memoji-3d-avatar",
+          title: "3D 头像",
+          original: "APPLE MEMOJI",
+          date: "2026 年 12 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 12,
+          synopsis: "从一张正面照到会说话的角色：我们做了什么、怎么做的、为什么这么做。",
+          href: "./apple-memoji-3d-avatar/",
+          spine: "spine-3d",
+          cover: "cover-3d",
         },
       ];
 
       const PAGE = document.getElementById("page");
       const SHELF = document.getElementById("shelf");
       const STAGE = document.getElementById("stage");
-      const TABS = document.querySelector(".tabs");
-      const TAB_INDICATOR = document.querySelector(".tab-indicator");
-      const TAB_BUTTONS = [...document.querySelectorAll(".tab")];
       const CAPTION_TITLE = document.querySelector(".caption .mask-title");
       const CAPTION_SUB = document.querySelector(".caption .mask-sub");
       const CAPTION_YEAR = document.querySelector(".caption .mask-year");
@@ -969,10 +823,10 @@
       const BLOB_DELAYS = [0, 120, 220, 300, 360, 420, 180];
       const BLOB_MAX = 720;
 
-      const COPIES = 3;
       const FILM_COUNT = FILMS.length;
+      const COPIES = FILM_COUNT > 2 ? 3 : 1;
       const TAPE_COUNT = FILM_COUNT * COPIES;
-      const DEFAULT_TAPE = 17;
+      const DEFAULT_TAPE = Math.floor(TAPE_COUNT / 2);
 
       const mod = (n, m) => ((n % m) + m) % m;
       const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
@@ -990,7 +844,7 @@
       let s = DEFAULT_TAPE;
       let T = DEFAULT_TAPE;
       let hover = -1;
-      let activeFilm = FILMS.findIndex((film) => film.id === "noon");
+      let activeFilm = 0;
       let mx = W / 2;
       let my = window.innerHeight / 2;
       let tiltX = 0;
@@ -1011,9 +865,14 @@
 
       function applyCrop(el, key) {
         const crop = CROP[key];
-        const [sheetId, x, y, w, h] = crop;
+        const [sheetId, x, y, w, h, direct] = crop;
         const [url, Ws, Hs] = SHEET[sheetId];
         el.style.backgroundImage = `url("${url}")`;
+        if (direct) {
+          el.style.backgroundSize = "100% 100%";
+          el.style.backgroundPosition = "center";
+          return;
+        }
         el.style.backgroundSize = `${(Ws / w) * 100}% ${(Hs / h) * 100}%`;
         el.style.backgroundPosition = `${(x / (Ws - w)) * 100}% ${(y / (Hs - h)) * 100}%`;
       }
@@ -1076,7 +935,6 @@
         gap = H * 0.03;
         document.documentElement.style.setProperty("--ws", `${ws}px`);
         document.documentElement.style.setProperty("--d", `${d}px`);
-        updateTabs(activeFilm);
       }
 
       function activeFilmIndex() {
@@ -1114,23 +972,7 @@
         const film = FILMS[filmIndex];
         captionLine(CAPTION_TITLE, film.title, dir, animate);
         captionLine(CAPTION_SUB, film.original, dir, animate);
-        captionLine(CAPTION_YEAR, String(film.year), dir, animate);
-      }
-
-      function updateTabs(filmIndex) {
-        const film = FILMS[filmIndex];
-        const decade = `${Math.floor(film.year / 10) * 10}s`;
-        let activeTab = null;
-        TAB_BUTTONS.forEach((button) => {
-          const active = button.dataset.decade === decade;
-          button.classList.toggle("is-active", active);
-          button.setAttribute("aria-pressed", String(active));
-          if (active) activeTab = button;
-        });
-        if (activeTab) {
-          TAB_INDICATOR.style.width = `${activeTab.offsetWidth}px`;
-          TAB_INDICATOR.style.transform = `translateX(${activeTab.offsetLeft}px)`;
-        }
+        captionLine(CAPTION_YEAR, film.date ?? String(film.year), dir, animate);
       }
 
       function jumpToFilm(filmIndex) {
@@ -1195,6 +1037,10 @@
         if (detailOpen || closingDetail) return;
         const filmIndex = activeFilm;
         const film = FILMS[filmIndex];
+        if (film?.href) {
+          window.location.assign(film.href);
+          return;
+        }
         openedTape = mod(Math.round(s), TAPE_COUNT);
         T = Math.round(T);
         hover = -1;
@@ -1343,7 +1189,6 @@
           const dir = Math.sign(T - s) || 1;
           activeFilm = active;
           setCaption(activeFilm, dir, true);
-          updateTabs(activeFilm);
         }
 
         const settled = Math.abs(T - s) < 0.3;
@@ -1416,7 +1261,7 @@
       }
 
       SHELF.addEventListener("pointerdown", (event) => {
-        if (detailOpen || event.button !== 0) return;
+        if (detailOpen || FILM_COUNT <= 1 || event.button !== 0) return;
         dragging = true;
         dragMoved = false;
         dragStartX = event.clientX;
@@ -1430,7 +1275,7 @@
       window.addEventListener(
         "wheel",
         (event) => {
-          if (detailOpen) return;
+          if (detailOpen || FILM_COUNT <= 1) return;
           event.preventDefault();
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
           T += (delta / (ws + gap)) * 0.5;
@@ -1443,6 +1288,12 @@
       window.addEventListener("keydown", (event) => {
         if (detailOpen) {
           if (event.key === "Escape") closeDetail();
+          return;
+        }
+        if (FILM_COUNT <= 1) {
+          if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
+            openDetail();
+          }
           return;
         }
         if (event.key === "ArrowLeft") {
@@ -1481,25 +1332,17 @@
 
       syncThemeToggle();
 
-      TAB_BUTTONS.forEach((button) => {
-        button.addEventListener("click", () => {
-          const map = { all: 0, "1950s": 0, "1960s": 1, "1970s": 5, "1980s": 9 };
-          jumpToFilm(map[button.dataset.decade] ?? 0);
-        });
-      });
-
       window.addEventListener("resize", () => {
         layout();
       });
 
+      if (FILM_COUNT <= 1) {
+        PREV_BTN.style.display = "none";
+        NEXT_BTN.style.display = "none";
+      }
       preloadSheets();
       buildTapes();
       layout();
-      updateTabs(activeFilm);
-      window.setTimeout(() => updateTabs(activeFilm), 400);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => updateTabs(activeFilm));
-      }
       requestAnimationFrame(frame);
     })();
   </script>

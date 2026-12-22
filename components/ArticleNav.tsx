@@ -10,6 +10,8 @@ export default function ArticleNav() {
     <nav className="nav glass article-nav">
       <a className="brand" href={`${basePath}/`}>CHANG7AN</a>
       <div className="nav-links">
+        <a href={`${basePath}/#skills`}>Skills</a>
+        <a href={`${basePath}/#photography`}>摄影</a>
         <a className="article-nav-link is-active" href={`${basePath}/articles/`} aria-current="page">
           文章
         </a>

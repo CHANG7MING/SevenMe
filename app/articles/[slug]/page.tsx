@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import ArticleNav from "@/components/ArticleNav";
+import PointerTrail from "@/components/PointerTrail";
 import { articles, getArticle } from "@/lib/articles";
 
 type ArticleHeading = {
@@ -82,6 +83,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <div className="article-page">
       <ArticleNav />
+      <PointerTrail />
       <main className="article-main">
         <header className="article-header">
           <p className="article-eyebrow">

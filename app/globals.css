@@ -1138,7 +1138,8 @@ html[data-theme="dark"] .hero::before {
   gap: 2px;
 }
 
-.detail-tabs button {
+.detail-tabs button,
+.detail-tabs a {
   padding: 8px 10px;
   border: 0;
   border-radius: 6px;
@@ -1150,7 +1151,9 @@ html[data-theme="dark"] .hero::before {
 }
 
 .detail-tabs button:hover,
-.detail-tabs button.is-active {
+.detail-tabs a:hover,
+.detail-tabs button.is-active,
+.detail-tabs a.is-active {
   background: var(--active);
   color: var(--strong);
 }
@@ -1673,7 +1676,8 @@ html[data-theme="dark"] .photography-preview-meta {
     display: none;
   }
 
-  .detail-tabs button {
+  .detail-tabs button,
+  .detail-tabs a {
     flex: 0 0 auto;
   }
 }
@@ -2313,6 +2317,13 @@ html[data-theme="dark"] .nav.glass {
 .article-nav-link[aria-current="page"] {
   background: var(--active);
   color: var(--strong);
+}
+
+.detail-nav.article-detail-nav {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
 }
 
 .article-main {

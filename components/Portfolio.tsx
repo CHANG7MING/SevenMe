@@ -220,10 +220,11 @@ export default function Portfolio() {
             {chapters.map((chapter, index) => (
               <a
                 className={index === activeIndex ? "is-active" : ""}
-                href={`#${chapter.key}`}
+                href={chapter.key === "articles" ? `${basePath}/articles/` : `#${chapter.key}`}
                 key={chapter.key}
                 aria-current={index === activeIndex ? "page" : undefined}
                 onClick={(event) => {
+                  if (chapter.key === "articles") return;
                   event.preventDefault();
                   scrollToChapter(index);
                 }}
@@ -329,7 +330,7 @@ export default function Portfolio() {
                         <span className="chapter-note">{chapter.note}</span>
                         {chapter.key === "articles" ? (
                           <a className="more" href={`${basePath}/articles/`}>
-                            进入书架 <span aria-hidden="true">↗</span>
+                            查看全部 <span aria-hidden="true">↗</span>
                           </a>
                         ) : (
                           <button

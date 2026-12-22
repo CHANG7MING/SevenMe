@@ -213,6 +213,29 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
 
+    .nav.shelf-nav {
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 68px;
+      padding: 10px max(18px, calc((100% - 1120px) / 2));
+      border-top: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      border-left: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .nav.shelf-nav .brand {
+      white-space: nowrap;
+    }
+
+    .nav.shelf-nav .nav-links > a {
+      font-size: 11px;
+    }
+
     .glass {
       border: 1px solid var(--nav-border);
       background: var(--nav-bg);
@@ -379,36 +402,6 @@
       content: "";
       opacity: var(--shade, 0);
       pointer-events: none;
-    }
-
-    .play-ring {
-      position: fixed;
-      z-index: 15;
-      top: calc(50% + var(--H) * .36);
-      left: calc(50% - var(--d) / 2 - 6px);
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      padding: 0;
-      border: 1px solid var(--cobalt);
-      border-radius: 50%;
-      background: var(--play-bg);
-      color: var(--cobalt);
-      transform: translate(-50%, -50%);
-      transform-origin: center;
-      cursor: pointer;
-      z-index: 15;
-    }
-
-    .play-ring::before {
-      width: 0;
-      height: 0;
-      margin-left: 2px;
-      border-top: 7px solid transparent;
-      border-bottom: 7px solid transparent;
-      border-left: 12px solid currentColor;
-      content: "";
     }
 
     .caption {
@@ -663,8 +656,134 @@
       }
     }
 
+    .nav.article-detail-nav {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 68px;
+      padding: 10px max(18px, calc((100% - 1120px) / 2));
+      border-top: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      border-left: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .nav.article-detail-nav .brand { white-space: nowrap; }
+    .nav.article-detail-nav .nav-links > a { font-size: 11px; }
+
+    .article-detail {
+      position: fixed;
+      z-index: 90;
+      inset: 0;
+      background: var(--page);
+      color: var(--ink);
+      clip-path: circle(0 at var(--origin-x, 50%) var(--origin-y, 50%));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: clip-path, opacity;
+      transition: clip-path 480ms cubic-bezier(.22, .8, .2, 1), opacity 120ms ease-out, visibility 0s linear 480ms;
+    }
+
+    .article-detail.is-open {
+      clip-path: circle(150vmax at var(--origin-x, 50%) var(--origin-y, 50%));
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: clip-path 480ms cubic-bezier(.22, .8, .2, 1), opacity 120ms ease-out, visibility 0s;
+    }
+
+    .article-detail-frame {
+      position: absolute;
+      inset: 68px 0 0;
+      background: var(--page);
+    }
+
+    .article-detail-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+    }
+
+    .pointer-canvas {
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .nav.shelf-nav .brand,
+      .nav.article-detail-nav .brand { display: none; }
+
+      .nav.shelf-nav .nav-links,
+      .nav.article-detail-nav .nav-links {
+        width: 100%;
+        gap: 0;
+      }
+
+      .nav.shelf-nav .theme-toggle,
+      .nav.article-detail-nav .theme-toggle { margin-left: auto; }
+    }
+
     @media (max-width: 767px) {
       :root { --H: min(60vw, 40svh); }
+
+      .nav.shelf-nav {
+        min-height: 60px;
+        padding: 8px 16px;
+        gap: 8px;
+      }
+
+      .nav.shelf-nav .brand {
+        font-size: 11px;
+      }
+
+      .nav.shelf-nav .nav-links {
+        gap: 0;
+      }
+
+      .nav.shelf-nav .nav-links > a {
+        padding: 8px 7px;
+        font-size: 11px;
+      }
+
+      .nav.shelf-nav .theme-toggle {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav.shelf-nav .site-close {
+        width: 30px;
+        height: 30px;
+        font-size: 22px;
+      }
+
+      .nav.article-detail-nav {
+        min-height: 60px;
+        padding: 8px 16px;
+        gap: 8px;
+      }
+
+      .nav.article-detail-nav .brand { font-size: 11px; }
+      .nav.article-detail-nav .nav-links { gap: 0; }
+      .nav.article-detail-nav .nav-links > a {
+        padding: 8px 7px;
+        font-size: 11px;
+      }
+      .nav.article-detail-nav .theme-toggle { width: 30px; height: 30px; }
+      .nav.article-detail-nav .site-close { width: 30px; height: 30px; font-size: 22px; }
+
+      .article-detail-frame { inset: 60px 0 0; }
 
       .caption .mask-title { font-size: 24px; }
       .caption .mask-sub,
@@ -710,8 +829,6 @@
       <div class="stage" id="stage"></div>
     </section>
 
-    <button class="play-ring" id="playRing" type="button" aria-label="打开文章"></button>
-
     <div class="caption" aria-live="polite">
       <div class="mask mask-title"><span>3D 头像</span></div>
       <div class="mask mask-sub"><span>APPLE MEMOJI</span></div>
@@ -727,16 +844,15 @@
 
     <footer class="footer">
       <span class="lbl">© CHANG7AN</span>
-      <span class="lbl"><a href="#">微博</a> / <a href="#">X</a></span>
     </footer>
   </div>
 
-  <nav class="nav glass" aria-label="站点导航">
-    <a class="brand" href="../">CHANG7AN</a>
+  <nav class="nav glass shelf-nav" aria-label="文章书架导航">
+    <a class="brand" href="../">CHANG7AN / WRITING</a>
     <div class="nav-links">
       <a href="../#skills">Skills</a>
       <a href="../#photography">摄影</a>
-      <a class="is-active" href="../#articles" aria-current="page">文章</a>
+      <a class="is-active" href="./" aria-current="page">文章</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="4.2" fill="currentColor" />
@@ -747,7 +863,7 @@
           <circle cx="17.2" cy="6.2" r="1" fill="currentColor" opacity=".72" />
         </svg>
       </button>
-      <button class="site-close" id="siteClose" type="button" aria-label="关闭文章" title="关闭文章" hidden>×</button>
+      <button class="site-close" id="siteClose" type="button" aria-label="关闭书架并返回首页" title="关闭书架">×</button>
     </div>
   </nav>
 
@@ -795,6 +911,33 @@
     </div>
   </section>
 
+  <section class="article-detail" id="articleDetail" role="dialog" aria-modal="true" aria-label="文章详情" aria-hidden="true">
+    <nav class="nav glass article-detail-nav" aria-label="文章详情导航">
+      <a class="brand" href="./">CHANG7AN / WRITING</a>
+      <div class="nav-links">
+        <a href="../#skills">Skills</a>
+        <a href="../#photography">摄影</a>
+        <a class="is-active" href="./" aria-current="page">文章</a>
+        <button class="theme-toggle" id="articleThemeToggle" type="button" aria-label="切换主题" title="切换主题">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+            <path d="M12 2.2v2.1M12 19.7v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19.2 15.8A7.8 7.8 0 0 1 8.2 4.8 8.4 8.4 0 1 0 19.2 15.8Z" fill="currentColor" />
+            <circle cx="17.2" cy="6.2" r="1" fill="currentColor" opacity=".72" />
+          </svg>
+        </button>
+        <button class="site-close" id="articleClose" type="button" aria-label="关闭文章并返回书架" title="关闭文章">×</button>
+      </div>
+    </nav>
+    <div class="article-detail-frame">
+      <iframe id="articleFrame" title="文章详情"></iframe>
+    </div>
+  </section>
+
+  <canvas class="pointer-canvas" id="pointerCanvas" aria-hidden="true"></canvas>
+
   <div class="h-probe" id="hProbe" aria-hidden="true"></div>
 
   <script>
@@ -837,12 +980,16 @@
       const CAPTION_TITLE = document.querySelector(".caption .mask-title");
       const CAPTION_SUB = document.querySelector(".caption .mask-sub");
       const CAPTION_YEAR = document.querySelector(".caption .mask-year");
-      const PLAY_RING = document.getElementById("playRing");
       const PREV_BTN = document.getElementById("prevBtn");
       const NEXT_BTN = document.getElementById("nextBtn");
       const DETAIL = document.getElementById("detail");
       const SITE_CLOSE = document.getElementById("siteClose");
       const THEME_TOGGLE = document.getElementById("themeToggle");
+      const SHELF_NAV = document.querySelector(".shelf-nav");
+      const ARTICLE_DETAIL = document.getElementById("articleDetail");
+      const ARTICLE_FRAME = document.getElementById("articleFrame");
+      const ARTICLE_CLOSE = document.getElementById("articleClose");
+      const ARTICLE_THEME_TOGGLE = document.getElementById("articleThemeToggle");
       const DETAIL_SUB = document.getElementById("detailSub");
       const DETAIL_TITLE = document.getElementById("detailTitle");
       const DETAIL_META = document.getElementById("detailMeta");
@@ -889,6 +1036,8 @@
       let wheelTimer = 0;
       let detailOpen = false;
       let closingDetail = false;
+      let articleOpen = false;
+      let articleLastFocus = null;
       let openedTape = DEFAULT_TAPE;
       let lastFocus = null;
       let blobRaf = 0;
@@ -939,7 +1088,7 @@
                 return;
               }
               if (Math.abs(tape.r) < 0.5) {
-                openDetail();
+                openArticle();
               } else {
                 T = Math.round(T + tape.r);
               }
@@ -1064,6 +1213,59 @@
         POSTER_IMAGE.setAttribute("height", String(Hs * 900 / h));
       }
 
+      function syncArticleFrame() {
+        const doc = ARTICLE_FRAME.contentDocument;
+        if (!doc) return;
+        doc.documentElement.dataset.theme = document.documentElement.dataset.theme;
+        if (!doc.querySelector('style[data-shelf-embed]')) {
+          const style = doc.createElement("style");
+          style.setAttribute("data-shelf-embed", "true");
+          style.textContent = `
+            .article-nav { display: none !important; }
+            .article-main { padding-top: 72px !important; }
+            .article-footer { display: none !important; }
+          `;
+          doc.head.appendChild(style);
+          doc.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeArticle();
+          });
+        }
+      }
+
+      function openArticle() {
+        if (articleOpen) return;
+        const film = FILMS[activeFilm];
+        if (!film?.href) return;
+        openedTape = mod(Math.round(s), TAPE_COUNT);
+        const rect = getCoverRect();
+        ARTICLE_DETAIL.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
+        ARTICLE_DETAIL.style.setProperty("--origin-y", `${rect.top + rect.height / 2}px`);
+        if (ARTICLE_FRAME.getAttribute("src") !== film.href) {
+          ARTICLE_FRAME.src = film.href;
+        }
+        articleLastFocus = document.activeElement;
+        articleOpen = true;
+        PAGE.inert = true;
+        if (SHELF_NAV) SHELF_NAV.inert = true;
+        ARTICLE_DETAIL.classList.add("is-open");
+        ARTICLE_DETAIL.setAttribute("aria-hidden", "false");
+        window.setTimeout(() => {
+          if (articleOpen) ARTICLE_CLOSE.focus({ preventScroll: true });
+        }, reduced ? 0 : 500);
+      }
+
+      function closeArticle() {
+        if (!articleOpen) return;
+        articleOpen = false;
+        ARTICLE_DETAIL.classList.remove("is-open");
+        ARTICLE_DETAIL.setAttribute("aria-hidden", "true");
+        PAGE.inert = false;
+        if (SHELF_NAV) SHELF_NAV.inert = false;
+        const target = articleLastFocus;
+        articleLastFocus = null;
+        if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
+      }
+
       function openDetail() {
         if (detailOpen || closingDetail) return;
         const filmIndex = activeFilm;
@@ -1091,7 +1293,6 @@
         detailOpen = true;
         lastFocus = document.activeElement;
         PAGE.inert = true;
-        SITE_CLOSE.hidden = false;
         DETAIL.style.visibility = "visible";
         DETAIL.setAttribute("aria-hidden", "false");
         DETAIL.style.transformOrigin = `${coverCenterX}px ${coverCenterY}px`;
@@ -1151,7 +1352,6 @@
         DETAIL.style.clipPath = "";
         DETAIL.style.transformOrigin = "";
         PAGE.inert = false;
-        SITE_CLOSE.hidden = true;
         detailOpen = false;
         closingDetail = false;
         setBlobs(0);
@@ -1261,11 +1461,6 @@
           if (tape.v === nearestV) nearestV = tape.v;
         });
 
-        const playScale = detailOpen
-          ? 0
-          : smoothstepClamped(1 - Math.abs(T - s) * 3);
-        PLAY_RING.style.transform = `translate(-50%, -50%) scale(${playScale})`;
-
         requestAnimationFrame(frame);
       }
 
@@ -1317,13 +1512,17 @@
       );
 
       window.addEventListener("keydown", (event) => {
+        if (articleOpen) {
+          if (event.key === "Escape") closeArticle();
+          return;
+        }
         if (detailOpen) {
           if (event.key === "Escape") closeDetail();
           return;
         }
         if (FILM_COUNT <= 1) {
           if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
-            openDetail();
+            openArticle();
           }
           return;
         }
@@ -1334,24 +1533,36 @@
           event.preventDefault();
           T = Math.round(T) + 1;
         } else if (event.key === "Enter" && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
-          openDetail();
+          openArticle();
         }
       });
 
-      PLAY_RING.addEventListener("click", openDetail);
       PREV_BTN.addEventListener("click", () => { T = Math.round(T) - 1; });
       NEXT_BTN.addEventListener("click", () => { T = Math.round(T) + 1; });
-      SITE_CLOSE.addEventListener("click", closeDetail);
+      ARTICLE_CLOSE.addEventListener("click", closeArticle);
+      SITE_CLOSE.addEventListener("click", () => {
+        if (articleOpen) {
+          closeArticle();
+          return;
+        }
+        if (detailOpen || closingDetail) {
+          closeDetail();
+          return;
+        }
+        window.location.assign("../");
+      });
 
       function syncThemeToggle() {
         const dark = document.documentElement.dataset.theme === "dark";
-        THEME_TOGGLE.setAttribute("aria-pressed", String(dark));
-        THEME_TOGGLE.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
-        THEME_TOGGLE.title = dark ? "切换到浅色模式" : "切换到深色模式";
+        [THEME_TOGGLE, ARTICLE_THEME_TOGGLE].forEach((button) => {
+          if (!button) return;
+          button.setAttribute("aria-pressed", String(dark));
+          button.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
+          button.title = dark ? "切换到浅色模式" : "切换到深色模式";
+        });
       }
 
-      THEME_TOGGLE.addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      function applyTheme(next) {
         document.documentElement.dataset.theme = next;
         try {
           window.localStorage.setItem("chang7an-theme", next);
@@ -1359,7 +1570,16 @@
           // Keep the theme for this session when storage is unavailable.
         }
         syncThemeToggle();
-      });
+        const doc = ARTICLE_FRAME.contentDocument;
+        if (doc) doc.documentElement.dataset.theme = next;
+      }
+
+      function toggleTheme() {
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      }
+
+      THEME_TOGGLE.addEventListener("click", toggleTheme);
+      if (ARTICLE_THEME_TOGGLE) ARTICLE_THEME_TOGGLE.addEventListener("click", toggleTheme);
 
       syncThemeToggle();
 
@@ -1371,10 +1591,149 @@
         PREV_BTN.style.display = "none";
         NEXT_BTN.style.display = "none";
       }
+      ARTICLE_FRAME.addEventListener("load", syncArticleFrame);
+      if (FILMS[activeFilm]?.href) ARTICLE_FRAME.src = FILMS[activeFilm].href;
+
       preloadSheets();
       buildTapes();
       layout();
       requestAnimationFrame(frame);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("pointerCanvas");
+      const context = canvas?.getContext("2d");
+      if (!canvas || !context) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const particles = [];
+      const state = { x: 0, y: 0, lastSpawn: 0, hasPosition: false };
+      let frame = 0;
+      let lastTime = 0;
+      let documentVisible = true;
+      let width = 0;
+      let height = 0;
+
+      const clear = () => {
+        context.save();
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.restore();
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const palette = () => document.documentElement.dataset.theme === "dark" ? [180, 147, 255] : [22, 104, 220];
+
+      const draw = (time) => {
+        const delta = lastTime ? Math.min(time - lastTime, 40) : 16;
+        lastTime = time;
+        clear();
+        if (particles.length === 0) {
+          frame = 0;
+          return;
+        }
+        const [red, green, blue] = palette();
+        context.save();
+        context.globalCompositeOperation = "lighter";
+        context.shadowColor = `rgba(${red}, ${green}, ${blue}, .38)`;
+        context.shadowBlur = 1.8;
+        for (let index = particles.length - 1; index >= 0; index -= 1) {
+          const particle = particles[index];
+          particle.life -= delta;
+          if (particle.life <= 0) {
+            particles.splice(index, 1);
+            continue;
+          }
+          const progress = particle.life / particle.maxLife;
+          particle.x += particle.vx * delta;
+          particle.y += particle.vy * delta;
+          particle.vx *= Math.pow(0.94, delta / 16);
+          particle.vy *= Math.pow(0.94, delta / 16);
+          context.fillStyle = `rgba(${red}, ${green}, ${blue}, ${Math.min(1, progress * progress * 1.12)})`;
+          context.beginPath();
+          context.arc(particle.x, particle.y, Math.max(0.52, particle.radius * (0.58 + progress * 0.42)), 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+        frame = window.requestAnimationFrame(draw);
+      };
+
+      const schedule = () => {
+        if (!documentVisible || frame || particles.length === 0) return;
+        frame = window.requestAnimationFrame(draw);
+      };
+
+      const onPointerMove = (event) => {
+        if (!state.hasPosition) {
+          state.x = event.clientX;
+          state.y = event.clientY;
+          state.lastSpawn = event.timeStamp;
+          state.hasPosition = true;
+        }
+        const movementX = event.clientX - state.x;
+        const movementY = event.clientY - state.y;
+        const distance = Math.hypot(movementX, movementY);
+        const elapsed = event.timeStamp - state.lastSpawn;
+        if (distance >= 2 || elapsed >= 24) {
+          const particleCount = Math.min(3, Math.max(1, Math.ceil(distance / 8)));
+          for (let index = 0; index < particleCount; index += 1) {
+            const ratio = (index + 1) / particleCount;
+            const directionX = movementX / (distance || 1);
+            const directionY = movementY / (distance || 1);
+            const perpendicularX = -directionY;
+            const perpendicularY = directionX;
+            const spread = (Math.random() - 0.5) * 3.4;
+            const lag = 2 + Math.random() * 7;
+            const life = 280 + Math.random() * 240;
+            particles.push({
+              x: event.clientX - movementX * (1 - ratio) - directionX * lag + perpendicularX * spread,
+              y: event.clientY - movementY * (1 - ratio) - directionY * lag + perpendicularY * spread,
+              vx: -directionX * (0.08 + Math.random() * 0.12) + perpendicularX * spread * 0.025,
+              vy: -directionY * (0.08 + Math.random() * 0.12) + perpendicularY * spread * 0.025 - 0.015,
+              radius: 1.05 + Math.random() * 1.05,
+              life,
+              maxLife: life,
+            });
+          }
+          if (particles.length > 34) particles.splice(0, particles.length - 34);
+          state.x = event.clientX;
+          state.y = event.clientY;
+          state.lastSpawn = event.timeStamp;
+        }
+        schedule();
+      };
+
+      const stop = () => {
+        state.hasPosition = false;
+        particles.length = 0;
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        lastTime = 0;
+        clear();
+      };
+
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("blur", stop);
+      document.addEventListener("mouseleave", stop);
+      document.addEventListener("visibilitychange", () => {
+        documentVisible = !document.hidden;
+        if (documentVisible) schedule();
+        else stop();
+      });
     })();
   </script>
 </body>

@@ -26,13 +26,14 @@ export const chapters: Chapter[] = [
     heading: "把方法变成可复用工具。",
     description: "每个 Skill 都是一件作品，也是我对设计、工程与协作的回答。",
     note: "从意图到执行，把经验整理成可以继续生长的能力。",
-    items: ["Write · SevenWriter", "Design · SevenDesign", "Visualize · SevenVisual", "Process · SevenCompress"],
-    detailIntro: "把设计、媒体处理、视觉表达与中文写作的方法整理成公开、可安装、可持续迭代的 Agent Skills。",
+    items: ["Write · SevenWriter", "Design · SevenDesign", "Visualize · SevenVisual", "Process · SevenCompress", "Avatar · Seven3DAvatar"],
+    detailIntro: "把设计、媒体处理、视觉表达、中文写作与 3D 头像的方法整理成公开、可安装、可持续迭代的 Agent Skills。",
     details: [
       ["WRITE", "SevenWriter", "从内容契约、场景写作到独立复审，完成中文写作、改写、诊断与质量控制。", "https://github.com/CHANG7MING/SevenWriter", "/SevenMe/skill-art/seven-writer.png"],
       ["DESIGN", "SevenDesign", "覆盖设计原则、页面预设、组件选型、动效规则，以及代码与视觉复审的产品设计 Skill。", "https://github.com/CHANG7MING/SevenDesign", "/SevenMe/skill-art/seven-design.png"],
       ["VISUALIZE", "SevenVisual", "用锁定角色、漫画墨线与空间规则生成风格一致、关系正确的解释性视觉。", "https://github.com/CHANG7MING/SevenVisual", "/SevenMe/skill-art/seven-visual.png"],
       ["PROCESS", "SevenCompress", "检查媒体参数并在质量、格式和目标体积之间取舍，压缩后继续验证实际结果。", "https://github.com/CHANG7MING/SevenCompress", "/SevenMe/skill-art/seven-compress.png"],
+      ["AVATAR", "Seven3DAvatar", "把一张正面参考图变成可旋转、能眨眼、能张嘴的 3D 悬浮头像，含绑定、表情与六角度验收。", "https://github.com/CHANG7MING/Seven3DAvatar", "/SevenMe/skill-art/seven-3d-avatar.png"],
     ],
   },
   {

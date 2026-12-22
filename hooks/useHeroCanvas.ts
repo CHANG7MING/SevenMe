@@ -139,7 +139,7 @@ const palettes: Record<Theme, Palette> = {
     ribbonMid: [222, 231, 250],
     ribbonEnd: [96, 122, 174],
     ribbonShadow: [72, 112, 190],
-    mouse: [165, 148, 252],
+    mouse: [180, 147, 255],
     dotBase: 0.025,
     dotPulse: 0.035,
     sheetTopAlpha: 0.024,

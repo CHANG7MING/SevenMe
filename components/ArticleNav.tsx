@@ -7,16 +7,16 @@ export default function ArticleNav() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   return (
-    <nav className="nav glass article-nav">
-      <a className="brand" href={`${basePath}/`}>CHANG7AN</a>
-      <div className="nav-links">
-        <a href={`${basePath}/#skills`}>Skills</a>
-        <a href={`${basePath}/#photography`}>摄影</a>
-        <a className="article-nav-link is-active" href={`${basePath}/articles/`} aria-current="page">
-          文章
-        </a>
+    <nav className="detail-nav article-nav article-detail-nav" aria-label="文章导航">
+      <a className="detail-title" href={`${basePath}/`}>CHANG7AN / WRITING</a>
+      <div className="detail-actions">
+        <div className="detail-tabs" aria-label="站点栏目">
+          <a href={`${basePath}/#skills`}>Skills</a>
+          <a href={`${basePath}/#photography`}>摄影</a>
+          <a className="is-active" href={`${basePath}/articles/`} aria-current="page">文章</a>
+        </div>
         <button
-          className="theme-toggle"
+          className="theme-toggle detail-theme-toggle"
           type="button"
           aria-pressed={theme === "dark"}
           aria-label={theme === "dark" ? "切换到浅色模式" : "切换到深色模式"}

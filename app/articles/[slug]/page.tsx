@@ -72,7 +72,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     "utf8",
   );
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const content = raw.replace(/\]\(\/articles\//g, `](${basePath}/articles/`);
+  // Keep repository-relative images readable in Markdown previews and resolve
+  // them to public assets under the deployed site's base path.
+  const content = raw.replace(/\]\((?:\/articles\/|\.\.\/\.\.\/public\/articles\/)/g, `](${basePath}/articles/`);
   const articleIndex = articles.findIndex((item) => item.slug === article.slug);
   const previousArticle = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
   const nextArticle = articleIndex >= 0 && articleIndex < articles.length - 1 ? articles[articleIndex + 1] : undefined;

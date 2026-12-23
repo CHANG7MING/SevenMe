@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="1800" viewBox="0 0 948 1800">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".42"/></pattern>
+  </defs>
+  <rect width="948" height="1800" fill="#f2f0e9"/>
+  <rect width="948" height="1800" fill="url(#dots)"/>
+  <rect x="0" width="24" height="1800" fill="#24262e"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" fill="#24262e">
+    <text x="88" y="120" font-size="25" letter-spacing="5">CHANG7AN / WRITING</text>
+    <path d="M88 162H860" stroke="#24262e" stroke-width="2"/>
+    <text x="74" y="410" font-size="224" font-weight="700" letter-spacing="-14">SEO</text>
+    <text x="74" y="622" font-size="224" font-weight="700" letter-spacing="-14" fill="#3859cf">GEO</text>
+  </g>
+  <g fill="none" stroke="#3859cf" stroke-width="3">
+    <circle cx="474" cy="980" r="208"/>
+    <circle cx="474" cy="980" r="142"/>
+    <circle cx="474" cy="980" r="76"/>
+    <path d="M184 980H764M474 690V1270" stroke-dasharray="5 12"/>
+  </g>
+  <circle cx="474" cy="980" r="14" fill="#3859cf"/>
+  <path d="M88 1360H860" stroke="#24262e" stroke-width="2"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
+    <text x="88" y="1458" font-size="45" font-weight="600">从博客园事件说起</text>
+    <text x="88" y="1532" font-size="45" font-weight="600">值得被引用的内容</text>
+  </g>
+  <text x="88" y="1700" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">SEARCH · SOURCES · TRUST / 2026</text>
+</svg>

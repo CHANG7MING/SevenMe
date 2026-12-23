@@ -10,6 +10,15 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "seo-geo-after-cnblogs",
+    meta: "SEO / GEO",
+    title: "从博客园事件说起：SEO、GEO 与值得被引用的内容",
+    subtitle: "从搜索基础到 AI 答案：一次事件、三个 SEO 分支，以及一套能验证的内容建设方法",
+    date: "2026 年 12 月",
+    description: "从博客园 GEO 事件出发，结合真实项目记录，讲清 SEO 三个分支、GEO 实施步骤与效果验证方法。",
+    cover: "/articles/seo-geo-after-cnblogs/book-cover.svg",
+  },
+  {
     slug: "apple-memoji-3d-avatar",
     meta: "3D AVATAR",
     title: "Apple Memoji 不开放，于是我们自己做了一套 3D 头像",
@@ -23,7 +32,7 @@ export const articles: Article[] = [
     meta: "AI NATIVE",
     title: "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核",
     subtitle: "一份可以直接照做的实现说明：文件结构、阶段门槛、测试标准、审核契约与多 Agent 边界",
-    date: "2026 年 12 月",
+    date: "2026 年 11 月",
     description: "从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。",
     cover: "/articles/ai-native-implementation/book-cover.png",
   },

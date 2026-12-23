@@ -1298,7 +1298,7 @@
     <div class="caption" aria-live="polite">
       <div class="mask mask-title"><span>工作流落地</span></div>
       <div class="mask mask-sub"><span>AI NATIVE</span></div>
-      <div class="mask mask-year"><span>2026 年 12 月</span></div>
+      <div class="mask mask-year"><span>2026 年 11 月</span></div>
     </div>
 
     <button class="arrow prev" id="prevBtn" type="button" aria-label="上一篇文章">
@@ -1432,8 +1432,10 @@
       const SHEET = {
         bookCover: ["./apple-memoji-3d-avatar/book-cover.png?v=3", 948, 1800],
         bookSpine: ["./apple-memoji-3d-avatar/book-spine.png?v=2", 284, 1680],
-        bookCoverAi: ["./ai-native-implementation/book-cover.png?v=1", 948, 1800],
+        bookCoverAi: ["./ai-native-implementation/book-cover.png?v=2", 948, 1800],
         bookSpineAi: ["./ai-native-implementation/book-spine.png?v=1", 284, 1680],
+        bookCoverSeo: ["./seo-geo-after-cnblogs/book-cover.svg", 948, 1800],
+        bookSpineSeo: ["./seo-geo-after-cnblogs/book-spine.svg", 284, 1680],
       };
 
       const CROP = {
@@ -1441,12 +1443,29 @@
         "spine-3d": ["bookSpine", 0, 0, 284, 1680, true],
         "cover-ai": ["bookCoverAi", 0, 0, 948, 1800, true],
         "spine-ai": ["bookSpineAi", 0, 0, 284, 1680, true],
+        "cover-seo": ["bookCoverSeo", 0, 0, 948, 1800, true],
+        "spine-seo": ["bookSpineSeo", 0, 0, 284, 1680, true],
       };
 
       // One entry per article. As the article list grows, add entries here:
       // title is shown in the caption, cover/spine point at the generated book art,
       // and href opens the article detail page.
       const ALL_FILMS = [
+        {
+          id: "seo-geo-after-cnblogs",
+          title: "SEO 与 GEO",
+          detailTitle: "从博客园事件说起：SEO、GEO 与值得被引用的内容",
+          subtitle: "从搜索基础到 AI 答案：一次事件、三个 SEO 分支，以及一套能验证的内容建设方法",
+          original: "SEO / GEO",
+          date: "2026 年 12 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 18,
+          synopsis: "从博客园事件出发，结合真实工程记录，整理搜索与 AI 引用的内容建设方法。",
+          href: "./seo-geo-after-cnblogs/",
+          spine: "spine-seo",
+          cover: "cover-seo",
+        },
         {
           id: "apple-memoji-3d-avatar",
           title: "3D 头像",
@@ -1468,7 +1487,7 @@
           detailTitle: "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核",
           subtitle: "一份可以直接照做的实现说明：文件结构、阶段门槛、测试标准、审核契约与多 Agent 边界",
           original: "AI NATIVE",
-          date: "2026 年 12 月",
+          date: "2026 年 11 月",
           year: 2026,
           genre: "笔记",
           minutes: 15,

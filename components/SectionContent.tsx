@@ -1,5 +1,6 @@
 import type { Chapter } from "@/data/content";
 import PhotographyMasonry from "./PhotographyMasonry";
+import SkillsCatalog from "./SkillsCatalog";
 
 export default function SectionContent({ chapter }: { chapter: Chapter }) {
   return (
@@ -12,6 +13,8 @@ export default function SectionContent({ chapter }: { chapter: Chapter }) {
       <div className="section-body">
         {chapter.key === "photography" ? (
           <PhotographyMasonry />
+        ) : chapter.key === "skills" ? (
+          <SkillsCatalog chapter={chapter} />
         ) : (
           <div className="detail-grid">
             {chapter.details.map(([meta, title, description, href, hero]) =>

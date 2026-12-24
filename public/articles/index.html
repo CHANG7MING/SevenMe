@@ -1428,6 +1428,9 @@
     (() => {
       const EASE = "cubic-bezier(.2,.8,.2,1)";
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const SHELF_URL = new URL("./", window.location.href);
+      const SHELF_PATH = SHELF_URL.pathname;
+      const SHELF_TITLE = document.title;
 
       const SHEET = {
         bookCover: ["./apple-memoji-3d-avatar/book-cover.png?v=3", 948, 1800],
@@ -1759,7 +1762,7 @@
 
       async function fetchPreview(film) {
         try {
-          const response = await fetch(film.href, { cache: "force-cache" });
+          const response = await fetch(new URL(film.href, SHELF_URL), { cache: "force-cache" });
           if (!response.ok) return film.synopsis;
           const html = await response.text();
           const doc = new DOMParser().parseFromString(html, "text/html");
@@ -2053,15 +2056,36 @@
             if (event.key === "Escape") closeArticle();
           });
           doc.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             const target = event.target;
-            const link = target && typeof target.closest === "function" ? target.closest(".article-pager a") : null;
-            if (!link) return;
+            const link = target && typeof target.closest === "function" ? target.closest("a[href]") : null;
+            if (!link || link.hasAttribute("download")) return;
+            if (link.target && link.target !== "_self") return;
             const frameWindow = doc.defaultView;
-            const slug = new URL(link.href, frameWindow.location.href).pathname.split("/").filter(Boolean).pop();
+            const url = new URL(link.href, frameWindow.location.href);
+            if (url.origin !== frameWindow.location.origin) return;
+            if (url.hash && url.pathname === frameWindow.location.pathname) {
+              const targetElement = url.hash.length > 1 ? doc.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+              if (targetElement) {
+                event.preventDefault();
+                event.stopPropagation();
+                frameWindow.history.replaceState(frameWindow.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+                targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+              return;
+            }
+            const isPager = Boolean(link.closest(".article-pager"));
+            const isArticleLink = url.pathname.startsWith(SHELF_PATH) && url.pathname !== SHELF_PATH;
+            if (!isPager && !isArticleLink) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const slug = url.pathname.split("/").filter(Boolean).pop();
             if (slug) {
               frameWindow.parent.postMessage({ type: "shelf-article-navigate", slug }, frameWindow.location.origin);
             }
-          });
+            frameWindow.location.replace(url.href);
+          }, true);
         }
       }
 
@@ -2074,9 +2098,14 @@
         ARTICLE_DETAIL.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
         ARTICLE_DETAIL.style.setProperty("--origin-y", `${rect.top + rect.height / 2}px`);
         const framePath = ARTICLE_FRAME.contentWindow?.location.pathname ?? "";
-        const filmPath = new URL(film.href, window.location.href).pathname;
+        const articleURL = new URL(film.href, SHELF_URL);
+        const filmPath = articleURL.pathname;
         if (framePath !== filmPath) {
-          ARTICLE_FRAME.src = film.href;
+          try {
+            ARTICLE_FRAME.contentWindow.location.replace(articleURL.href);
+          } catch {
+            ARTICLE_FRAME.src = articleURL.href;
+          }
         }
         articleLastFocus = document.activeElement;
         articleOpen = true;
@@ -2089,19 +2118,42 @@
         window.requestAnimationFrame(() => {
           if (articleOpen) ARTICLE_DETAIL.classList.add("is-open");
         });
+        const state = { ...history.state, shelfOverlay: true, filmId: film.id };
+        if (history.state?.shelfOverlay) history.replaceState(state, "", filmPath);
+        else history.pushState(state, "", filmPath);
+        document.title = articleDocumentTitle(film);
       }
 
-      function closeArticle() {
+      function articleDocumentTitle(film) {
+        return `${film.detailTitle || film.title} — CHANG7AN`;
+      }
+
+      function rememberOverlayHistory(film) {
+        if (!articleOpen || !film?.id) return;
+        const path = new URL(film.href, SHELF_URL).pathname;
+        history.replaceState({ ...history.state, shelfOverlay: true, filmId: film.id }, "", path);
+        document.title = articleDocumentTitle(film);
+      }
+
+      function closeArticle(fromHistory = false) {
         if (!articleOpen) return;
         articleOpen = false;
+        const hadOverlayState = Boolean(history.state?.shelfOverlay);
         ARTICLE_DETAIL.classList.remove("is-open");
         ARTICLE_DETAIL.setAttribute("aria-hidden", "true");
         ARTICLE_DETAIL.inert = true;
         PAGE.inert = false;
         if (SHELF_NAV) SHELF_NAV.inert = false;
+        document.title = SHELF_TITLE;
         const target = articleLastFocus;
         articleLastFocus = null;
         if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
+        if (!fromHistory) {
+          if (hadOverlayState) history.back();
+          else if (window.location.pathname !== SHELF_PATH) {
+            history.replaceState({ ...history.state, shelfOverlay: false }, "", SHELF_PATH);
+          }
+        }
       }
 
       function openDetail() {
@@ -2109,7 +2161,7 @@
         const filmIndex = activeFilm;
         const film = FILMS[filmIndex];
         if (film?.href) {
-          window.location.assign(film.href);
+          window.location.assign(new URL(film.href, SHELF_URL).href);
           return;
         }
         openedTape = clampTarget(s);
@@ -2386,19 +2438,38 @@
         const filmIndex = FILMS.findIndex((film) => film.id === event.data.slug);
         if (filmIndex >= 0) {
           jumpToFilm(filmIndex);
+          rememberOverlayHistory(FILMS[filmIndex]);
           return;
         }
-        const targetIndex = allFilmSource().findIndex((film) => film.id === event.data.slug);
+        const films = allFilmSource();
+        const targetIndex = films.findIndex((film) => film.id === event.data.slug);
         if (targetIndex < 0) return;
+        const targetFilm = films[targetIndex];
         allPage = Math.floor(targetIndex / ALL_PAGE_SIZE) + 1;
         ALL_SEARCH.value = "";
         if (activeView !== "all") setView("all");
         else renderAll();
+        rememberOverlayHistory(targetFilm);
+      });
+
+      window.addEventListener("popstate", (event) => {
+        if (articleOpen) {
+          if (event.state?.shelfOverlay) return;
+          closeArticle(true);
+          return;
+        }
+        if (event.state?.shelfOverlay) {
+          window.location.reload();
+          return;
+        }
+        if (window.location.pathname === SHELF_PATH) {
+          document.title = SHELF_TITLE;
+        }
       });
 
       PREV_BTN.addEventListener("click", () => { T = clampTarget(T - 1); });
       NEXT_BTN.addEventListener("click", () => { T = clampTarget(T + 1); });
-      ARTICLE_CLOSE.addEventListener("click", closeArticle);
+      ARTICLE_CLOSE.addEventListener("click", () => closeArticle());
       SITE_CLOSE.addEventListener("click", () => {
         if (articleOpen) {
           closeArticle();
@@ -2452,7 +2523,14 @@
         NEXT_BTN.style.display = "none";
       }
       ARTICLE_FRAME.addEventListener("load", syncArticleFrame);
-      if (FILMS[activeFilm]?.href) ARTICLE_FRAME.src = FILMS[activeFilm].href;
+      if (FILMS[activeFilm]?.href) {
+        const initialArticleURL = new URL(FILMS[activeFilm].href, SHELF_URL).href;
+        try {
+          ARTICLE_FRAME.contentWindow.location.replace(initialArticleURL);
+        } catch {
+          ARTICLE_FRAME.src = initialArticleURL;
+        }
+      }
       VIEW_TABS.forEach((tab) => {
         tab.addEventListener("click", () => setView(tab.dataset.view));
       });

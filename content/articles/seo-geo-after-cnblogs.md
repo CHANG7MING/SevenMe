@@ -241,7 +241,37 @@ canonical 则是规范版本信号，并不会让用户自动跳转；搜索引�
 
 我的优先级会是：公开正文能正常访问，信息真实且及时，页面有稳定入口；之后再评估辅助文件的维护价值。
 
-## 6. 怎样知道 SEO 和 GEO 有没有改善？
+## 6. 技术上，GEO 还需要补什么？
+
+内容本身之外，GEO 还有一组技术条件：抓取器要能拿到页面，机器要能解析页面，读者和模型要能核实来源，最后还要能观察效果。这篇文章所在的站点使用 Next.js 静态导出，文章正文和路由在构建时生成；这解决了一部分可抓取的问题，但 sitemap、canonical、结构化数据、根目录的 `robots.txt` 和访问日志仍然需要逐项确认，不能因为页面能打开就默认完成。
+
+### 可抓取：先确认拿到的是完整正文
+
+正文要出现在初始 HTML 中，不依赖客户端脚本执行；公开文章应返回 200，不被登录、验证页或 CDN/WAF 误拦。每篇文章应有稳定 URL，站内链接使用普通的 `<a>`，旧地址用 301 指向新地址，避免返回 200 的软 404。
+
+提供 [`sitemap.xml`](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)、[`canonical`](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) 和 [`robots.txt`](https://developers.google.com/search/docs/crawling-indexing/robots/intro)，并让三者指向同一套规范地址。要注意部署在前缀路径下的项目站：`robots.txt` 需要放在域名根目录，放在 `/SevenMe/robots.txt` 不会被当作站点级规则读取；sitemap 也必须使用实际可访问、带正确前缀的地址。
+
+抓取策略上，搜索用途和模型训练用途要分开判断。允许出现在 AI 搜索里，不代表必须允许所有训练爬虫；反过来，如果只想屏蔽训练爬虫，也不能把搜索入口一起挡掉。除了 robots 规则，还要实际检查日志和响应，确认没有被 WAF 或登录页截断。
+
+### 可解析：让机器知道这是谁写的哪篇文章
+
+用语义化 HTML 组织正文：`article`、清晰的标题层级、列表和表格。关键结论不要只放在图片、Canvas 或视频里。为文章提供 [`Article` 或 `BlogPosting` 结构化数据](https://developers.google.com/search/docs/appearance/structured-data/article)，配合 `Person`、`Organization`、`WebSite`，有必要时再补 `BreadcrumbList`。标题、作者、发布时间、更新时间、封面图等字段要和页面上可见的内容一致，不要写一套互相矛盾的机器可读信息。
+
+`datePublished` 和 `dateModified` 要分开；不要因为阅读数、浏览统计变化就改“更新时间”。结构化数据通过验证，只说明机器能读到；它不保证排名，也不保证被 AI 引用。
+
+### 可核实：把作者、来源和更新记录做成可访问的页面
+
+作者需要有可访问的介绍、联系方式和其他公开主页；网站需要有关于、联系和编辑/更新说明。结论旁边给出原始来源、测试条件、日期和限制，外部资料尽量链接到原文；同一品牌名、作者名、头像和 `sameAs` 在不同平台上保持一致。机器要引用一个说法时，需要能找到可以核对的人、事、时间和来源，而不只是看到一句摘要。
+
+### 可计量：区分抓取、提及和访问
+
+用服务器日志观察 AI 爬虫是否访问，用 Google Search Console 和 Bing Webmaster 检查索引与搜索表现；用 GA4、引荐来源、UTM 和站内的“如何找到我们”观察访问。AI 客户端的 referrer 可能被去掉，只看一个渠道报告会低估来源。再配合固定问题集的回答测试，分别记录提及、引用、事实准确性和实际行为；不要把一次爬虫访问写成一次引用，也不要把一次展示写成一次访问。
+
+### 优先级
+
+我会先保证正文可抓取、URL 与 canonical 一致、页面和站点元数据正确，再补结构化数据和 AI 专用辅助文件。`llms.txt`、Markdown 镜像可以作为面向其他 AI 服务的实验项；Google 当前的 [AI 搜索指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)明确说明不把 `llms.txt` 当作搜索的专门优化机制，基础索引没做好时，这些不是优先项。首屏速度、移动端和基础无障碍也应该一起维护，但它们和“被 AI 引用”要分开观察。
+
+## 7. 怎样知道 SEO 和 GEO 有没有改善？
 
 ### 先看体检分数：网站还有哪些基础问题？
 
@@ -317,7 +347,7 @@ GEO 检查更多地从 AI 抓取、机器阅读和内容引用条件看网站。
 
 对个人博客，有时最有价值的信号是：读者是否准确理解你的观点，是否沿着出处看了原文，是否因为这篇文章与你建立了联系。
 
-## 7. 做 SEO 和 GEO，最终要想清楚什么？
+## 8. 做 SEO 和 GEO，最终要想清楚什么？
 
 整理到这里，我对 SEO 和 GEO 的理解也更具体了：网站既要让需要它的人找到，也要在信息被搜索、摘要和转述之后，仍然能准确表达自己。围绕这件事，有几个问题值得长期考虑。
 
@@ -364,6 +394,10 @@ GEO 检查更多地从 AI 抓取、机器阅读和内容引用条件看网站。
 - [腾讯研究院：AI时代，GEO的探索、痛点和方法](https://36kr.com/p/3501800576949122)，2025-10-09，36 氪经授权发布；从业者访谈，文中的渠道判断与案例属于当时的实践讨论。
 - [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)，2024 年修订版；研究论文。
 - [Google：生成式 AI 搜索优化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)。
+- [Google：Article 结构化数据](https://developers.google.com/search/docs/appearance/structured-data/article)。
+- [Google：Sitemap 概览](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)。
+- [Google：robots.txt 简介](https://developers.google.com/search/docs/crawling-indexing/robots/intro)。
+- [Google：合并重复网址（canonical）](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)。
 - [Google：搜索垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)。
 - [OpenAI：爬虫与 User-Agent 说明](https://developers.openai.com/api/docs/bots)。
 

@@ -1439,6 +1439,8 @@
         bookSpineAi: ["./ai-native-implementation/book-spine.png?v=1", 284, 1680],
         bookCoverSeo: ["./seo-geo-after-cnblogs/book-cover.svg", 948, 1800],
         bookSpineSeo: ["./seo-geo-after-cnblogs/book-spine.svg", 284, 1680],
+        bookCoverClaude: ["./claude-code-review/book-cover.svg", 948, 1800],
+        bookSpineClaude: ["./claude-code-review/book-spine.svg", 284, 1680],
       };
 
       const CROP = {
@@ -1448,12 +1450,29 @@
         "spine-ai": ["bookSpineAi", 0, 0, 284, 1680, true],
         "cover-seo": ["bookCoverSeo", 0, 0, 948, 1800, true],
         "spine-seo": ["bookSpineSeo", 0, 0, 284, 1680, true],
+        "cover-claude": ["bookCoverClaude", 0, 0, 948, 1800, true],
+        "spine-claude": ["bookSpineClaude", 0, 0, 284, 1680, true],
       };
 
       // One entry per article. As the article list grows, add entries here:
       // title is shown in the caption, cover/spine point at the generated book art,
       // and href opens the article detail page.
       const ALL_FILMS = [
+        {
+          id: "claude-code-review",
+          title: "Code Review",
+          detailTitle: "当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review",
+          subtitle: "从 Addy Osmani 的分享说起：七层验证、风险分级、对抗性审查与 REVIEW.md",
+          original: "CLAUDE CODE",
+          date: "2026 年 11 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 10,
+          synopsis: "拆解 Anthropic 的七层 Code Review 体系、REVIEW.md 与风险分级，对照日常 Claude Code 工作流。",
+          href: "./claude-code-review/",
+          spine: "spine-claude",
+          cover: "cover-claude",
+        },
         {
           id: "seo-geo-after-cnblogs",
           title: "SEO 与 GEO",

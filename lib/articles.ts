@@ -10,6 +10,15 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "claude-code-review",
+    meta: "CLAUDE CODE",
+    title: "当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review",
+    subtitle: "从 Addy Osmani 的分享说起：七层验证、风险分级、对抗性审查与 REVIEW.md",
+    date: "2026 年 11 月",
+    description: "从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的七层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。",
+    cover: "/articles/claude-code-review/book-cover.svg",
+  },
+  {
     slug: "seo-geo-after-cnblogs",
     meta: "SEO / GEO",
     title: "从博客园事件说起：SEO、GEO 与值得被引用的内容",

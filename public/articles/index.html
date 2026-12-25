@@ -1459,21 +1459,6 @@
       // and href opens the article detail page.
       const ALL_FILMS = [
         {
-          id: "claude-code-review",
-          title: "Code Review",
-          detailTitle: "当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review",
-          subtitle: "从 Addy Osmani 的分享说起：七层验证、风险分级、对抗性审查与 REVIEW.md",
-          original: "CLAUDE CODE",
-          date: "2026 年 11 月",
-          year: 2026,
-          genre: "笔记",
-          minutes: 10,
-          synopsis: "拆解 Anthropic 的七层 Code Review 体系、REVIEW.md 与风险分级，对照日常 Claude Code 工作流。",
-          href: "./claude-code-review/",
-          spine: "spine-claude",
-          cover: "cover-claude",
-        },
-        {
           id: "seo-geo-after-cnblogs",
           title: "SEO 与 GEO",
           detailTitle: "从博客园事件说起：SEO、GEO 与值得被引用的内容",
@@ -1504,6 +1489,21 @@
           cover: "cover-3d",
         },
         {
+          id: "claude-code-review",
+          title: "Code Review",
+          detailTitle: "当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review",
+          subtitle: "从 Addy Osmani 的分享说起：七层验证、风险分级、对抗性审查与 REVIEW.md",
+          original: "CLAUDE CODE",
+          date: "2026 年 11 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 10,
+          synopsis: "拆解 Anthropic 的七层 Code Review 体系、REVIEW.md 与风险分级，对照日常 Claude Code 工作流。",
+          href: "./claude-code-review/",
+          spine: "spine-claude",
+          cover: "cover-claude",
+        },
+        {
           id: "ai-native-implementation",
           title: "工作流落地",
           detailTitle: "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核",
@@ -1520,7 +1520,7 @@
         },
       ];
       const FEATURED_LIMIT = 8;
-      const FILMS = ALL_FILMS.slice(-FEATURED_LIMIT);
+      const FILMS = ALL_FILMS.slice(0, FEATURED_LIMIT);
 
       const PAGE = document.getElementById("page");
       const SHELF = document.getElementById("shelf");
@@ -2062,6 +2062,20 @@
         const doc = ARTICLE_FRAME.contentDocument;
         if (!doc) return;
         doc.documentElement.dataset.theme = document.documentElement.dataset.theme;
+        const frameWindow = doc.defaultView;
+        if (frameWindow) {
+          doc.querySelectorAll("a[href]").forEach((anchor) => {
+            try {
+              const targetUrl = new URL(anchor.href, frameWindow.location.href);
+              if ((targetUrl.protocol === "http:" || targetUrl.protocol === "https:") && targetUrl.origin !== frameWindow.location.origin) {
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+              }
+            } catch {
+              // Ignore malformed URLs
+            }
+          });
+        }
         if (!doc.querySelector('style[data-shelf-embed]')) {
           const style = doc.createElement("style");
           style.setAttribute("data-shelf-embed", "true");
@@ -2083,7 +2097,12 @@
             if (link.target && link.target !== "_self") return;
             const frameWindow = doc.defaultView;
             const url = new URL(link.href, frameWindow.location.href);
-            if (url.origin !== frameWindow.location.origin) return;
+            if (url.origin !== frameWindow.location.origin) {
+              event.preventDefault();
+              event.stopPropagation();
+              window.open(url.href, "_blank", "noopener,noreferrer");
+              return;
+            }
             if (url.hash && url.pathname === frameWindow.location.pathname) {
               const targetElement = url.hash.length > 1 ? doc.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
               if (targetElement) {

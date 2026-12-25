@@ -90,6 +90,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       const id = `article-section-${++headingIndex}`;
       return <h3 id={id}>{children}</h3>;
     },
+    a: ({ href, children }: { href?: string; children?: ReactNode }) => {
+      const isExternal = typeof href === "string" && /^https?:\/\//i.test(href);
+      return (
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
   };
 
   return (

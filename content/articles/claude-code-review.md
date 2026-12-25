@@ -1,4 +1,4 @@
-最近看到 Addy Osmani 在 [X 上分享的这条帖子](https://x.com/addyosmani/status/2114604912520921136)，聊的是 Anthropic 工程博客的那篇《How the Claude Code team does code review》（作者为 Addy Osmani、Morgan Westlee Lunt 与 Qing Wang，发在 [claude.dev/blog/solving-code-review-at-anthropic](https://claude.dev/blog/solving-code-review-at-anthropic)）。
+最近看到 Addy Osmani 在 2026 年 10 月 26 日发布的 [X 帖子](https://x.com/addyosmani/status/2114604912520921136)，聊的是 Anthropic 工程博客的那篇《How the Claude Code team does code review》（作者为 Addy Osmani、Morgan Westlee Lunt 与 Qing Wang，发在 [claude.dev/blog/solving-code-review-at-anthropic](https://claude.dev/blog/solving-code-review-at-anthropic)）。
 
 读完之后，我第一时间想到的是自己前阵子写的[《AI Native 工作流落地》](/SevenMe/articles/ai-native-implementation/)：那篇里我记录了一个小团队怎么用 `AGENTS.md`、需求目录和干净上下文的 AI 审核来接住 AI 写出来的代码；而 Claude Code 团队这篇文章，相当于把同一个问题放大到了“AI 写了大约 90% 的代码、单日变更从几千飙到几万”的量级上。
 

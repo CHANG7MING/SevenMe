@@ -70,9 +70,13 @@ test("every article is registered in the bookshelf with a matching date", () => 
   }
 });
 
-test("bookshelf keeps newest articles first when slicing featured limit", () => {
+test("bookshelf keeps newest articles first in featured and all views", () => {
   assert.ok(
     SHELF_HTML.includes("ALL_FILMS.slice(0, FEATURED_LIMIT)"),
     "Expected bookshelf to slice from index 0 so newest articles remain featured",
+  );
+  assert.ok(
+    !SHELF_HTML.includes("ALL_FILMS.slice().reverse()"),
+    "Expected allFilmSource() not to reverse ALL_FILMS since ALL_FILMS is already sorted newest first",
   );
 });

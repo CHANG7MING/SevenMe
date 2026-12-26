@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   keywords: ["CHANG7AN", "SevenMe", "AI 产品", "Agent 工作流", "Skills", "Claude Code", "Orca", "SEO", "GEO", "摄影"],
   alternates: {
     canonical: `${SITE_URL}/`,
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
   },
   robots: {
     index: true,

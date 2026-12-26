@@ -149,6 +149,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const canonicalUrl = `${SITE_URL}/articles/${article.slug}/`;
   const coverUrl = `${SITE_URL}${article.cover}`;
+  const approxWordCount =
+    (raw.match(/[\u4e00-\u9fff]/g)?.length ?? 0) + (raw.match(/[A-Za-z0-9_]+/g)?.length ?? 0);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -156,14 +158,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         "@type": "BlogPosting",
         "@id": `${canonicalUrl}#article`,
         headline: article.title,
+        alternativeHeadline: article.subtitle,
         description: article.description,
         articleSection: article.meta,
         keywords: article.keywords.join(", "),
+        wordCount: approxWordCount,
         inLanguage: "zh-CN",
         datePublished: article.publishedAt,
         dateModified: article.updatedAt ?? article.publishedAt,
         image: coverUrl,
+        url: canonicalUrl,
         mainEntityOfPage: canonicalUrl,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
         author: { "@id": `${SITE_URL}/#person` },
         publisher: { "@id": `${SITE_URL}/#person` },
       },

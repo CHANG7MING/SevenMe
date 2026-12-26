@@ -104,5 +104,9 @@ test("every article has SEO/GEO metadata and is listed in llms.txt", () => {
       llms.includes(`/articles/${article.slug}/`),
       `Article "${article.slug}" is missing from public/llms.txt`,
     );
+    assert.ok(
+      SHELF_HTML.includes(`href="./${article.slug}/"`),
+      `Article "${article.slug}" should have a crawlable static HTML <a href="./${article.slug}/"> link in public/articles/index.html`,
+    );
   }
 });

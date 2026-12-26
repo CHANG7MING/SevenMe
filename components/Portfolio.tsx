@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { chapters, type ChapterKey } from "@/data/content";
+import { articles } from "@/lib/articles";
 import { useHeroCanvas } from "@/hooks/useHeroCanvas";
 import { useTheme } from "@/hooks/useTheme";
 
@@ -294,7 +295,19 @@ export default function Portfolio() {
                           </div>
                         ) : (
                           <ul className="chapter-list">
-                            {chapter.items.map((item, itemIndex) => <li data-index={String(itemIndex + 1).padStart(2, "0")} key={item}>{item}</li>)}
+                            {chapter.key === "articles"
+                              ? articles.map((article, itemIndex) => (
+                                  <li data-index={String(itemIndex + 1).padStart(2, "0")} key={article.slug}>
+                                    <a className="chapter-list-link" href={`${basePath}/articles/${article.slug}/`}>
+                                      {article.title}
+                                    </a>
+                                  </li>
+                                ))
+                              : chapter.items.map((item, itemIndex) => (
+                                  <li data-index={String(itemIndex + 1).padStart(2, "0")} key={item}>
+                                    {item}
+                                  </li>
+                                ))}
                           </ul>
                         )}
                       </div>

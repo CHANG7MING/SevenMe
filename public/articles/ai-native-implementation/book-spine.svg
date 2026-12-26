@@ -1,10 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
-  <rect width="284" height="1680" fill="#5b46d9"/>
-  <path d="M24 0V1680M260 0V1680" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <rect width="284" height="1680" fill="#24262e"/>
+  <rect x="0" y="0" width="284" height="14" fill="#7c5cff"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#7c5cff"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
   <text x="142" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="3" fill="#fff">CHANG7AN</text>
-  <g transform="translate(142 290) rotate(90)" fill="#fff" font-family="Arial,sans-serif">
-    <text x="0" y="0" font-size="92" font-weight="700" letter-spacing="4">AI NATIVE</text>
-    <text x="0" y="64" font-size="25" letter-spacing="4" fill="#ede9fe">RULES · SKILLS · REVIEW</text>
+  <g transform="translate(142 190)" fill="none" stroke="#a78bfa" stroke-width="2.8">
+    <rect x="-26" y="-24" width="52" height="13" rx="3.5"/>
+    <rect x="-26" y="-5" width="52" height="13" rx="3.5"/>
+    <rect x="-26" y="14" width="52" height="13" rx="3.5" fill="#a78bfa" fill-opacity=".28"/>
+  </g>
+  <g transform="translate(142 320) rotate(90)" fill="#fff" font-family="Arial,sans-serif">
+    <text x="0" y="0" font-size="84" font-weight="700" letter-spacing="3">AI NATIVE</text>
+    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#c4b5fd">RULES · SKILLS · REVIEW</text>
   </g>
   <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#fff">工作流落地</text>
   <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#fff">2026</text>

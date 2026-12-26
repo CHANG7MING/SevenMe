@@ -381,7 +381,7 @@ Orca 增长最聪明的一招叫做 **Leverage Marketing（借力）**，而且�
 
 ---
 
-## 关于 Orca 与梁津晶的常见问题（速查）
+## 关于 Orca CEO 梁津晶的常见问题（速查）
 
 ### Orca 是什么？和 Claude Code、Codex 有什么区别？
 

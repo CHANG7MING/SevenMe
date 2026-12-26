@@ -5,6 +5,8 @@
 - 主页: https://chang7ming.github.io/SevenMe/
 - GitHub: https://github.com/CHANG7MING
 - Sitemap: https://chang7ming.github.io/SevenMe/sitemap.xml
+- RSS Feed: https://chang7ming.github.io/SevenMe/feed.xml
+- Full Corpus: https://chang7ming.github.io/SevenMe/llms-full.txt
 
 ## 主要栏目
 
@@ -14,7 +16,7 @@
 
 ## 文章列表
 
-- [调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考](https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/) (ORCA, 2026-12-27): 综合 Orca CEO 梁津晶三场公开分享：拆解 ADE 分层、LLM Council、Bot 主动巡检、Activity Center 以及验收瓶颈的争论。
+- [Orca 与梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）](https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/) (ORCA, 2026-12-27): Orca 是什么？Orca CEO 梁津晶（Jinjing）三场直播与访谈万字整理：完整拆解 Orca ADE 架构、Work Tree、LLM Council、长期驻留 Bot、Activity Center 与多智能体编排实践。
 - [重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏](https://chang7ming.github.io/SevenMe/articles/rethinking-claude-code-best-practices/) (CLAUDE CODE, 2026-12-27): 解读 Anthropic 官方博客《Rethinking Claude Code best practices》：把人工微操换成可运行的环境设置、硬性护栏与自动化检查。
 - [从博客园事件说起：SEO、GEO 与值得被引用的内容](https://chang7ming.github.io/SevenMe/articles/seo-geo-after-cnblogs/) (SEO / GEO, 2026-12-23): 从博客园 GEO 事件出发，结合真实项目记录，讲清 SEO 三个分支、GEO 实施步骤与效果验证方法。
 - [Apple Memoji 不开放，于是我们自己做了一套 3D 头像](https://chang7ming.github.io/SevenMe/articles/apple-memoji-3d-avatar/) (3D AVATAR, 2026-12-22): 从一张正面照到可驱动 3D 角色的完整记录。

@@ -55,7 +55,7 @@
               "@type": "ListItem",
               "position": 1,
               "url": "https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/",
-              "name": "调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考"
+              "name": "Orca 与梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）"
             },
             {
               "@type": "ListItem",
@@ -1412,7 +1412,7 @@
         </label>
       </div>
       <div class="all-grid" id="allGrid">
-        <article class="all-static-item"><a href="./orca-multi-agent-orchestration/"><h3>调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考</h3><p>综合 Orca CEO 梁津晶三场公开分享：拆解 ADE 分层、LLM Council、Bot 主动巡检、Activity Center 以及验收瓶颈的争论。</p></a></article>
+        <article class="all-static-item"><a href="./orca-multi-agent-orchestration/"><h3>Orca 与梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）</h3><p>Orca 是什么？Orca CEO 梁津晶（Jinjing）三场直播与访谈万字整理：完整拆解 Orca ADE 架构、Work Tree、LLM Council、长期驻留 Bot、Activity Center 与多智能体编排实践。</p></a></article>
         <article class="all-static-item"><a href="./rethinking-claude-code-best-practices/"><h3>重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏</h3><p>解读 Anthropic 官方博客《Rethinking Claude Code best practices》：把人工微操换成可运行的环境设置、硬性护栏与自动化检查。</p></a></article>
         <article class="all-static-item"><a href="./seo-geo-after-cnblogs/"><h3>从博客园事件说起：SEO、GEO 与值得被引用的内容</h3><p>从博客园 GEO 事件出发，结合真实项目记录，讲清 SEO 三个分支、GEO 实施步骤与效果验证方法。</p></a></article>
         <article class="all-static-item"><a href="./apple-memoji-3d-avatar/"><h3>Apple Memoji 不开放，于是我们自己做了一套 3D 头像</h3><p>从一张正面照到可驱动 3D 角色的完整记录。</p></a></article>
@@ -1528,10 +1528,10 @@
       const SHELF_TITLE = document.title;
 
       const SHEET = {
-        bookCover: ["./apple-memoji-3d-avatar/book-cover.svg", 948, 1800],
-        bookSpine: ["./apple-memoji-3d-avatar/book-spine.svg", 284, 1680],
-        bookCoverAi: ["./ai-native-implementation/book-cover.svg", 948, 1800],
-        bookSpineAi: ["./ai-native-implementation/book-spine.svg", 284, 1680],
+        bookCover: ["./apple-memoji-3d-avatar/book-cover.svg?v=2", 948, 1800],
+        bookSpine: ["./apple-memoji-3d-avatar/book-spine.svg?v=2", 284, 1680],
+        bookCoverAi: ["./ai-native-implementation/book-cover.svg?v=2", 948, 1800],
+        bookSpineAi: ["./ai-native-implementation/book-spine.svg?v=2", 284, 1680],
         bookCoverSeo: ["./seo-geo-after-cnblogs/book-cover.svg", 948, 1800],
         bookSpineSeo: ["./seo-geo-after-cnblogs/book-spine.svg", 284, 1680],
         bookCoverClaude: ["./claude-code-review/book-cover.svg", 948, 1800],
@@ -1563,15 +1563,15 @@
       const ALL_FILMS = [
         {
           id: "orca-multi-agent-orchestration",
-          title: "多智能体编排",
-          detailTitle: "调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考",
-          subtitle: "从 ADE 定位、400 到 100 个 Agent 的收敛、Bot + Work Tree 架构，到多模型 Council 与“人只看首尾”的工作流",
+          title: "Orca · 梁津晶",
+          detailTitle: "Orca 与梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）",
+          subtitle: "Orca（Agent IDE / ADE）三场分享完整拆解：从 400 到 100 个 Agent 的收敛、Bot + Work Tree 架构、LLM Council 到“人只看首尾”的工作流",
           original: "ORCA",
           date: "2026 年 12 月",
           year: 2026,
           genre: "笔记",
           minutes: 35,
-          synopsis: "综合 Orca CEO 梁津晶三场公开分享：ADE 分层、LLM Council、Bot 主动巡检与验收瓶颈。",
+          synopsis: "Orca 是什么？Orca CEO 梁津晶三场分享万字整理：ADE 分层、LLM Council、长期驻留 Bot 与多智能体编排实践。",
           href: "./orca-multi-agent-orchestration/",
           spine: "spine-orca",
           cover: "cover-orca",
@@ -1700,7 +1700,7 @@
       const FILM_COUNT = FILMS.length;
       const COPIES = 1;
       const TAPE_COUNT = FILM_COUNT * COPIES;
-      const DEFAULT_TAPE = Math.max(0, FILM_COUNT - 1);
+      const DEFAULT_TAPE = 0;
 
       const mod = (n, m) => ((n % m) + m) % m;
       const clampTarget = (value) => Math.max(0, Math.min(FILM_COUNT - 1, Math.round(value)));
@@ -2093,8 +2093,12 @@
           tab.setAttribute("aria-selected", String(active));
         });
         hidePreview();
-        if (view === "all") renderAll();
-        else layout();
+        if (view === "all") {
+          renderAll();
+        } else {
+          T = DEFAULT_TAPE;
+          layout();
+        }
         saveShelfState({ view });
       }
 

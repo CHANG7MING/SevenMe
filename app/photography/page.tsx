@@ -13,7 +13,10 @@ const canonicalUrl = `${SITE_URL}/photography/`;
 export const metadata: Metadata = {
   title: `摄影 — ${SITE_NAME}`,
   description: chapter?.detailIntro,
-  alternates: { canonical: canonicalUrl },
+  alternates: {
+    canonical: canonicalUrl,
+    languages: { "zh-CN": canonicalUrl, "x-default": canonicalUrl },
+  },
   openGraph: {
     type: "website",
     locale: "zh_CN",
@@ -31,10 +34,26 @@ export const metadata: Metadata = {
   },
 };
 
+const photographyJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${canonicalUrl}#collection`,
+  name: `摄影 — ${SITE_NAME}`,
+  description: chapter?.detailIntro,
+  url: canonicalUrl,
+  inLanguage: "zh-CN",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  author: { "@id": `${SITE_URL}/#person` },
+};
+
 export default function PhotographyPage() {
   if (!chapter) notFound();
   return (
     <div className="article-page section-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(photographyJsonLd) }}
+      />
       <SectionNav section="photography" closeHref={`${basePath}/`} />
       <PointerTrail />
       <SectionContent chapter={chapter} />

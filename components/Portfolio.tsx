@@ -339,7 +339,16 @@ export default function Portfolio() {
         <section className="closing">
           <div>
             <h2>Ideas, tools,<br />and a point of view.</h2>
-            <p>CHANG7AN · Researching and building from Hangzhou.</p>
+            <p>
+              CHANG7AN · Researching and building from Hangzhou ·{" "}
+              <a href="https://github.com/CHANG7MING" target="_blank" rel="me author noopener noreferrer">
+                GitHub
+              </a>
+              {" · "}
+              <a href={`${basePath}/articles/`}>文章</a>
+              {" · "}
+              <a href={`${basePath}/feed.xml`}>RSS</a>
+            </p>
           </div>
         </section>
       </main>

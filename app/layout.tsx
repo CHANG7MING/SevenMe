@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   keywords: ["CHANG7AN", "SevenMe", "AI 产品", "Agent 工作流", "Skills", "Claude Code", "Orca", "SEO", "GEO", "摄影"],
   alternates: {
     canonical: `${SITE_URL}/`,
+    languages: {
+      "zh-CN": `${SITE_URL}/`,
+      "x-default": `${SITE_URL}/`,
+    },
     types: {
       "application/rss+xml": `${SITE_URL}/feed.xml`,
     },
@@ -66,10 +70,21 @@ const siteJsonLd = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: AUTHOR_NAME,
+      jobTitle: "AI 产品与全栈开发者",
       url: `${SITE_URL}/`,
       sameAs: [AUTHOR_GITHUB],
       image: DEFAULT_OG_IMAGE,
       description: SITE_DESCRIPTION,
+      knowsAbout: [
+        "Claude Code",
+        "Orca ADE",
+        "Multi-Agent Orchestration",
+        "AI Native Workflow",
+        "Agent Skills",
+        "SEO",
+        "GEO",
+        "Full-Stack Engineering",
+      ],
     },
   ],
 };

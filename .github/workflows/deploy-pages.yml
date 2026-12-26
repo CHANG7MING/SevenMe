@@ -58,3 +58,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing & AI Search)
+        run: |
+          curl -fsSL -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "chang7ming.github.io",
+              "key": "7c9e4a2b8f1d6c3e5a0b9d4f2e8c1a7b",
+              "keyLocation": "https://chang7ming.github.io/SevenMe/7c9e4a2b8f1d6c3e5a0b9d4f2e8c1a7b.txt",
+              "urlList": [
+                "https://chang7ming.github.io/SevenMe/",
+                "https://chang7ming.github.io/SevenMe/skills/",
+                "https://chang7ming.github.io/SevenMe/photography/",
+                "https://chang7ming.github.io/SevenMe/articles/",
+                "https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/",
+                "https://chang7ming.github.io/SevenMe/articles/rethinking-claude-code-best-practices/",
+                "https://chang7ming.github.io/SevenMe/articles/seo-geo-after-cnblogs/",
+                "https://chang7ming.github.io/SevenMe/articles/apple-memoji-3d-avatar/",
+                "https://chang7ming.github.io/SevenMe/articles/claude-code-review/",
+                "https://chang7ming.github.io/SevenMe/articles/ai-native-implementation/"
+              ]
+            }' || true

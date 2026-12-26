@@ -79,6 +79,10 @@ test("bookshelf keeps newest articles first in featured and all views", () => {
     !SHELF_HTML.includes("ALL_FILMS.slice().reverse()"),
     "Expected allFilmSource() not to reverse ALL_FILMS since ALL_FILMS is already sorted newest first",
   );
+  assert.ok(
+    SHELF_HTML.includes("const DEFAULT_TAPE = 0;"),
+    "Expected featured shelf DEFAULT_TAPE to be 0 (leftmost / newest book)",
+  );
 });
 
 test("every article has SEO/GEO metadata and is listed in llms.txt", () => {

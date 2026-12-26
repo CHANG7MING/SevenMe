@@ -13,7 +13,10 @@ const canonicalUrl = `${SITE_URL}/skills/`;
 export const metadata: Metadata = {
   title: `Skills — ${SITE_NAME}`,
   description: chapter?.detailIntro,
-  alternates: { canonical: canonicalUrl },
+  alternates: {
+    canonical: canonicalUrl,
+    languages: { "zh-CN": canonicalUrl, "x-default": canonicalUrl },
+  },
   openGraph: {
     type: "website",
     locale: "zh_CN",
@@ -31,10 +34,39 @@ export const metadata: Metadata = {
   },
 };
 
+const skillsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${canonicalUrl}#collection`,
+  name: `Skills — ${SITE_NAME}`,
+  description: chapter?.detailIntro,
+  url: canonicalUrl,
+  inLanguage: "zh-CN",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: (chapter?.details ?? []).map(([, name, desc, repoUrl], idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "SoftwareSourceCode",
+        name,
+        description: desc,
+        codeRepository: repoUrl,
+        author: { "@id": `${SITE_URL}/#person` },
+      },
+    })),
+  },
+};
+
 export default function SkillsPage() {
   if (!chapter) notFound();
   return (
     <div className="article-page section-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(skillsJsonLd) }}
+      />
       <SectionNav section="skills" closeHref={`${basePath}/`} />
       <PointerTrail />
       <SectionContent chapter={chapter} />

@@ -40,6 +40,49 @@ function getArticleHeadings(markdown: string): ArticleHeading[] {
   return headings;
 }
 
+function getArticleFaqs(markdown: string): Array<{ question: string; answer: string }> {
+  const lines = markdown.split(/\r?\n/);
+  const faqs: Array<{ question: string; answer: string }> = [];
+  let inFaqSection = false;
+  let currentQuestion = "";
+  let answerLines: string[] = [];
+
+  const flush = () => {
+    const answer = answerLines
+      .join(" ")
+      .replace(/[*_`>#]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (currentQuestion && answer) {
+      faqs.push({ question: currentQuestion, answer });
+    }
+    currentQuestion = "";
+    answerLines = [];
+  };
+
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.+)$/);
+    if (h2) {
+      flush();
+      inFaqSection = /常见问题|FAQ/i.test(h2[1]);
+      continue;
+    }
+    if (!inFaqSection) continue;
+    const h3 = line.match(/^###\s+(.+)$/);
+    if (h3) {
+      flush();
+      currentQuestion = cleanHeadingText(h3[1]);
+      continue;
+    }
+    if (currentQuestion && line.trim() && !/^---+$/.test(line.trim())) {
+      answerLines.push(line.trim());
+    }
+  }
+  flush();
+  return faqs;
+}
+
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -62,6 +105,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     authors: [{ name: AUTHOR_NAME, url: AUTHOR_GITHUB }],
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "zh-CN": canonicalUrl,
+        "x-default": canonicalUrl,
+      },
     },
     openGraph: {
       title: article.title,
@@ -151,37 +198,68 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const coverUrl = `${SITE_URL}${article.cover}`;
   const approxWordCount =
     (raw.match(/[\u4e00-\u9fff]/g)?.length ?? 0) + (raw.match(/[A-Za-z0-9_]+/g)?.length ?? 0);
+  const faqs = getArticleFaqs(content);
+  const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 4);
+
+  const graphNodes: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      "@id": `${canonicalUrl}#article`,
+      headline: article.title,
+      alternativeHeadline: article.subtitle,
+      description: article.description,
+      articleSection: article.meta,
+      keywords: article.keywords.join(", "),
+      wordCount: approxWordCount,
+      inLanguage: "zh-CN",
+      datePublished: article.publishedAt,
+      dateModified: article.updatedAt ?? article.publishedAt,
+      image: coverUrl,
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      author: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: AUTHOR_NAME,
+        url: `${SITE_URL}/`,
+        sameAs: [AUTHOR_GITHUB],
+      },
+      publisher: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: AUTHOR_NAME,
+        url: `${SITE_URL}/`,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "文章", item: `${SITE_URL}/articles/` },
+        { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
+      ],
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graphNodes.push({
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": `${canonicalUrl}#article`,
-        headline: article.title,
-        alternativeHeadline: article.subtitle,
-        description: article.description,
-        articleSection: article.meta,
-        keywords: article.keywords.join(", "),
-        wordCount: approxWordCount,
-        inLanguage: "zh-CN",
-        datePublished: article.publishedAt,
-        dateModified: article.updatedAt ?? article.publishedAt,
-        image: coverUrl,
-        url: canonicalUrl,
-        mainEntityOfPage: canonicalUrl,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        author: { "@id": `${SITE_URL}/#person` },
-        publisher: { "@id": `${SITE_URL}/#person` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "文章", item: `${SITE_URL}/articles/` },
-          { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
-        ],
-      },
-    ],
+    "@graph": graphNodes,
   };
 
   return (
@@ -196,7 +274,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <article>
           <header className="article-header">
             <p className="article-eyebrow">
-              {article.meta} · {article.date}
+              <span>{article.meta}</span>
+              {" · "}
+              <time dateTime={article.publishedAt}>{article.date}</time>
+              {" · "}
+              <a href={AUTHOR_GITHUB} target="_blank" rel="author noopener noreferrer">
+                {AUTHOR_NAME}
+              </a>
             </p>
             <h1 id="article-title">{article.title}</h1>
             <p className="article-subtitle">{article.subtitle}</p>
@@ -211,7 +295,43 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
             {headings.length > 0 && <ArticleToc headings={headings} />}
           </div>
+
+          <footer className="article-byline-card">
+            <div>
+              <strong>{AUTHOR_NAME}</strong>
+              <span> · AI 产品与全栈开发者 · </span>
+              <a href={AUTHOR_GITHUB} target="_blank" rel="author me noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+            <div>
+              <span>发布于 </span>
+              <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+              <span> · 原文永久链接：</span>
+              <a href={canonicalUrl}>{canonicalUrl}</a>
+            </div>
+          </footer>
         </article>
+
+        {relatedArticles.length > 0 && (
+          <section className="article-related" aria-label="更多文章">
+            <h2 className="article-related-heading">更多文章</h2>
+            <div className="article-related-grid">
+              {relatedArticles.map((item) => (
+                <a
+                  key={item.slug}
+                  className="article-pager-link"
+                  href={`${basePath}/articles/${item.slug}/`}
+                >
+                  <span className="article-pager-label">
+                    {item.meta} · {item.date}
+                  </span>
+                  <span className="article-pager-title">{item.title}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <nav className="article-pager" aria-label="文章导航">
           {previousArticle ? (

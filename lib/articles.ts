@@ -54,7 +54,7 @@ export const articles: Article[] = [
     publishedAt: "2026-12-22",
     keywords: ["3D Avatar", "Memoji", "Seven3DAvatar", "角色绑定", "表情驱动", "AI 3D"],
     description: "从一张正面照到可驱动 3D 角色的完整记录。",
-    cover: "/articles/apple-memoji-3d-avatar/avatar_19_hy3d_final.png",
+    cover: "/articles/apple-memoji-3d-avatar/book-cover.svg",
   },
   {
     slug: "claude-code-review",
@@ -76,7 +76,7 @@ export const articles: Article[] = [
     publishedAt: "2026-11-01",
     keywords: ["AI Native", "AGENTS.md", "Skills", "需求目录", "设计预览", "AI 审核", "多 Agent"],
     description: "从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。",
-    cover: "/articles/ai-native-implementation/book-cover.png",
+    cover: "/articles/ai-native-implementation/book-cover.svg",
   },
 ];
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
+  <rect width="284" height="1680" fill="#0f766e"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <text x="142" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="3" fill="#fff">CHANG7AN</text>
+  <g transform="translate(142 290) rotate(90)" fill="#fff" font-family="Arial,sans-serif">
+    <text x="0" y="0" font-size="92" font-weight="700" letter-spacing="4">3D AVATAR</text>
+    <text x="0" y="64" font-size="25" letter-spacing="4" fill="#ccfbf1">RIG · BLENDSHAPES · DRIVE</text>
+  </g>
+  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#fff">3D 头像</text>
+  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#fff">2026</text>
+</svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
-  <rect width="284" height="1680" fill="#3859cf"/>
-  <rect x="0" y="0" width="284" height="14" fill="#24262e"/>
-  <rect x="0" y="1666" width="284" height="14" fill="#24262e"/>
+  <rect width="284" height="1680" fill="#16255f"/>
+  <rect x="0" y="0" width="284" height="14" fill="#60a5fa"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#60a5fa"/>
   <path d="M24 0V1680M260 0V1680" stroke="#f2f0e9" stroke-opacity=".18" stroke-width="2"/>
   <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#f2f0e9">CHANG7AN</text>
   <g transform="translate(142 190)" fill="none" stroke="#f2f0e9" stroke-width="3">

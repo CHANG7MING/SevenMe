@@ -9,6 +9,7 @@
     <text x="88" y="120" font-size="25" letter-spacing="5">CHANG7AN / WRITING</text>
     <path d="M88 162H860" stroke="#201e30" stroke-width="2"/>
     <text x="74" y="486" font-size="180" font-weight="700" letter-spacing="-4">AI <tspan fill="#5b46d9">Native</tspan></text>
+    <text x="88" y="576" font-size="36" font-weight="600" letter-spacing="4" fill="#5f6370">规则 · 技能 · 审核</text>
   </g>
   <!-- Clean 4-stage workflow diagram -->
   <g transform="translate(154 676)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">

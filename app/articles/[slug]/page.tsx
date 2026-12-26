@@ -8,6 +8,7 @@ import ArticleNav from "@/components/ArticleNav";
 import ArticleToc from "@/components/ArticleToc";
 import PointerTrail from "@/components/PointerTrail";
 import { articles, getArticle } from "@/lib/articles";
+import { AUTHOR_GITHUB, AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type ArticleHeading = {
   level: 2 | 3;
@@ -49,15 +50,38 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = getArticle(slug);
-  if (!article) return { title: "文章 — CHANG7AN" };
+  if (!article) return { title: `文章 — ${SITE_NAME}` };
+
+  const canonicalUrl = `${SITE_URL}/articles/${article.slug}/`;
+  const coverUrl = `${SITE_URL}${article.cover}`;
 
   return {
-    title: `${article.title} — CHANG7AN`,
+    title: `${article.title} — ${SITE_NAME}`,
     description: article.description,
+    keywords: article.keywords,
+    authors: [{ name: AUTHOR_NAME, url: AUTHOR_GITHUB }],
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: article.title,
       description: article.description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: "zh_CN",
       type: "article",
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt ?? article.publishedAt,
+      section: article.meta,
+      tags: article.keywords,
+      authors: [AUTHOR_NAME],
+      images: [{ url: coverUrl, alt: article.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+      images: [coverUrl],
     },
   };
 }
@@ -123,28 +147,65 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     },
   };
 
+  const canonicalUrl = `${SITE_URL}/articles/${article.slug}/`;
+  const coverUrl = `${SITE_URL}${article.cover}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${canonicalUrl}#article`,
+        headline: article.title,
+        description: article.description,
+        articleSection: article.meta,
+        keywords: article.keywords.join(", "),
+        inLanguage: "zh-CN",
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt ?? article.publishedAt,
+        image: coverUrl,
+        mainEntityOfPage: canonicalUrl,
+        author: { "@id": `${SITE_URL}/#person` },
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "文章", item: `${SITE_URL}/articles/` },
+          { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="article-page">
       <ArticleNav />
       <PointerTrail />
       <main className="article-main">
-        <header className="article-header">
-          <p className="article-eyebrow">
-            {article.meta} · {article.date}
-          </p>
-          <h1 id="article-title">{article.title}</h1>
-          <p className="article-subtitle">{article.subtitle}</p>
-        </header>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        />
+        <article>
+          <header className="article-header">
+            <p className="article-eyebrow">
+              {article.meta} · {article.date}
+            </p>
+            <h1 id="article-title">{article.title}</h1>
+            <p className="article-subtitle">{article.subtitle}</p>
+          </header>
 
-        <div className="article-content-grid">
-          <div className="article-prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-              {content}
-            </ReactMarkdown>
+          <div className="article-content-grid">
+            <div className="article-prose">
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                {content}
+              </ReactMarkdown>
+            </div>
+
+            {headings.length > 0 && <ArticleToc headings={headings} />}
           </div>
-
-          {headings.length > 0 && <ArticleToc headings={headings} />}
-        </div>
+        </article>
 
         <nav className="article-pager" aria-label="文章导航">
           {previousArticle ? (

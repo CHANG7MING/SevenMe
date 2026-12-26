@@ -1,9 +1,74 @@
 import type { Metadata } from "next";
+import {
+  AUTHOR_GITHUB,
+  AUTHOR_NAME,
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CHANG7AN — Researching and building",
-  description: "AI 产品、Skills、摄影与文章。",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: AUTHOR_NAME, url: AUTHOR_GITHUB }],
+  creator: AUTHOR_NAME,
+  keywords: ["CHANG7AN", "SevenMe", "AI 产品", "Agent 工作流", "Skills", "Claude Code", "Orca", "SEO", "GEO", "摄影"],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    images: [{ url: DEFAULT_OG_IMAGE, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      inLanguage: "zh-CN",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: AUTHOR_NAME,
+      url: `${SITE_URL}/`,
+      sameAs: [AUTHOR_GITHUB],
+      image: DEFAULT_OG_IMAGE,
+      description: SITE_DESCRIPTION,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -12,6 +77,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="icon" href="/SevenMe/character-head-transparent.png" type="image/png" />
         <link rel="apple-touch-icon" href="/SevenMe/character-head-transparent.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

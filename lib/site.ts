@@ -1,0 +1,9 @@
+export const SITE_ORIGIN = "https://chang7ming.github.io";
+export const SITE_BASE_PATH = "/SevenMe";
+export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE_PATH}`;
+export const SITE_NAME = "CHANG7AN";
+export const SITE_TITLE = "CHANG7AN — Researching and building";
+export const SITE_DESCRIPTION = "CHANG7AN 的个人站点：聚焦 AI 产品、Agent 工作流、Skills、全栈工程、摄影与写作。";
+export const AUTHOR_NAME = "CHANG7AN";
+export const AUTHOR_GITHUB = "https://github.com/CHANG7MING";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/character-head-transparent.png`;

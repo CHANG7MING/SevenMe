@@ -1,0 +1,22 @@
+# CHANG7AN (SevenMe)
+
+> CHANG7AN 的个人站点：聚焦 AI 产品、Agent 工作流、Skills、全栈工程、摄影与写作。
+
+- 主页: https://chang7ming.github.io/SevenMe/
+- GitHub: https://github.com/CHANG7MING
+- Sitemap: https://chang7ming.github.io/SevenMe/sitemap.xml
+
+## 主要栏目
+
+- [Skills](https://chang7ming.github.io/SevenMe/skills/): 公开、可安装、可持续迭代的 Agent Skills（SevenWriter、SevenDesign、SevenVisual、SevenCompress、Seven3DAvatar）。
+- [摄影](https://chang7ming.github.io/SevenMe/photography/): 城市、自然与旅途个人影像档案。
+- [文章书架](https://chang7ming.github.io/SevenMe/articles/): 关于 AI 应用、Agent、多智能体编排、全栈工程、SEO/GEO 与产品设计的实践与判断。
+
+## 文章列表
+
+- [调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考](https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/) (ORCA, 2026-12-27): 综合 Orca CEO 梁津晶三场公开分享：拆解 ADE 分层、LLM Council、Bot 主动巡检、Activity Center 以及验收瓶颈的争论。
+- [重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏](https://chang7ming.github.io/SevenMe/articles/rethinking-claude-code-best-practices/) (CLAUDE CODE, 2026-12-27): 解读 Anthropic 官方博客《Rethinking Claude Code best practices》：把人工微操换成可运行的环境设置、硬性护栏与自动化检查。
+- [从博客园事件说起：SEO、GEO 与值得被引用的内容](https://chang7ming.github.io/SevenMe/articles/seo-geo-after-cnblogs/) (SEO / GEO, 2026-12-23): 从博客园 GEO 事件出发，结合真实项目记录，讲清 SEO 三个分支、GEO 实施步骤与效果验证方法。
+- [Apple Memoji 不开放，于是我们自己做了一套 3D 头像](https://chang7ming.github.io/SevenMe/articles/apple-memoji-3d-avatar/) (3D AVATAR, 2026-12-22): 从一张正面照到可驱动 3D 角色的完整记录。
+- [当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review](https://chang7ming.github.io/SevenMe/articles/claude-code-review/) (CLAUDE CODE, 2026-11-15): 从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的多层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。
+- [AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核](https://chang7ming.github.io/SevenMe/articles/ai-native-implementation/) (AI NATIVE, 2026-11-01): 从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。

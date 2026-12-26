@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chang7ming.github.io/SevenMe/sitemap.xml

@@ -80,3 +80,29 @@ test("bookshelf keeps newest articles first in featured and all views", () => {
     "Expected allFilmSource() not to reverse ALL_FILMS since ALL_FILMS is already sorted newest first",
   );
 });
+
+test("every article has SEO/GEO metadata and is listed in llms.txt", () => {
+  const llmsPath = path.join(PUBLIC_DIR, "llms.txt");
+  assert.ok(fs.existsSync(llmsPath), "Missing public/llms.txt");
+  const llms = fs.readFileSync(llmsPath, "utf8");
+
+  for (const article of articles) {
+    assert.match(
+      article.publishedAt,
+      /^\d{4}-\d{2}-\d{2}$/,
+      `Article "${article.slug}" must have ISO publishedAt (YYYY-MM-DD)`,
+    );
+    assert.ok(
+      article.description.length >= 16 && article.description.length <= 160,
+      `Article "${article.slug}" description should be 16-160 chars for SEO snippets (got ${article.description.length})`,
+    );
+    assert.ok(
+      article.keywords.length > 0,
+      `Article "${article.slug}" should define at least one keyword`,
+    );
+    assert.ok(
+      llms.includes(`/articles/${article.slug}/`),
+      `Article "${article.slug}" is missing from public/llms.txt`,
+    );
+  }
+});

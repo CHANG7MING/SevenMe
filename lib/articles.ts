@@ -4,6 +4,9 @@ export type Article = {
   title: string;
   subtitle: string;
   date: string;
+  publishedAt: string;
+  updatedAt?: string;
+  keywords: string[];
   description: string;
   cover: string;
 };
@@ -15,6 +18,8 @@ export const articles: Article[] = [
     title: "调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考",
     subtitle: "从 ADE 定位、400 到 100 个 Agent 的收敛、Bot + Work Tree 架构，到多模型 Council 与“人只看首尾”的工作流",
     date: "2026 年 12 月",
+    publishedAt: "2026-12-27",
+    keywords: ["Orca", "ADE", "Agent IDE", "多智能体编排", "Work Tree", "LLM Council", "AI 编程"],
     description: "综合 Orca CEO 梁津晶三场公开分享：拆解 ADE 分层、LLM Council、Bot 主动巡检、Activity Center 以及验收瓶颈的争论。",
     cover: "/articles/orca-multi-agent-orchestration/book-cover.svg",
   },
@@ -24,6 +29,8 @@ export const articles: Article[] = [
     title: "重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏",
     subtitle: "Anthropic 新版实践指南解读：精简 CLAUDE.md、Auto Mode、Deny Rules、Stop Hooks 与异步长会话",
     date: "2026 年 12 月",
+    publishedAt: "2026-12-27",
+    keywords: ["Claude Code", "最佳实践", "CLAUDE.md", "Auto Mode", "Deny Rules", "Stop Hooks", "Sandbox"],
     description: "解读 Anthropic 官方博客《Rethinking Claude Code best practices》：把人工微操换成可运行的环境设置、硬性护栏与自动化检查。",
     cover: "/articles/rethinking-claude-code-best-practices/book-cover.svg",
   },
@@ -33,6 +40,8 @@ export const articles: Article[] = [
     title: "从博客园事件说起：SEO、GEO 与值得被引用的内容",
     subtitle: "从搜索基础到 AI 答案：一次事件、三个 SEO 分支，以及一套能验证的内容建设方法",
     date: "2026 年 12 月",
+    publishedAt: "2026-12-23",
+    keywords: ["SEO", "GEO", "生成式引擎优化", "Technical SEO", "结构化数据", "llms.txt", "内容建设"],
     description: "从博客园 GEO 事件出发，结合真实项目记录，讲清 SEO 三个分支、GEO 实施步骤与效果验证方法。",
     cover: "/articles/seo-geo-after-cnblogs/book-cover.svg",
   },
@@ -42,6 +51,8 @@ export const articles: Article[] = [
     title: "Apple Memoji 不开放，于是我们自己做了一套 3D 头像",
     subtitle: "从一张正面照到会说话的角色：我们做了什么、怎么做的、为什么这么做",
     date: "2026 年 12 月",
+    publishedAt: "2026-12-22",
+    keywords: ["3D Avatar", "Memoji", "Seven3DAvatar", "角色绑定", "表情驱动", "AI 3D"],
     description: "从一张正面照到可驱动 3D 角色的完整记录。",
     cover: "/articles/apple-memoji-3d-avatar/avatar_19_hy3d_final.png",
   },
@@ -51,7 +62,9 @@ export const articles: Article[] = [
     title: "当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review",
     subtitle: "从 Addy Osmani 的分享说起：七层验证、风险分级、对抗性审查与 REVIEW.md",
     date: "2026 年 11 月",
-    description: "从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的七层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。",
+    publishedAt: "2026-11-15",
+    keywords: ["Claude Code", "Code Review", "REVIEW.md", "风险分级", "对抗性审查", "AI 工程化"],
+    description: "从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的多层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。",
     cover: "/articles/claude-code-review/book-cover.svg",
   },
   {
@@ -60,6 +73,8 @@ export const articles: Article[] = [
     title: "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核",
     subtitle: "一份可以直接照做的实现说明：文件结构、阶段门槛、测试标准、审核契约与多 Agent 边界",
     date: "2026 年 11 月",
+    publishedAt: "2026-11-01",
+    keywords: ["AI Native", "AGENTS.md", "Skills", "需求目录", "设计预览", "AI 审核", "多 Agent"],
     description: "从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。",
     cover: "/articles/ai-native-implementation/book-cover.png",
   },

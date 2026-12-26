@@ -102,6 +102,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </a>
       );
     },
+    img: ({ src, alt }: { src?: string; alt?: string }) => {
+      if (typeof src === "string" && /\.mp4(?:[?#].*)?$/i.test(src)) {
+        const poster = src.replace(/\.mp4([?#].*)?$/i, ".png$1");
+        return (
+          <video
+            src={src}
+            poster={poster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label={alt}
+            className="article-video"
+          />
+        );
+      }
+      return <img src={src} alt={alt} />;
+    },
   };
 
   return (

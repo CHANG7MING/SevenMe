@@ -1441,6 +1441,8 @@
         bookSpineSeo: ["./seo-geo-after-cnblogs/book-spine.svg", 284, 1680],
         bookCoverClaude: ["./claude-code-review/book-cover.svg", 948, 1800],
         bookSpineClaude: ["./claude-code-review/book-spine.svg", 284, 1680],
+        bookCoverClaudeBp: ["./rethinking-claude-code-best-practices/book-cover.svg", 948, 1800],
+        bookSpineClaudeBp: ["./rethinking-claude-code-best-practices/book-spine.svg", 284, 1680],
       };
 
       const CROP = {
@@ -1452,12 +1454,29 @@
         "spine-seo": ["bookSpineSeo", 0, 0, 284, 1680, true],
         "cover-claude": ["bookCoverClaude", 0, 0, 948, 1800, true],
         "spine-claude": ["bookSpineClaude", 0, 0, 284, 1680, true],
+        "cover-claude-bp": ["bookCoverClaudeBp", 0, 0, 948, 1800, true],
+        "spine-claude-bp": ["bookSpineClaudeBp", 0, 0, 284, 1680, true],
       };
 
       // One entry per article. As the article list grows, add entries here:
       // title is shown in the caption, cover/spine point at the generated book art,
       // and href opens the article detail page.
       const ALL_FILMS = [
+        {
+          id: "rethinking-claude-code-best-practices",
+          title: "新版最佳实践",
+          detailTitle: "重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏",
+          subtitle: "Anthropic 新版实践指南解读：精简 CLAUDE.md、Auto Mode、Deny Rules、Stop Hooks 与异步长会话",
+          original: "CLAUDE CODE",
+          date: "2026 年 12 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 25,
+          synopsis: "完整拆解 Anthropic 新版实践指南（含 12 张示意图）：引导、审批、校验、编排与长会话配置。",
+          href: "./rethinking-claude-code-best-practices/",
+          spine: "spine-claude-bp",
+          cover: "cover-claude-bp",
+        },
         {
           id: "seo-geo-after-cnblogs",
           title: "SEO 与 GEO",

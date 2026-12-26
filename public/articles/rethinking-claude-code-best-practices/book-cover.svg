@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="1800" viewBox="0 0 948 1800">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".42"/></pattern>
+  </defs>
+  <rect width="948" height="1800" fill="#f2f0e9"/>
+  <rect width="948" height="1800" fill="url(#dots)"/>
+  <rect x="0" width="24" height="1800" fill="#24262e"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" fill="#24262e">
+    <text x="88" y="120" font-size="25" letter-spacing="5">CHANG7AN / WRITING</text>
+    <path d="M88 162H860" stroke="#24262e" stroke-width="2"/>
+    <text x="76" y="366" font-size="146" font-weight="700" letter-spacing="-7">CLAUDE</text>
+    <text x="76" y="514" font-size="146" font-weight="700" letter-spacing="-7" fill="#d97757">CODE</text>
+    <text x="88" y="592" font-size="38" font-weight="600" letter-spacing="6" fill="#5f6370">BEST PRACTICES</text>
+  </g>
+  <g transform="translate(154 700)">
+    <rect x="0" y="0" width="640" height="510" rx="28" fill="#ffffff" fill-opacity=".62" stroke="#d97757" stroke-opacity=".35" stroke-width="3"/>
+    <image href="data:image/png;base64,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" x="52" y="20" width="536" height="358" preserveAspectRatio="xMidYMid meet" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <path d="M68 410H572" stroke="#d97757" stroke-opacity=".35" stroke-width="2"/>
+    <text x="320" y="462" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#c6613f">SETUP · GUARDRAILS · HOOKS</text>
+  </g>
+  <path d="M88 1360H860" stroke="#24262e" stroke-width="2"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
+    <text x="88" y="1458" font-size="45" font-weight="600">重新思考最佳实践</text>
+    <text x="88" y="1532" font-size="45" font-weight="600">从提示词到环境护栏</text>
+  </g>
+  <text x="88" y="1700" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">AUTO MODE · SANDBOX · 2026</text>
+</svg>

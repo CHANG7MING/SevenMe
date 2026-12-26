@@ -10,6 +10,15 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "rethinking-claude-code-best-practices",
+    meta: "CLAUDE CODE",
+    title: "重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏",
+    subtitle: "Anthropic 新版实践指南解读：精简 CLAUDE.md、Auto Mode、Deny Rules、Stop Hooks 与异步长会话",
+    date: "2026 年 12 月",
+    description: "解读 Anthropic 官方博客《Rethinking Claude Code best practices》：把人工微操换成可运行的环境设置、硬性护栏与自动化检查。",
+    cover: "/articles/rethinking-claude-code-best-practices/book-cover.svg",
+  },
+  {
     slug: "seo-geo-after-cnblogs",
     meta: "SEO / GEO",
     title: "从博客园事件说起：SEO、GEO 与值得被引用的内容",

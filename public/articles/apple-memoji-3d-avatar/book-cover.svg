@@ -8,8 +8,7 @@
   <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#182226">
     <text x="88" y="120" font-size="25" letter-spacing="5">CHANG7AN / WRITING</text>
     <path d="M88 162H860" stroke="#182226" stroke-width="2"/>
-    <text x="74" y="392" font-size="192" font-weight="700" letter-spacing="-10">3D</text>
-    <text x="74" y="576" font-size="168" font-weight="700" letter-spacing="2" fill="#0f766e">头像</text>
+    <text x="74" y="474" font-size="180" font-weight="700" letter-spacing="-2">3D <tspan fill="#0f766e">头像</tspan></text>
   </g>
   <g transform="translate(154 650)">
     <rect x="0" y="0" width="640" height="572" rx="30" fill="#ffffff" fill-opacity=".76" stroke="#0f766e" stroke-opacity=".3" stroke-width="3"/>

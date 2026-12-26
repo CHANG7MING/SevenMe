@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
-  <rect width="284" height="1680" fill="#f2f0e9"/>
-  <rect x="0" y="0" width="284" height="14" fill="#3859cf"/>
-  <rect x="0" y="1666" width="284" height="14" fill="#3859cf"/>
-  <path d="M24 0V1680M260 0V1680" stroke="#24262e" stroke-opacity=".16" stroke-width="2"/>
-  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#24262e">CHANG7AN</text>
-  <g transform="translate(142 190)" fill="none" stroke="#3859cf" stroke-width="3">
+  <rect width="284" height="1680" fill="#3859cf"/>
+  <rect x="0" y="0" width="284" height="14" fill="#24262e"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#24262e"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#f2f0e9" stroke-opacity=".18" stroke-width="2"/>
+  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#f2f0e9">CHANG7AN</text>
+  <g transform="translate(142 190)" fill="none" stroke="#f2f0e9" stroke-width="3">
     <circle cx="0" cy="0" r="30"/>
     <circle cx="0" cy="0" r="17"/>
-    <circle cx="0" cy="0" r="5" fill="#3859cf" stroke="none"/>
+    <circle cx="0" cy="0" r="5" fill="#f2f0e9" stroke="none"/>
   </g>
-  <g transform="translate(142 320) rotate(90)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
-    <text x="0" y="0" font-size="84" font-weight="700" letter-spacing="3">SEO / <tspan fill="#3859cf">GEO</tspan></text>
-    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#3859cf">搜索 · 来源 · 信任</text>
+  <g transform="translate(142 320) rotate(90)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#f2f0e9">
+    <text x="0" y="0" font-size="84" font-weight="700" letter-spacing="3">SEO / GEO</text>
+    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#f2f0e9">搜索 · 来源 · 信任</text>
   </g>
-  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#24262e">搜索与引用</text>
-  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#24262e">2026</text>
+  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#f2f0e9">搜索与引用</text>
+  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#f2f0e9">2026</text>
 </svg>

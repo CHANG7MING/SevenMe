@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
-  <rect width="284" height="1680" fill="#f2f0e9"/>
-  <rect x="0" y="0" width="284" height="14" fill="#0f766e"/>
-  <rect x="0" y="1666" width="284" height="14" fill="#0f766e"/>
-  <path d="M24 0V1680M260 0V1680" stroke="#182226" stroke-opacity=".16" stroke-width="2"/>
-  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#182226">CHANG7AN</text>
-  <g transform="translate(142 190)" fill="none" stroke="#0f766e" stroke-width="2.8">
+  <rect width="284" height="1680" fill="#0f766e"/>
+  <rect x="0" y="0" width="284" height="14" fill="#182226"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#182226"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#f2f0e9" stroke-opacity=".18" stroke-width="2"/>
+  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#f2f0e9">CHANG7AN</text>
+  <g transform="translate(142 190)" fill="none" stroke="#f2f0e9" stroke-width="2.8">
     <circle cx="0" cy="0" r="29"/>
     <ellipse cx="0" cy="0" rx="29" ry="11"/>
     <ellipse cx="0" cy="0" rx="11" ry="29"/>
   </g>
-  <g transform="translate(142 320) rotate(90)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#182226">
-    <text x="0" y="0" font-size="82" font-weight="700" letter-spacing="3">3D <tspan fill="#0f766e">头像</tspan></text>
-    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#0f766e">绑定 · 表情 · 驱动</text>
+  <g transform="translate(142 320) rotate(90)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#f2f0e9">
+    <text x="0" y="0" font-size="82" font-weight="700" letter-spacing="3">3D 头像</text>
+    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#f2f0e9">绑定 · 表情 · 驱动</text>
   </g>
-  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#182226">自建方案</text>
-  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#182226">2026</text>
+  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#f2f0e9">自建方案</text>
+  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#f2f0e9">2026</text>
 </svg>

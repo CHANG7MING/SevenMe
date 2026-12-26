@@ -80,7 +80,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ai-native-implementation",
-    meta: "AI NATIVE",
+    meta: "AI Native",
     title: "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核",
     subtitle: "一份可以直接照做的实现说明：文件结构、阶段门槛、测试标准、审核契约与多 Agent 边界",
     date: "2026 年 11 月",

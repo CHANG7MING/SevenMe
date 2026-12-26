@@ -10,6 +10,15 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "orca-multi-agent-orchestration",
+    meta: "ORCA",
+    title: "调度数百个 AI 为自己工作：读 Orca CEO 梁津晶三场分享的整理与思考",
+    subtitle: "从 ADE 定位、400 到 100 个 Agent 的收敛、Bot + Work Tree 架构，到多模型 Council 与“人只看首尾”的工作流",
+    date: "2026 年 12 月",
+    description: "综合 Orca CEO 梁津晶三场公开分享：拆解 ADE 分层、LLM Council、Bot 主动巡检、Activity Center 以及验收瓶颈的争论。",
+    cover: "/articles/orca-multi-agent-orchestration/book-cover.svg",
+  },
+  {
     slug: "rethinking-claude-code-best-practices",
     meta: "CLAUDE CODE",
     title: "重新思考 Claude Code 最佳实践：从微操提示词转向环境与护栏",

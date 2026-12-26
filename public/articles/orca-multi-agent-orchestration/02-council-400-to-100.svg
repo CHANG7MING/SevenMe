@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <pattern id="d2dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9ca3af" opacity=".32"/></pattern>
+  </defs>
+  <rect width="1200" height="600" fill="#f6f5f0"/>
+  <rect width="1200" height="600" fill="url(#d2dots)"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Helvetica Neue,Arial,sans-serif">
+    <text x="64" y="64" font-size="26" font-weight="700" fill="#12141a">从 400 到 100 个 Agent：LLM Council 与收敛轮次的变化</text>
+    <text x="64" y="96" font-size="16" fill="#5f6370">模型变强后，不再需要为每个任务全流程铺满委员会，只把 Council 留在高风险决策与最终 PR</text>
+
+    <!-- Left comparison: Sept vs Dec -->
+    <rect x="64" y="132" width="490" height="404" rx="16" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+    <text x="98" y="176" font-size="19" font-weight="700" fill="#12141a">并发规模与收敛轮次对比</text>
+
+    <text x="98" y="232" font-size="15" font-weight="600" fill="#4b5563">9 月高峰期：同时约 400 个 Agent</text>
+    <rect x="98" y="246" width="380" height="42" rx="8" fill="#12141a"/>
+    <text x="114" y="273" font-size="14" font-weight="600" fill="#ffffff">16 个 Feature × 15~25 个 Agent（约 5 轮收敛）</text>
+
+    <text x="98" y="336" font-size="15" font-weight="600" fill="#4b5563">12 月精简期：同时约 100 个 Agent</text>
+    <rect x="98" y="350" width="142" height="42" rx="8" fill="#2563eb"/>
+    <text x="256" y="377" font-size="14" font-weight="600" fill="#1d4ed8">单模型能力提升，约 1~2 轮收敛</text>
+
+    <path d="M98 424H520" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="98" y="460" font-size="14" fill="#374151">• 早期单模型准确率约 80%</text>
+    <text x="98" y="490" font-size="14" fill="#374151">• 加上 Council 盲评后可抬升至约 90%</text>
+    <text x="98" y="518" font-size="14" fill="#6b7280">• 新一代前沿模型单跑已接近过去多轮委员会</text>
+
+    <!-- Right: Council Flow -->
+    <rect x="590" y="132" width="546" height="404" rx="16" fill="#12141a"/>
+    <text x="624" y="176" font-size="19" font-weight="700" fill="#ffffff">LLM Council 盲评机制（保留在关键节点）</text>
+
+    <rect x="624" y="210" width="146" height="62" rx="10" fill="#1f232c" stroke="#4b5563"/>
+    <text x="697" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">模型 A 独立解</text>
+
+    <rect x="790" y="210" width="146" height="62" rx="10" fill="#1f232c" stroke="#4b5563"/>
+    <text x="863" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">模型 B 独立解</text>
+
+    <rect x="956" y="210" width="146" height="62" rx="10" fill="#1f232c" stroke="#4b5563"/>
+    <text x="1029" y="247" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">模型 C 独立解</text>
+
+    <text x="863" y="302" text-anchor="middle" font-size="13" fill="#9ca3af">互不干扰 · 同样输入各自产出方案</text>
+    <path d="M697 272V326M863 272V326M1029 272V326" stroke="#60a5fa" stroke-width="2"/>
+
+    <rect x="624" y="328" width="478" height="64" rx="10" fill="#1e293b" stroke="#2563eb" stroke-width="2"/>
+    <text x="863" y="366" text-anchor="middle" font-size="16" font-weight="600" fill="#dbeafe">交叉盲打分（Peer Blind Scoring）</text>
+
+    <path d="M863 392V424" stroke="#60a5fa" stroke-width="2"/>
+    <polygon points="856,418 870,418 863,430" fill="#60a5fa"/>
+
+    <rect x="624" y="432" width="478" height="72" rx="10" fill="#2563eb"/>
+    <text x="863" y="464" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Council 主席（President）汇总裁决</text>
+    <text x="863" y="490" text-anchor="middle" font-size="13" fill="#dbeafe">用于：最难的 Design 阶段 · 最终 PR 提交审查</text>
+  </g>
+</svg>

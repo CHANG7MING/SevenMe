@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460">
+  <defs>
+    <pattern id="d6dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9ca3af" opacity=".32"/></pattern>
+  </defs>
+  <rect width="1200" height="460" fill="#f6f5f0"/>
+  <rect width="1200" height="460" fill="url(#d6dots)"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Helvetica Neue,Arial,sans-serif">
+    <text x="64" y="64" font-size="26" font-weight="700" fill="#12141a">从 1 个到 100 个 Agent：更稳妥的渐进路径</text>
+    <text x="64" y="96" font-size="16" fill="#5f6370">不必一开始就学着跑 400 个并发，先把每一步的验收与边界走稳再往上加</text>
+
+    <!-- Step 1 -->
+    <rect x="64" y="142" width="324" height="252" rx="16" fill="#ffffff" stroke="#d1d5db" stroke-width="2"/>
+    <text x="96" y="188" font-size="14" font-weight="700" fill="#6b7280">STAGE 01</text>
+    <text x="96" y="224" font-size="22" font-weight="700" fill="#12141a">单任务跑稳</text>
+    <path d="M96 248H356" stroke="#e5e7eb" stroke-width="2"/>
+    <text x="96" y="286" font-size="15" fill="#374151">• 清楚的目标与验收标准</text>
+    <text x="96" y="318" font-size="15" fill="#374151">• 跑得通测试与自动检查</text>
+    <text x="96" y="350" font-size="15" fill="#374151">• 知道什么时候该人工介入</text>
+
+    <!-- Arrow 1 -->
+    <path d="M396 268H430" stroke="#12141a" stroke-width="2.5"/>
+    <polygon points="424,261 438,268 424,275" fill="#12141a"/>
+
+    <!-- Step 2 -->
+    <rect x="440" y="142" width="324" height="252" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="472" y="188" font-size="14" font-weight="700" fill="#2563eb">STAGE 02</text>
+    <text x="472" y="224" font-size="22" font-weight="700" fill="#12141a">并行 Work Tree</text>
+    <path d="M472 248H732" stroke="#dbeafe" stroke-width="2"/>
+    <text x="472" y="286" font-size="15" fill="#374151">• 隔离分支与独立 dev server</text>
+    <text x="472" y="318" font-size="15" fill="#374151">• 跨厂商 Handoff 防限额停摆</text>
+    <text x="472" y="350" font-size="15" fill="#374151">• 关键 PR 才开多模型盲评</text>
+
+    <!-- Arrow 2 -->
+    <path d="M772 268H806" stroke="#12141a" stroke-width="2.5"/>
+    <polygon points="800,261 814,268 800,275" fill="#12141a"/>
+
+    <!-- Step 3 -->
+    <rect x="816" y="142" width="320" height="252" rx="16" fill="#12141a"/>
+    <text x="848" y="188" font-size="14" font-weight="700" fill="#93c5fd">STAGE 03</text>
+    <text x="848" y="224" font-size="22" font-weight="700" fill="#ffffff">Bot 与汇总收件箱</text>
+    <path d="M848 248H1104" stroke="#374151" stroke-width="2"/>
+    <text x="848" y="286" font-size="15" fill="#e5e7eb">• 长期驻留 Bot 主动巡检</text>
+    <text x="848" y="318" font-size="15" fill="#e5e7eb">• Activity Center 集中拍板</text>
+    <text x="848" y="350" font-size="15" fill="#e5e7eb">• 配“修剪刀”定期清理噪音</text>
+  </g>
+</svg>

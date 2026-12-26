@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  <defs>
+    <pattern id="d4dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9ca3af" opacity=".32"/></pattern>
+  </defs>
+  <rect width="1200" height="540" fill="#f6f5f0"/>
+  <rect width="1200" height="540" fill="url(#d4dots)"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Helvetica Neue,Arial,sans-serif">
+    <text x="64" y="64" font-size="26" font-weight="700" fill="#12141a">能跑长久的自动化：同时需要“加速器”和“修剪刀”</text>
+    <text x="64" y="96" font-size="16" fill="#5f6370">代码生成近乎免费后，噪音增长得比价值更快，工程护栏与清理机制缺一不可</text>
+
+    <!-- Left: Accelerators -->
+    <rect x="64" y="132" width="520" height="240" rx="16" fill="#12141a"/>
+    <text x="98" y="176" font-size="19" font-weight="700" fill="#93c5fd">加速器（让 Agent 跑得更快更稳）</text>
+    <rect x="98" y="198" width="452" height="44" rx="8" fill="#1f232c" stroke="#2563eb"/>
+    <text x="118" y="226" font-size="15" fill="#ffffff">• 多厂商 $200 订阅自动 Handoff（告别限额停摆）</text>
+    <rect x="98" y="252" width="452" height="44" rx="8" fill="#1f232c" stroke="#374151"/>
+    <text x="118" y="280" font-size="15" fill="#e5e7eb">• 多机内存感知调度 + 独立云端 VM 自动销毁</text>
+    <rect x="98" y="306" width="452" height="44" rx="8" fill="#1f232c" stroke="#374151"/>
+    <text x="118" y="334" font-size="15" fill="#e5e7eb">• 浏览器抓取元素 + 逐帧视频标注 + HTML Artifact</text>
+
+    <!-- Right: Trimmers -->
+    <rect x="616" y="132" width="520" height="240" rx="16" fill="#ffffff" stroke="#12141a" stroke-width="2"/>
+    <text x="650" y="176" font-size="19" font-weight="700" fill="#12141a">修剪刀（防止系统被噪音淹没）</text>
+    <rect x="650" y="198" width="452" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+    <text x="670" y="226" font-size="15" fill="#12141a">• 专门“删测试”的 Bot（清理 AI 无效单测）</text>
+    <rect x="650" y="252" width="452" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+    <text x="670" y="280" font-size="15" fill="#12141a">• 换用 oxlint 提速检查，缩短反馈环路</text>
+    <rect x="650" y="306" width="452" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+    <text x="670" y="334" font-size="15" fill="#12141a">• 定期审计并清理多余、过期的 AGENTS.md</text>
+
+    <!-- Bottom: CLI Pipeline -->
+    <rect x="64" y="400" width="1072" height="96" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="98" y="434" font-size="14" font-weight="700" fill="#2563eb">端到端流水线（人只看首尾）</text>
+    <text x="98" y="468" font-size="15" font-weight="600" fill="#12141a">Linear Ticket（人看目标） → 需求收集 → Design Doc → 多轮 Review → Implement → QA → PR + Artifact（人看结果）</text>
+  </g>
+</svg>

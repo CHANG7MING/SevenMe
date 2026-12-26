@@ -89,6 +89,17 @@ export const articles: Article[] = [
     description: "从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。",
     cover: "/articles/ai-native-implementation/book-cover.svg",
   },
+  {
+    slug: "interactive-bookshelf",
+    meta: "BOOKSHELF",
+    title: "把文章做成一本书：这个交互书架是怎么做的",
+    subtitle: "从 CSS 3D 书脊、平滑切换到圆形展开：一个可以浏览、阅读和返回的文章书架",
+    date: "2026 年 9 月",
+    publishedAt: "2026-09-01",
+    keywords: ["交互书架", "CSS 3D", "个人博客", "clip-path", "History API", "Next.js", "前端交互"],
+    description: "拆解本站文章书架的实际实现：CSS 3D 封面与书脊、逐帧平滑切换、精选与全部视图、圆形阅读转场，以及文章路由与浏览状态同步。",
+    cover: "/articles/interactive-bookshelf/book-cover.svg",
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

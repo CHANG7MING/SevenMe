@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".42"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#e11d48"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10Z" fill="#5f6370"/></marker>
+  </defs>
+  <rect width="1200" height="720" fill="#f2f0e9"/>
+  <rect width="1200" height="720" fill="url(#dots)"/>
+  <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="64" y="62" font-size="20" letter-spacing="4" fill="#5f6370">BOOKSHELF / READING FLOW</text>
+    <text x="64" y="122" font-size="44" font-weight="700" fill="#201e30">打开、阅读、返回：地址各归其位</text>
+    <text x="64" y="164" font-size="22" fill="#5f6370">书架、正文和浏览器历史各自负责一层</text>
+  </g>
+  <rect x="48" y="200" width="300" height="224" rx="24" fill="#ffffff" fill-opacity=".82" stroke="#201e30" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="450" y="200" width="300" height="224" rx="24" fill="#ffffff" fill-opacity=".82" stroke="#e11d48" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="852" y="200" width="300" height="224" rx="24" fill="#ffffff" fill-opacity=".82" stroke="#201e30" stroke-opacity=".12" stroke-width="2"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif">
+    <text x="76" y="250" font-size="28" font-weight="700" fill="#201e30">① 书架</text>
+    <text x="76" y="300" font-size="22" font-weight="700" fill="#e11d48">/articles/</text>
+    <text x="76" y="346" font-size="18" fill="#5f6370">浏览、切换、保存视图、</text>
+    <text x="76" y="374" font-size="18" fill="#5f6370">分页和搜索</text>
+    <text x="478" y="250" font-size="28" font-weight="700" fill="#201e30">② 阅读层</text>
+    <text x="478" y="300" font-size="22" font-weight="700" fill="#e11d48">/articles/&lt;slug&gt;/</text>
+    <text x="478" y="346" font-size="18" fill="#5f6370">pushState / replaceState</text>
+    <text x="478" y="374" font-size="18" fill="#5f6370">同源 iframe 显示正文</text>
+    <text x="880" y="250" font-size="28" font-weight="700" fill="#201e30">③ 关闭 / 返回</text>
+    <text x="880" y="300" font-size="20" font-weight="700" fill="#e11d48">X · Esc · 浏览器后退</text>
+    <text x="880" y="346" font-size="18" fill="#5f6370">回到 /articles/</text>
+    <text x="880" y="374" font-size="18" fill="#5f6370">保留书架位置</text>
+  </g>
+  <path d="M348 312H448" fill="none" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="398" y="292" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="18" fill="#e11d48">点击一本书</text>
+  <path d="M750 312H850" fill="none" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="800" y="292" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="18" fill="#e11d48">关闭 / 后退</text>
+  <path d="M1002 424V456H198V430" fill="none" stroke="#5f6370" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 7" marker-end="url(#arrow-gray)"/>
+  <text x="600" y="444" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="16" fill="#5f6370">返回书架，不重复后退</text>
+  <rect x="48" y="486" width="1104" height="168" rx="26" fill="#ffffff" fill-opacity=".75" stroke="#201e30" stroke-opacity=".1" stroke-width="2"/>
+  <text x="76" y="526" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="22" font-weight="600" fill="#5f6370">在阅读层内继续操作</text>
+  <rect x="76" y="544" width="316" height="86" rx="14" fill="#f2f0e9" fill-opacity=".8" stroke="#201e30" stroke-opacity=".08" stroke-width="2"/>
+  <text x="96" y="576" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="19" font-weight="600" fill="#201e30">目录锚点</text>
+  <text x="96" y="606" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="16" fill="#5f6370">只在正文内滚动</text>
+  <rect x="404" y="544" width="456" height="86" rx="14" fill="#f2f0e9" fill-opacity=".8" stroke="#201e30" stroke-opacity=".08" stroke-width="2"/>
+  <text x="424" y="576" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="19" font-weight="600" fill="#201e30">上一篇 / 下一篇 · 站内文章</text>
+  <text x="424" y="606" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="16" fill="#5f6370">postMessage 同步父页面地址与标题</text>
+  <rect x="872" y="544" width="252" height="86" rx="14" fill="#f2f0e9" fill-opacity=".8" stroke="#201e30" stroke-opacity=".08" stroke-width="2"/>
+  <text x="892" y="576" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="19" font-weight="600" fill="#201e30">站外链接</text>
+  <text x="892" y="606" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="16" fill="#5f6370">新标签页打开</text>
+  <text x="600" y="692" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" font-size="17" fill="#5f6370">首次打开 pushState · 层内换篇 replaceState · 关闭时 popstate / 主动关闭</text>
+</svg>

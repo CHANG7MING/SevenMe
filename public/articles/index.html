@@ -86,6 +86,12 @@
               "position": 6,
               "url": "https://chang7ming.github.io/SevenMe/articles/ai-native-implementation/",
               "name": "AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "url": "https://chang7ming.github.io/SevenMe/articles/interactive-bookshelf/",
+              "name": "把文章做成一本书：这个交互书架是怎么做的"
             }
           ]
         }
@@ -713,6 +719,65 @@
       padding: 4px 0 22px;
     }
 
+    .all-tools {
+      display: flex;
+      min-width: 0;
+      flex: 1;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .all-sort {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .all-sort-control {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .all-sort select {
+      appearance: none;
+      -webkit-appearance: none;
+      min-width: 86px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      padding: 0 18px 7px 0;
+      cursor: pointer;
+    }
+
+    .all-sort-control::after {
+      position: absolute;
+      top: 42%;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      content: "";
+      pointer-events: none;
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .all-sort select:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
     .all-count {
       margin: 0;
       color: var(--muted);
@@ -751,6 +816,8 @@
       color: var(--ink);
       font: inherit;
       font-size: 13px;
+      line-height: 1.2;
+      padding: 0;
     }
 
     .all-search input::placeholder {
@@ -1351,6 +1418,25 @@
         padding-bottom: 16px;
       }
 
+      .all-tools {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .all-sort {
+        justify-content: space-between;
+      }
+
+      .all-sort-control {
+        flex: 1;
+      }
+
+      .all-sort select {
+        width: 100%;
+      }
+
       .all-search { width: 100%; }
 
       .all-grid {
@@ -1403,13 +1489,24 @@
     <section class="all-view" id="allView" aria-label="全部文章">
       <div class="all-toolbar">
         <p class="all-count" id="allCount"></p>
-        <label class="all-search">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <input id="allSearch" type="search" placeholder="搜索文章" autocomplete="off" spellcheck="false" aria-label="搜索文章">
-        </label>
+        <div class="all-tools">
+          <label class="all-sort">
+            <span>时间</span>
+            <span class="all-sort-control">
+              <select id="allSort" aria-label="按时间排序">
+                <option value="newest">最新在前</option>
+                <option value="oldest">最早在前</option>
+              </select>
+            </span>
+          </label>
+          <label class="all-search">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input id="allSearch" type="search" placeholder="搜索文章" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+          </label>
+        </div>
       </div>
       <div class="all-grid" id="allGrid">
         <article class="all-static-item"><a href="./orca-multi-agent-orchestration/"><h3>Orca CEO 梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）</h3><p>Orca 是什么？Orca CEO 梁津晶（Jinjing）三场直播与访谈万字整理：完整拆解 Orca ADE 架构、Work Tree、LLM Council、长期驻留 Bot、Activity Center 与多智能体编排实践。</p></a></article>
@@ -1418,6 +1515,7 @@
         <article class="all-static-item"><a href="./apple-memoji-3d-avatar/"><h3>Apple Memoji 不开放，于是我们自己做了一套 3D 头像</h3><p>从一张正面照到可驱动 3D 角色的完整记录。</p></a></article>
         <article class="all-static-item"><a href="./claude-code-review/"><h3>当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review</h3><p>从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的多层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。</p></a></article>
         <article class="all-static-item"><a href="./ai-native-implementation/"><h3>AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核</h3><p>从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。</p></a></article>
+        <article class="all-static-item"><a href="./interactive-bookshelf/"><h3>把文章做成一本书：这个交互书架是怎么做的</h3><p>拆解本站文章书架的实际实现：CSS 3D 封面与书脊、逐帧平滑切换、精选与全部视图、圆形阅读转场，以及文章路由与浏览状态同步。</p></a></article>
       </div>
       <p class="all-empty" id="allEmpty" hidden>没有找到匹配的文章。</p>
       <nav class="all-pager" id="allPager" aria-label="文章分页"></nav>
@@ -1528,6 +1626,8 @@
       const SHELF_TITLE = document.title;
 
       const SHEET = {
+        bookCoverShelf: ["./interactive-bookshelf/book-cover.svg", 948, 1800],
+        bookSpineShelf: ["./interactive-bookshelf/book-spine.svg", 284, 1680],
         bookCover: ["./apple-memoji-3d-avatar/book-cover.svg?v=10", 948, 1800],
         bookSpine: ["./apple-memoji-3d-avatar/book-spine.svg?v=10", 284, 1680],
         bookCoverAi: ["./ai-native-implementation/book-cover.svg?v=10", 948, 1800],
@@ -1543,6 +1643,8 @@
       };
 
       const CROP = {
+        "cover-shelf": ["bookCoverShelf", 0, 0, 948, 1800, true],
+        "spine-shelf": ["bookSpineShelf", 0, 0, 284, 1680, true],
         "cover-3d": ["bookCover", 0, 0, 948, 1800, true],
         "spine-3d": ["bookSpine", 0, 0, 284, 1680, true],
         "cover-ai": ["bookCoverAi", 0, 0, 948, 1800, true],
@@ -1651,6 +1753,21 @@
           spine: "spine-ai",
           cover: "cover-ai",
         },
+        {
+          id: "interactive-bookshelf",
+          title: "交互书架",
+          detailTitle: "把文章做成一本书：这个交互书架是怎么做的",
+          subtitle: "从 CSS 3D 书脊、平滑切换到圆形展开：一个可以浏览、阅读和返回的文章书架",
+          original: "BOOKSHELF",
+          date: "2026 年 9 月",
+          year: 2026,
+          genre: "笔记",
+          minutes: 15,
+          synopsis: "拆解本站书架的 CSS 3D 形体、切换动画、阅读转场，以及地址栏与浏览状态同步。",
+          href: "./interactive-bookshelf/",
+          spine: "spine-shelf",
+          cover: "cover-shelf",
+        },
       ];
       const FEATURED_LIMIT = 8;
       const FILMS = ALL_FILMS.slice(0, FEATURED_LIMIT);
@@ -1664,6 +1781,7 @@
       const ALL_GRID = document.getElementById("allGrid");
       const ALL_COUNT = document.getElementById("allCount");
       const ALL_SEARCH = document.getElementById("allSearch");
+      const ALL_SORT = document.getElementById("allSort");
       const ALL_EMPTY = document.getElementById("allEmpty");
       const ALL_PAGER = document.getElementById("allPager");
       const ALL_PREVIEW = document.getElementById("allPreview");
@@ -1695,6 +1813,7 @@
       const previewCache = new Map();
       let activeView = "featured";
       let allPage = 1;
+      let allSort = "newest";
       let previewFilm = null;
 
       const FILM_COUNT = FILMS.length;
@@ -1827,7 +1946,8 @@
       }
 
       function allFilmSource() {
-        return ALL_FILMS.slice();
+        const source = ALL_FILMS.slice();
+        return allSort === "oldest" ? source.reverse() : source;
       }
 
       function readShelfState() {
@@ -1839,6 +1959,7 @@
             view: saved.view === "all" ? "all" : "featured",
             page: Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1,
             query: typeof saved.query === "string" ? saved.query : "",
+            sort: saved.sort === "oldest" ? "oldest" : "newest",
           };
         } catch (error) {
           return null;
@@ -1853,6 +1974,7 @@
               view: overrides.view ?? activeView,
               page: overrides.page ?? allPage,
               query: overrides.query ?? ALL_SEARCH.value,
+              sort: overrides.sort ?? allSort,
             }),
           );
         } catch (error) {
@@ -1864,6 +1986,8 @@
         const saved = readShelfState();
         if (!saved) return;
         ALL_SEARCH.value = saved.query;
+        allSort = saved.sort;
+        ALL_SORT.value = allSort;
         allPage = saved.page;
         if (saved.view === "all") setView("all");
       }
@@ -2710,6 +2834,11 @@
         tab.addEventListener("click", () => setView(tab.dataset.view));
       });
       ALL_SEARCH.addEventListener("input", () => {
+        allPage = 1;
+        renderAll();
+      });
+      ALL_SORT.addEventListener("change", () => {
+        allSort = ALL_SORT.value === "oldest" ? "oldest" : "newest";
         allPage = 1;
         renderAll();
       });

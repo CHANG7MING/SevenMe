@@ -22,3 +22,4 @@
 - [Apple Memoji 不开放，于是我们自己做了一套 3D 头像](https://chang7ming.github.io/SevenMe/articles/apple-memoji-3d-avatar/) (3D AVATAR, 2026-12-22): 从一张正面照到可驱动 3D 角色的完整记录。
 - [当 AI 写了 90% 的代码：Claude Code 团队怎么做 Code Review](https://chang7ming.github.io/SevenMe/articles/claude-code-review/) (CLAUDE CODE, 2026-11-15): 从 Addy Osmani 分享的 Anthropic 工程博客出发，拆解 Claude Code 团队的多层 Code Review 体系，并对照日常 Claude Code 工作流的落地做法。
 - [AI Native 工作流落地：从 AGENTS.md、Skills 到需求目录、设计预览与独立审核](https://chang7ming.github.io/SevenMe/articles/ai-native-implementation/) (AI NATIVE, 2026-11-01): 从规则入口、Skills 到需求目录、设计预览和独立审核：一套可以照着落地并检查的 AI Native 工作流。
+- [把文章做成一本书：这个交互书架是怎么做的](https://chang7ming.github.io/SevenMe/articles/interactive-bookshelf/) (BOOKSHELF, 2026-09-01): 拆解本站文章书架的实际实现：CSS 3D 封面与书脊、逐帧平滑切换、精选与全部视图、圆形阅读转场，以及文章路由与浏览状态同步。

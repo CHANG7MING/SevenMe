@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
-  <rect width="284" height="1680" fill="#24262e"/>
-  <rect x="0" y="0" width="284" height="14" fill="#0d9488"/>
-  <rect x="0" y="1666" width="284" height="14" fill="#0d9488"/>
-  <path d="M24 0V1680M260 0V1680" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+  <rect width="284" height="1680" fill="#0f645d"/>
+  <rect x="0" y="0" width="284" height="14" fill="#5eead4"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#5eead4"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
   <text x="142" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="3" fill="#fff">CHANG7AN</text>
-  <g transform="translate(142 190)" fill="none" stroke="#2dd4bf" stroke-width="2.8">
+  <g transform="translate(142 190)" fill="none" stroke="#ccfbf1" stroke-width="2.8">
     <circle cx="0" cy="0" r="29"/>
     <ellipse cx="0" cy="0" rx="29" ry="11"/>
     <ellipse cx="0" cy="0" rx="11" ry="29"/>
   </g>
   <g transform="translate(142 320) rotate(90)" fill="#fff" font-family="Arial,sans-serif">
     <text x="0" y="0" font-size="82" font-weight="700" letter-spacing="3">3D AVATAR</text>
-    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#99f6e4">RIG · BLENDSHAPES · DRIVE</text>
+    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#ccfbf1">RIG · BLENDSHAPES · DRIVE</text>
   </g>
   <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#fff">3D 头像</text>
   <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#fff">2026</text>

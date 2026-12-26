@@ -8,10 +8,10 @@
   <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#182226">
     <text x="88" y="120" font-size="25" letter-spacing="5">CHANG7AN / WRITING</text>
     <path d="M88 162H860" stroke="#182226" stroke-width="2"/>
-    <text x="74" y="474" font-size="180" font-weight="700" letter-spacing="-2">3D <tspan fill="#0f766e">头像</tspan></text>
-    <text x="88" y="564" font-size="36" font-weight="600" letter-spacing="4" fill="#5f6370">绑定 · 表情 · 驱动</text>
+    <text x="74" y="392" font-size="208" font-weight="700" letter-spacing="-2">3D <tspan fill="#0f766e">头像</tspan></text>
+    <text x="88" y="482" font-size="36" font-weight="600" letter-spacing="4" fill="#5f6370">绑定 · 表情 · 驱动</text>
   </g>
-  <g transform="translate(154 650)">
+  <g transform="translate(154 610)">
     <rect x="0" y="0" width="640" height="572" rx="30" fill="#ffffff" fill-opacity=".76" stroke="#0f766e" stroke-opacity=".3" stroke-width="3"/>
     <!-- 3D rig coordinate rings behind avatar -->
     <circle cx="320" cy="252" r="206" fill="#f0fdfa" stroke="#0f766e" stroke-opacity=".24" stroke-width="2"/>
@@ -21,10 +21,10 @@
     <path d="M72 486H568" stroke="#0f766e" stroke-opacity=".28" stroke-width="2"/>
     <text x="320" y="534" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" font-weight="700" letter-spacing="3" fill="#0f766e">绑定 · 表情 · 6 视角</text>
   </g>
-  <path d="M88 1360H860" stroke="#182226" stroke-width="2"/>
+  <path d="M88 1320H860" stroke="#182226" stroke-width="2"/>
   <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#182226">
-    <text x="88" y="1458" font-size="45" font-weight="600">Apple Memoji 不开放</text>
-    <text x="88" y="1532" font-size="45" font-weight="600">自己做一套 3D 头像</text>
+    <text x="88" y="1418" font-size="45" font-weight="600">Apple Memoji 不开放</text>
+    <text x="88" y="1492" font-size="45" font-weight="600">自己做一套 3D 头像</text>
   </g>
-  <text x="88" y="1700" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">人脸 · 建模 · 驱动 / 2026</text>
+  <text x="88" y="1660" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">人脸 · 建模 · 驱动 / 2026</text>
 </svg>

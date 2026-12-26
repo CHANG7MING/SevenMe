@@ -102,7 +102,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </a>
       );
     },
-    img: ({ src, alt }: { src?: string; alt?: string }) => {
+    img: ({ src, alt }) => {
       if (typeof src === "string" && /\.mp4(?:[?#].*)?$/i.test(src)) {
         const poster = src.replace(/\.mp4([?#].*)?$/i, ".png$1");
         return (

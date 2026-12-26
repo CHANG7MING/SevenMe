@@ -1,10 +1,10 @@
-**Orca** 是一款开源的 **ADE（Agent IDE，智能体集成开发环境）**，由 **Orca CEO 梁津晶（Jinjing）** 与一个 5 人工程师团队打造（GitHub 星标近 5 万）。和直接绑定单一模型的 Claude Code 或 Codex 不同，Orca 架在各类 Agent Harness 之上，通过原生 Work Tree 并行管理、长期驻留的主动式 Bot、Activity Center 集中收件箱、pty 会话持久化以及跨厂商订阅一键 Handoff，让单个开发者或小团队能够同时调度几十到上百个 AI Agent 协同工作。
+**[Orca](https://orca.dev/)** 是一款开源的 **ADE（Agent IDE，智能体集成开发环境）**，由 **Orca CEO 梁津晶（Jinjing）** 与一个 5 人工程师团队打造（[GitHub 星标近 215k](https://github.com/stablyai/orca)）。和直接绑定单一模型的 Claude Code 或 Codex 不同，Orca 架在各类 Agent Harness 之上，通过原生 Work Tree 并行管理、长期驻留的主动式 Bot、Activity Center 集中收件箱、pty 会话持久化以及跨厂商订阅一键 Handoff，让单个开发者或小团队能够同时调度几十到上百个 AI Agent 协同工作。
 
 最近我把 **Orca CEO 梁津晶** 的三场公开直播和深度访谈文字记录集中通读了一遍。
 
 三场内容刚好拼出了三个完全不同的视角：第一场是面向国内开发者的现场直播演示，主持人立正特意把投资视角（曲凯）和批判视角（鸭哥——Cornell 博士、前 AI 时代每年手写几十万行代码的资深技术人）一起拉上台，立正自己甚至提前声明投了 Orca 有利益相关，所以特意请人来做“不绕弯子的直排”和 critical 质疑；第二场是这场直播的精编回放，把“100 个 AI 替她干活，她自己在忙什么”的核心线索抽了出来；第三场则是更偏向产品架构、创业历程和商业判断的深度访谈。
 
-九月份刚流出“一个人同时跑几百个 Agent”的视频时，评论区几乎是一边倒的嘲讽：“你这是要造火星吗？”但三个月后的十二月，Orca 的热度不但没退，GitHub 星标逼近 5 万，越来越多一线公司的工程师开始把它当成每天吃饭的工具。
+九月份刚流出“一个人同时跑几百个 Agent”的视频时，评论区几乎是一边倒的嘲讽：“你这是要造火星吗？”但三个月后的十二月，[Orca](https://orca.dev/) 的热度不但没退，[GitHub 星标已近 215k](https://github.com/stablyai/orca)，越来越多一线公司的工程师开始把它当成每天吃饭的工具。
 
 比起网上常见的“AI 编程暴富神话”或单向吹捧，这三场内容真正打动我的地方是**足够坦诚**：它讲了 400 个 Agent 是怎么涨起来的，也讲了为什么三个月后主动降到 100 个；讲了自动化日更一个 stable 版本、每个版本上百个 PR 有多爽，也坦白承认产品上手门槛太高、新用户教育被耽搁了很久、早期 Triage Bot 优先级排得很差、人类注意力才是最大瓶颈、甚至专门养了一个“删测试”的 Bot 来清理 AI 制造的垃圾测试。
 
@@ -242,7 +242,7 @@ AI 时代做个“看起来能跑十个终端的 demo”可能只要一个周末
 
 ### 4.5 社区运营也跑上了自动化
 
-不仅是写代码和发版，Orca 连 Discord 和微信群的日常运营也接了自动化——每天由 Bot 自动做一轮 triage，归类高频问题和 bug 反馈，并建议该怎么回复用户。这对一个只有 5 个人、却背着近 5 万星开源社区的小团队来说，几乎是刚需。
+不仅是写代码和发版，Orca 连 Discord 和微信群的日常运营也接了自动化——每天由 Bot 自动做一轮 triage，归类高频问题和 bug 反馈，并建议该怎么回复用户。这对一个只有 5 个人、却背着近 215k 星开源社区的小团队来说，几乎是刚需。
 
 ### 4.6 两个完整端到端范式
 
@@ -316,7 +316,7 @@ AI 时代做个“看起来能跑十个终端的 demo”可能只要一个周末
 | --- | --- | --- | --- |
 | **虚拟活动直播平台** | COVID 末期 | 进入 YC，后放弃 | 留存极差，本质上是一次“非常危险的进步” |
 | **Stably（AI 测试）** | AI 早期 | 积累了一批企业客户 | 发现所有垂直 DevTool 似乎都在向“AI 生成”坍缩 |
-| **Orca（ADE）** | 现在 | GitHub 近 5 万星 | 通用的 coding 工作流，足以取代大量过去专用的 B2B 工具 |
+| **Orca（ADE）** | 现在 | [GitHub 近 215k 星](https://github.com/stablyai/orca) | 通用的 coding 工作流，足以取代大量过去专用的 B2B 工具 |
 
 曲凯在听完增长过程后，总结了一句特别毒辣、也特别准确的 PMF 判断标准：
 
@@ -418,6 +418,8 @@ Orca 是架在现有 Agent Harness 之上的开源 **ADE（Agent IDE）**。Clau
 
 ## 参考资料
 
+- [Orca 官方网站（orca.dev）](https://orca.dev/)
+- [Orca GitHub 开源仓库（stablyai/orca）](https://github.com/stablyai/orca)
 - [【直播】Orca CEO 梁津晶现场演示：硅谷 AI 高手如何调度数百个 AI 为自己工作](https://www.youtube.com/live/cNn7L4-tmKs?si=SLG3X_L2NPxDUphO)
 - [Orca CEO 梁津晶现场演示，100 个 AI 替她干活，她自己在忙什么？｜直播精编回放](https://www.youtube.com/watch?si=jtOB_fNMruaZgMs9&v=7Vp_IgXA4QU&feature=youtu.be)
 - [Orca CEO，分享硅谷 AI 高手们，如何管理数百 AI 为自己工作？](https://www.youtube.com/watch?si=F2oh206otYP56bKD&v=LZlbXApG60E&feature=youtu.be)

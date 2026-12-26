@@ -31,11 +31,11 @@
     <rect x="308" y="1074" width="332" height="58" rx="6" opacity=".92"/>
     <rect x="336" y="1148" width="276" height="58" rx="6" fill="#d97757" fill-opacity=".14"/>
   </g>
-  <text x="474" y="1186" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#c6613f">7 LAYERS</text>
+  <text x="474" y="1186" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#c6613f">7 层</text>
   <path d="M88 1360H860" stroke="#24262e" stroke-width="2"/>
   <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
     <text x="88" y="1458" font-size="45" font-weight="600">AI 写了 90% 的代码</text>
-    <text x="88" y="1532" font-size="45" font-weight="600">怎么做 Code Review</text>
+    <text x="88" y="1532" font-size="45" font-weight="600">怎么做代码审查</text>
   </g>
-  <text x="88" y="1700" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">REVIEW · RISK · REVERT / 2026</text>
+  <text x="88" y="1700" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="4" fill="#5f6370">审查 · 风险 · 回退 / 2026</text>
 </svg>

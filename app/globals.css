@@ -2722,6 +2722,10 @@ html[data-embedded="true"] .article-main {
   color: currentColor;
 }
 
+html[data-theme="dark"] .article-prose .article-github-icon {
+  color: var(--ink);
+}
+
 .article-prose strong {
   font-weight: 690;
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
+  <rect width="284" height="1680" fill="#3b2a16"/>
+  <rect x="0" y="0" width="284" height="14" fill="#fbbf24"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#fbbf24"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#f2f0e9" stroke-opacity=".18" stroke-width="2"/>
+  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#f2f0e9">CHANG7AN</text>
+  <g transform="translate(142 190)" fill="none" stroke="#f2f0e9" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M-32 -28H32L0 32Z"/>
+    <path d="M-22 -12H22M-13 4H13M-5 20H5"/>
+  </g>
+  <g transform="translate(142 320) rotate(90)" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#f2f0e9">
+    <text x="0" y="0" font-size="68" font-weight="700" letter-spacing="3">土豆姐的 3000 个 PR</text>
+    <text x="0" y="62" font-size="26" letter-spacing="4" fill="#f2f0e9">信任 · 约束 · 验证</text>
+  </g>
+  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#f2f0e9">AI 工程</text>
+  <text x="142" y="1605" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#f2f0e9">2026</text>
+</svg>

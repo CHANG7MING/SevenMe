@@ -2713,6 +2713,15 @@ html[data-embedded="true"] .article-main {
   text-decoration-thickness: 1px;
 }
 
+.article-prose .article-github-icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.28em;
+  vertical-align: -0.12em;
+  color: currentColor;
+}
+
 .article-prose strong {
   font-weight: 690;
 }

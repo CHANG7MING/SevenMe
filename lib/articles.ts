@@ -13,6 +13,17 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "all-code-is-slop",
+    meta: "POTETO",
+    title: "土豆姐的 3000 个 PR：All Code Is Slop，和一套让 AI 代码值得合并的方法",
+    subtitle: "从 Grok Bot 的 3000 个 PR 出发，拆解信任倒金字塔、代码库、验证和提示词——一份给普通人与程序员的行动清单",
+    date: "2026 年 12 月",
+    publishedAt: "2026-12-29",
+    keywords: ["土豆姐", "Lauren Tan", "Grok Bot", "AI 编程", "信任倒金字塔", "验证", "Review Proof, Not Code", "提示词", "代码审查"],
+    description: "从 Grok Bot 的 3000 个 PR 说起，拆解土豆姐的信任倒金字塔、代码库约束、验证体系与提示词，最后给普通人和程序员各一份可执行的清单。",
+    cover: "/articles/all-code-is-slop/book-cover.svg",
+  },
+  {
     slug: "orca-multi-agent-orchestration",
     meta: "ORCA",
     title: "Orca CEO 梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）",

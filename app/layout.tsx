@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import {
+  AUTHOR_EMAIL,
   AUTHOR_GITHUB,
   AUTHOR_NAME,
+  AUTHOR_X,
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -72,7 +74,8 @@ const siteJsonLd = {
       name: AUTHOR_NAME,
       jobTitle: "AI 产品与全栈开发者",
       url: `${SITE_URL}/`,
-      sameAs: [AUTHOR_GITHUB],
+      sameAs: [AUTHOR_GITHUB, AUTHOR_X],
+      email: AUTHOR_EMAIL,
       image: DEFAULT_OG_IMAGE,
       description: SITE_DESCRIPTION,
       knowsAbout: [

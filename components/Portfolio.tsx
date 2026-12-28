@@ -5,6 +5,7 @@ import { chapters, type ChapterKey } from "@/data/content";
 import { articles } from "@/lib/articles";
 import { useHeroCanvas } from "@/hooks/useHeroCanvas";
 import { useTheme } from "@/hooks/useTheme";
+import ContactSection from "./ContactSection";
 
 type LoadingPhase = "loading" | "opening" | "done";
 
@@ -34,6 +35,7 @@ export default function Portfolio() {
   const pointerCanvasRef = useRef<HTMLCanvasElement>(null);
   const journeyRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [contactActive, setContactActive] = useState(false);
   const [loadingPhase, setLoadingPhase] = useState<LoadingPhase>("loading");
   const { theme, toggleTheme } = useTheme();
 
@@ -63,6 +65,7 @@ export default function Portfolio() {
     const hero = heroRef.current;
     const stickyStage = journey?.querySelector<HTMLElement>(".sticky-stage");
     const closing = document.querySelector<HTMLElement>(".closing");
+    const contact = document.getElementById("contact");
     if (!journey || !wind || chaptersElements.length === 0) return;
 
     let lastPosition = 0;
@@ -94,6 +97,12 @@ export default function Portfolio() {
       stickyStage?.style.setProperty("--section-entry", String(journeyEntry));
       stickyStage?.style.setProperty("--section-exit", String(journeyExit));
       closing?.style.setProperty("--section-entry", String(journeyExit));
+
+      const contactRect = contact?.getBoundingClientRect();
+      const contactActiveNow = contactRect
+        ? contactRect.top < viewportHeight * 0.62 && contactRect.bottom > viewportHeight * 0.38
+        : false;
+      setContactActive((current) => (current === contactActiveNow ? current : contactActiveNow));
 
       journey.style.setProperty("--dot-offset-y", `${progress * -220}px`);
       const zonePosition = progress * chapters.length;
@@ -216,6 +225,13 @@ export default function Portfolio() {
                 {chapter.label}
               </a>
             ))}
+            <a
+              className={`nav-contact ${contactActive ? "is-active" : ""}`}
+              href="#contact"
+              aria-current={contactActive ? "location" : undefined}
+            >
+              联系
+            </a>
           </div>
           <button
             className="theme-toggle"
@@ -337,20 +353,15 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="closing">
-          <div>
+        <section className="closing" id="contact">
+          <div className="closing-statement">
             <h2>Ideas, tools,<br />and a point of view.</h2>
             <p>
               CHANG7AN · Researching and building from Hangzhou ·{" "}
-              <a href="https://github.com/CHANG7MING" target="_blank" rel="me author noopener noreferrer">
-                GitHub
-              </a>
-              {" · "}
-              <a href={`${basePath}/articles/`}>文章</a>
-              {" · "}
               <a href={`${basePath}/feed.xml`}>RSS</a>
             </p>
           </div>
+          <ContactSection />
         </section>
       </main>
     </>

@@ -4,6 +4,9 @@
 
 - 主页: https://chang7ming.github.io/SevenMe/
 - GitHub: https://github.com/CHANG7MING
+- X: https://x.com/CHANGAN7OUYANG
+- Email: changanouyang@163.com
+- 微信公众号: 常安SE7EN
 - Sitemap: https://chang7ming.github.io/SevenMe/sitemap.xml
 - RSS Feed: https://chang7ming.github.io/SevenMe/feed.xml
 - Full Corpus: https://chang7ming.github.io/SevenMe/llms-full.txt

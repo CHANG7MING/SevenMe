@@ -1454,6 +1454,22 @@
       .all-card-label { font-size: 9px; }
     }
 
+    @media (max-height: 1000px) {
+      #page.is-all-view .shelf-intro {
+        top: calc(68px + 8px);
+      }
+
+      #page.is-all-view .shelf-intro .section-eyebrow,
+      #page.is-all-view .shelf-intro .section-title,
+      #page.is-all-view .shelf-intro .section-copy {
+        display: none;
+      }
+
+      #page.is-all-view .shelf-view-tabs {
+        margin-top: 0;
+      }
+    }
+
     @media (hover: none) {
       .all-preview { display: none; }
     }
@@ -2244,6 +2260,7 @@
         });
         hidePreview();
         if (view === "all") {
+          layout();
           renderAll();
         } else {
           T = DEFAULT_TAPE;

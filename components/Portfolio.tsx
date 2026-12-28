@@ -9,6 +9,7 @@ import { useTheme } from "@/hooks/useTheme";
 type LoadingPhase = "loading" | "opening" | "done";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const latestArticles = articles.slice(0, 5);
 
 const photographyPreviewImages = [
   "photo-1510001618818-4b4e3d86bf0f", "photo-1507513319174-e556268bb244",
@@ -296,7 +297,7 @@ export default function Portfolio() {
                         ) : (
                           <ul className="chapter-list">
                             {chapter.key === "articles"
-                              ? articles.map((article, itemIndex) => (
+                              ? latestArticles.map((article, itemIndex) => (
                                   <li data-index={String(itemIndex + 1).padStart(2, "0")} key={article.slug}>
                                     <a className="chapter-list-link" href={`${basePath}/articles/${article.slug}/`}>
                                       {article.title}

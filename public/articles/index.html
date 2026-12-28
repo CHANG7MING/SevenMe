@@ -1454,20 +1454,48 @@
       .all-card-label { font-size: 9px; }
     }
 
-    @media (max-height: 1000px) {
-      #page.is-all-view .shelf-intro {
-        top: calc(68px + 8px);
-      }
+    html.all-view-active {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
 
-      #page.is-all-view .shelf-intro .section-eyebrow,
-      #page.is-all-view .shelf-intro .section-title,
-      #page.is-all-view .shelf-intro .section-copy {
-        display: none;
-      }
+    html.all-view-active body {
+      height: auto;
+      overflow: visible;
+    }
 
-      #page.is-all-view .shelf-view-tabs {
-        margin-top: 0;
-      }
+    html.all-view-active #page {
+      min-height: 100vh;
+      padding-top: 68px;
+      padding-bottom: 56px;
+    }
+
+    html.all-view-active .shelf-intro {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-top: clamp(36px, 5vh, 48px);
+      transform: none;
+    }
+
+    html.all-view-active .all-view {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      width: min(1040px, calc(100% - clamp(36px, 6vw, 72px)));
+      margin: 18px auto 0;
+      overflow: visible;
+      transform: none;
+    }
+
+    html.all-view-active .all-grid {
+      flex: none;
+      overflow: visible;
     }
 
     @media (hover: none) {
@@ -2253,6 +2281,7 @@
         if (view === activeView) return;
         activeView = view;
         PAGE.classList.toggle("is-all-view", view === "all");
+        document.documentElement.classList.toggle("all-view-active", view === "all");
         VIEW_TABS.forEach((tab) => {
           const active = tab.dataset.view === view;
           tab.classList.toggle("is-active", active);
@@ -2266,6 +2295,7 @@
           T = DEFAULT_TAPE;
           layout();
         }
+        window.scrollTo(0, 0);
         saveShelfState({ view });
       }
 

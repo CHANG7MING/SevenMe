@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#f2f0e9"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
+    <text x="72" y="88" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" letter-spacing="4" fill="#5f6370">CHANG7AN / READING NOTES</text>
+    <text x="72" y="172" font-size="60" font-weight="700">验证不是最后一步，而是任务定义的一部分</text>
+    <text x="72" y="226" font-size="27" fill="#5f6370">Addy Osmani 的 12 条建议：1 / 5 / 6</text>
+  </g>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <g transform="translate(72 330)">
+      <rect width="340" height="300" rx="22" fill="#ffffff" fill-opacity=".58" stroke="#ccc9c0" stroke-width="2"/>
+      <text x="28" y="55" font-size="21" letter-spacing="3" fill="#d97757">01 · RUN</text>
+      <text x="28" y="112" font-size="34" font-weight="700" fill="#24262e">能启动吗</text>
+      <text x="28" y="164" font-size="23" fill="#5f6370">启动命令、环境、token</text>
+      <text x="28" y="200" font-size="23" fill="#5f6370">和最小检查</text>
+      <text x="28" y="262" font-size="21" fill="#8a8e99">→ 运行测试 Skill</text>
+    </g>
+    <g transform="translate(444 330)">
+      <rect width="340" height="300" rx="22" fill="#ffffff" fill-opacity=".58" stroke="#ccc9c0" stroke-width="2"/>
+      <text x="28" y="55" font-size="21" letter-spacing="3" fill="#d97757">02 · TEST</text>
+      <text x="28" y="112" font-size="34" font-weight="700" fill="#24262e">测试通过吗</text>
+      <text x="28" y="164" font-size="23" fill="#5f6370">e2e、property tests</text>
+      <text x="28" y="200" font-size="23" fill="#5f6370">和真实运行</text>
+      <text x="28" y="262" font-size="21" fill="#8a8e99">→ /verify</text>
+    </g>
+    <g transform="translate(816 330)">
+      <rect width="340" height="300" rx="22" fill="#ffffff" fill-opacity=".58" stroke="#ccc9c0" stroke-width="2"/>
+      <text x="28" y="55" font-size="21" letter-spacing="3" fill="#d97757">03 · CHALLENGE</text>
+      <text x="28" y="112" font-size="34" font-weight="700" fill="#24262e">能被推翻吗</text>
+      <text x="28" y="164" font-size="23" fill="#5f6370">新上下文、子智能体</text>
+      <text x="28" y="200" font-size="23" fill="#5f6370">和反证</text>
+      <text x="28" y="262" font-size="21" fill="#8a8e99">→ 证明或修正</text>
+    </g>
+    <g transform="translate(1188 330)">
+      <rect width="340" height="300" rx="22" fill="#24262e"/>
+      <text x="28" y="55" font-size="21" letter-spacing="3" fill="#d97757">04 · STOP</text>
+      <text x="28" y="112" font-size="34" font-weight="700" fill="#f2f0e9">结束前查了吗</text>
+      <text x="28" y="164" font-size="23" fill="#c7c9d2">Stop Hook</text>
+      <text x="28" y="200" font-size="23" fill="#c7c9d2">与结束条件</text>
+      <text x="28" y="262" font-size="21" fill="#8a8e99">→ 不过就继续修</text>
+    </g>
+  </g>
+  <g stroke="#d97757" stroke-width="3" fill="none">
+    <path d="M414 480H438M786 480H810M1158 480H1182"/>
+    <path d="M438 480L424 468M438 480L424 492M810 480L796 468M810 480L796 492M1182 480L1168 468M1182 480L1168 492"/>
+  </g>
+  <text x="72" y="736" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#5f6370">验证资产：Skill · /verify · 子智能体 · Stop Hook · e2e / TLA+</text>
+  <text x="72" y="836" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" fill="#8a8e99">SOURCE: How to hand Claude Code bigger work · Addy Osmani · 2026-12-27</text>
+</svg>

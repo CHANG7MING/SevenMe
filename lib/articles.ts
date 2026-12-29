@@ -13,6 +13,17 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "hand-claude-code-bigger-work",
+    meta: "CLAUDE CODE",
+    title: "如何把更大的任务交给 Claude Code：12 条指南、阅读笔记与普通团队落地",
+    subtitle: "Addy Osmani 的 12 条实战建议：先能验证，再敢交付，最后把控制写成系统；以及普通团队按预算落地的现实版本",
+    date: "2026 年 12 月",
+    publishedAt: "2026-12-30",
+    keywords: ["Addy Osmani", "Claude Code", "Claude Code 指南", "Claude Code 笔记", "普通团队", "Agentic Coding", "AI 编程", "验证", "Stop Hook", "Agent Skills", "TLA+", "多智能体", "云端会话"],
+    description: "Anthropic 工程师 Addy Osmani 的 12 条 Claude Code 指南与阅读笔记：从验证、任务定义到系统化控制，以及普通团队的低成本落地。",
+    cover: "/articles/hand-claude-code-bigger-work/book-cover.svg",
+  },
+  {
     slug: "all-code-is-slop",
     meta: "POTETO",
     title: "土豆姐的 3000 个 PR：All Code Is Slop，和一套让 AI 代码值得合并的方法",

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#f2f0e9"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#24262e">
+    <text x="72" y="88" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" letter-spacing="4" fill="#5f6370">CHANG7AN / READING NOTES</text>
+    <text x="72" y="172" font-size="60" font-weight="700">读代码前，先问四个问题</text>
+    <text x="72" y="226" font-size="27" fill="#5f6370">Addy Osmani 的第 12 条：在完成前决定你要审查什么</text>
+  </g>
+  <g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <g transform="translate(72 300)">
+      <rect width="700" height="200" rx="22" fill="#ffffff" fill-opacity=".58" stroke="#ccc9c0" stroke-width="2"/>
+      <text x="36" y="72" font-size="30" font-weight="700" fill="#d97757">01</text>
+      <text x="100" y="72" font-size="29" font-weight="600" fill="#24262e">哪些改动如果错了最难撤销？</text>
+      <text x="100" y="126" font-size="22" fill="#5f6370">先看认证、计费、数据删除、迁移。</text>
+    </g>
+    <g transform="translate(828 300)">
+      <rect width="700" height="200" rx="22" fill="#ffffff" fill-opacity=".58" stroke="#ccc9c0" stroke-width="2"/>
+      <text x="36" y="72" font-size="30" font-weight="700" fill="#d97757">02</text>
+      <text x="100" y="72" font-size="29" font-weight="600" fill="#24262e">每项改动你实际跑了什么检查？</text>
+      <text x="100" y="126" font-size="22" fill="#5f6370">不要只写“测试通过”，给出证据。</text>
+    </g>
+    <g transform="translate(72 540)">
+      <rect width="700" height="200" rx="22" fill="#24262e"/>
+      <text x="36" y="72" font-size="30" font-weight="700" fill="#d97757">03</text>
+      <text x="100" y="72" font-size="29" font-weight="600" fill="#f2f0e9">哪些内容没有检查？</text>
+      <text x="100" y="126" font-size="22" fill="#c7c9d2">测试只覆盖你想到的情况。</text>
+    </g>
+    <g transform="translate(828 540)">
+      <rect width="700" height="200" rx="22" fill="#24262e"/>
+      <text x="36" y="72" font-size="30" font-weight="700" fill="#d97757">04</text>
+      <text x="100" y="72" font-size="29" font-weight="600" fill="#f2f0e9">有哪些我应该知道的决定？</text>
+      <text x="100" y="126" font-size="22" fill="#c7c9d2">包括为保持行为而保留的奇怪逻辑。</text>
+    </g>
+  </g>
+  <text x="72" y="836" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" fill="#8a8e99">SOURCE: How to hand Claude Code bigger work · Addy Osmani · 2026-12-27</text>
+</svg>

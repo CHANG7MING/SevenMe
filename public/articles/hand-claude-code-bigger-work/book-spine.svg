@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="1680" viewBox="0 0 284 1680">
+  <rect width="284" height="1680" fill="#3a3d46"/>
+  <rect x="0" y="0" width="284" height="14" fill="#d97757"/>
+  <rect x="0" y="1666" width="284" height="14" fill="#d97757"/>
+  <path d="M24 0V1680M260 0V1680" stroke="#f2f0e9" stroke-opacity=".18" stroke-width="2"/>
+  <text x="142" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" letter-spacing="3" fill="#f2f0e9">CHANG7AN</text>
+  <g transform="translate(142 210)">
+    <circle r="50" fill="#24262e"/>
+    <circle r="50" fill="none" stroke="#d97757" stroke-width="3"/>
+    <text x="-2" y="8" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="58" font-weight="700" fill="#f2f0e9">12</text>
+    <text x="1" y="32" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="12" letter-spacing="2.5" fill="#d97757">TIPS</text>
+  </g>
+  <g transform="translate(142 380) rotate(90)" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#f2f0e9">
+    <text x="0" y="0" font-size="66" font-weight="700">把更大的任务交给</text>
+    <text x="0" y="88" font-size="66" font-weight="700" fill="#d97757">Claude Code</text>
+  </g>
+  <text x="142" y="1530" text-anchor="middle" font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#f2f0e9">指南与笔记</text>
+  <text x="142" y="1605" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" fill="#f2f0e9">2026</text>
+</svg>

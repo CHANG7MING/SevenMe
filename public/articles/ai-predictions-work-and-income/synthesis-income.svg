@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".46"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#f2f0e9"/>
+  <rect width="1200" height="560" fill="url(#dots)"/>
+  <rect x="40" y="50" width="1120" height="460" rx="32" fill="#223454"/>
+  <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="90" y="108" font-size="20" letter-spacing="3" fill="#d97757">02 / INCOME / DISTRIBUTION</text>
+    <text x="90" y="166" font-size="40" font-weight="700" fill="#f2f0e9">收入：生产率上升，不等于工资自动上升</text>
+    <circle cx="245" cy="335" r="98" fill="#d97757"/>
+    <text x="245" y="325" text-anchor="middle" font-size="34" font-weight="700" fill="#1d2a44">产出</text>
+    <text x="245" y="357" text-anchor="middle" font-size="20" fill="#1d2a44">AI + 机器人</text>
+    <path d="M347 290H600" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M347 335H600" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M347 380H600" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="610" y="210" width="490" height="66" rx="14" fill="#31466c"/>
+    <text x="640" y="251" font-size="26" fill="#f2f0e9">工资 / 劳动收入</text>
+    <text x="970" y="251" text-anchor="end" font-size="20" fill="#b7c3d6">谁还在工作？</text>
+    <rect x="610" y="300" width="490" height="66" rx="14" fill="#31466c"/>
+    <text x="640" y="341" font-size="26" fill="#f2f0e9">利润 / 资本收益</text>
+    <text x="970" y="341" text-anchor="end" font-size="20" fill="#b7c3d6">谁拥有工具？</text>
+    <rect x="610" y="390" width="490" height="66" rx="14" fill="#31466c"/>
+    <text x="640" y="431" font-size="26" fill="#f2f0e9">税收 / 公共收益</text>
+    <text x="970" y="431" text-anchor="end" font-size="20" fill="#b7c3d6">如何再分配？</text>
+    <text x="90" y="470" font-size="20" fill="#b7c3d6">生产更多，收入从哪里来、落到谁手里，是另一组问题</text>
+  </g>
+</svg>

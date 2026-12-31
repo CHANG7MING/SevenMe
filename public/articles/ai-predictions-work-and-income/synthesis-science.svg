@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".46"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#f2f0e9"/>
+  <rect width="1200" height="560" fill="url(#dots)"/>
+  <rect x="40" y="50" width="1120" height="460" rx="32" fill="#223454"/>
+  <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="90" y="108" font-size="20" letter-spacing="3" fill="#d97757">04 / SCIENCE / LONGEVITY</text>
+    <text x="90" y="166" font-size="40" font-weight="700" fill="#f2f0e9">科学与寿命：发现之后，还有验证链</text>
+    <circle cx="245" cy="345" r="70" fill="#31466c" stroke="#d97757" stroke-width="2"/>
+    <text x="245" y="355" text-anchor="middle" font-size="28" fill="#f2f0e9">发现</text>
+    <path d="M325 345H490" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <circle cx="590" cy="345" r="70" fill="#31466c" stroke="#d97757" stroke-width="2"/>
+    <text x="590" y="355" text-anchor="middle" font-size="28" fill="#f2f0e9">临床</text>
+    <path d="M670 345H835" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <circle cx="935" cy="345" r="70" fill="#31466c" stroke="#d97757" stroke-width="2"/>
+    <text x="935" y="355" text-anchor="middle" font-size="26" fill="#f2f0e9">长期健康</text>
+    <text x="90" y="470" font-size="20" fill="#b7c3d6">发现加速，不等于临床与长期效果自动加速</text>
+  </g>
+</svg>

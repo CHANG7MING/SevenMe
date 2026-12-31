@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a6aab5" opacity=".46"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97757"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#f2f0e9"/>
+  <rect width="1200" height="560" fill="url(#dots)"/>
+  <rect x="40" y="50" width="1120" height="460" rx="32" fill="#223454"/>
+  <g font-family="Helvetica Neue,Arial,PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+    <text x="90" y="108" font-size="20" letter-spacing="3" fill="#d97757">01 / WORK / TASKS</text>
+    <text x="90" y="166" font-size="40" font-weight="700" fill="#f2f0e9">工作：变化先发生在任务层</text>
+    <rect x="90" y="220" width="270" height="190" rx="20" fill="#31466c" stroke="#d97757" stroke-width="2"/>
+    <text x="120" y="265" font-size="32" font-weight="600" fill="#f2f0e9">任务</text>
+    <text x="120" y="310" font-size="22" fill="#b7c3d6">拆解 / 验证 / 交接</text>
+    <rect x="120" y="333" width="190" height="10" rx="5" fill="#1d2a44"/>
+    <rect x="120" y="358" width="150" height="10" rx="5" fill="#1d2a44"/>
+    <rect x="120" y="383" width="210" height="10" rx="5" fill="#1d2a44"/>
+    <path d="M382 315H435" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <circle cx="505" cy="315" r="80" fill="#d97757"/>
+    <text x="505" y="305" text-anchor="middle" font-size="38" font-weight="700" fill="#1d2a44">AI</text>
+    <text x="505" y="337" text-anchor="middle" font-size="20" fill="#1d2a44">执行</text>
+    <path d="M588 315H641" stroke="#d97757" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="650" y="220" width="420" height="190" rx="20" fill="#31466c" stroke="#d97757" stroke-width="2"/>
+    <text x="680" y="265" font-size="32" font-weight="600" fill="#f2f0e9">人</text>
+    <text x="680" y="310" font-size="22" fill="#b7c3d6">判断 / 审查 / 负责</text>
+    <text x="680" y="365" font-size="22" fill="#f2f0e9">重新分配之后，谁对结果负责？</text>
+    <path d="M1000 425H520" stroke="#b7c3d6" stroke-width="2" stroke-dasharray="8 9" marker-end="url(#arrow)"/>
+    <text x="760" y="455" text-anchor="middle" font-size="18" fill="#b7c3d6">review loop</text>
+    <text x="90" y="470" font-size="20" fill="#b7c3d6">任务被拆开之后，岗位、训练与审查才随之调整</text>
+  </g>
+</svg>

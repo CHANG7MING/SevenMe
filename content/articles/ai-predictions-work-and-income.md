@@ -156,7 +156,11 @@
 
 ## 把十二个人放在一起看
 
+![十二位科技人物的正面头像拼图](../../public/articles/ai-predictions-work-and-income/twelve-together.svg)
+
 ### 工作：先被拆掉的是任务，不是整份工作
+
+![工作：任务被拆开与重新分配的示意图](../../public/articles/ai-predictions-work-and-income/synthesis-work.svg)
 
 十二个人里，最一致的一点是：AI 先进入的是任务，而不是整份工作。黄仁勋说编程门槛下降，盖茨说 Agent 会接管跨应用任务，奥特曼说软件工程 Agent 会接手初级工程任务，阿莫代伊说初级白领岗位最先承压，李开复说人机比例会变化。这些说法使用的是不同尺度，但都指向同一个过程：任务被拆分、重新组合，岗位随后才调整。
 
@@ -166,6 +170,8 @@
 
 ### 收入：生产率上升，不等于工资自动上升
 
+![收入：产出如何流向工资、利润和公共收益的示意图](../../public/articles/ai-predictions-work-and-income/synthesis-income.svg)
+
 马斯克和孙正义谈的是总量：工作可能成为选择，超级智能和机器人可能贡献巨大的经济活动。奥特曼谈的是生产资料：如果算力是新的资产，应该怎样分配。辛顿谈的是再分配：全民基本收入、AI 税和新的税收结构。科斯拉谈的是成本：专业服务变便宜，才可能让“工作可选”变成生活现实。
 
 这些人的共同点是，都把“技术增长”和“个人收入”之间的距离摆了出来。孙正义的 20% GDP 不是 20% 的家庭收入；马斯克的“工作可选”需要生产足够便宜；奥特曼的“一份算力”需要能转化为收入；辛顿的 UBI 和 AI 税需要政治决定。技术决定能做出多少东西，制度决定这些东西如何被拥有、使用和分配。
@@ -174,6 +180,8 @@
 
 ### 选择权：从“能不能用”到“能不能拒绝”
 
+![选择权：解释、申诉与停用三个动作的示意图](../../public/articles/ai-predictions-work-and-income/synthesis-choice.svg)
+
 赫拉利担心 AI 进入贷款和招聘，哈萨比斯谈科学发现，辛顿用“照顾”作比喻。这些讨论把选择权从消费场景扩展到了三个层面：作为劳动者，能不能拒绝不合理的任务分配；作为消费者，能不能知道服务由谁决定；作为公民，能不能要求系统解释、纠错、申诉和停用。
 
 这不是技术团队单独能解决的问题。一个贷款模型可以被设计成“只做建议”，也可以被设计成“自动拒绝”；一个招聘系统可以只提供排序，也可以直接排除候选人。同样的技术能力，放在不同的制度里，会产生不同的选择权。需要的是可追溯的数据、可解释的结果、可操作的申诉和可以承担责任的人。
@@ -181,6 +189,8 @@
 教育在这里变得关键，不只是因为要学编程。如果任务被自动化，人更需要学会挑选值得做的事、判断结果是否可信、在信息过载时形成自己的判断。赫拉利担心“谁来讲故事”会影响人的选择；我认为，教育要保护的正是这种判断力，而不是让下一代和机器比谁记得多。
 
 ### 科学和寿命：需要更长的时间尺度
+
+![科学与寿命：发现、临床与长期健康的验证链示意图](../../public/articles/ai-predictions-work-and-income/synthesis-science.svg)
 
 哈萨比斯和莫斯塔克把话题拉到科学和寿命。一个谈 AI 加速药物研发，一个谈长寿逃逸速度。两者的共同点是，技术进展可能改变人类面对疾病和衰老的方式；不同点是，它们的验证链完全不同。
 
@@ -223,4 +233,4 @@
 - 埃马德·莫斯塔克：[《Doom Debates》访谈](https://www.youtube.com/watch?v=Y4JW5eWEFHk&t=956s)；[《The Jordan Harbinger Show》访谈](https://www.jordanharbinger.com/emad-mostaque-surviving-the-coming-ai-jobs-apocalypse/)；[《Beyond Tomorrow》访谈](https://podcasts.apple.com/gb/podcast/emad-mostaque-ai-is-coming-your-job-has-500-days-left/id1795041554?i=1000806827646)。
 - 数据与背景：[ILO／NASK：Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)；[IMF：AI Will Transform the Global Economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)；[Anthropic Economic Index：Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report)；[Anthropic 内部工作研究](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)。
 
-图片为对应访谈、演讲或公开对话的视频画面，点击图片可打开来源视频。原文链接与画面核对至 2026 年 12 月 31 日。
+图片说明：封面头像取自 [Wikimedia Commons](https://commons.wikimedia.org/) 的公开人物肖像，编辑时做了裁切；人物章节图片来自对应访谈、演讲或公开对话的视频画面，点击图片可打开来源视频；文中的原创示意图为本文制作。原文链接与画面核对至 2026 年 12 月 31 日。

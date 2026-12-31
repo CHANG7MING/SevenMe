@@ -156,7 +156,7 @@
 
 ## 把十二个人放在一起看
 
-![十二位科技人物的正面头像，四列三行](../../public/articles/ai-predictions-work-and-income/twelve-grid.svg)
+![十二位科技人物的正面头像，四列三行](../../public/articles/ai-predictions-work-and-income/twelve-grid-v3.svg)
 
 ### 工作：先被拆掉的是任务，不是整份工作
 

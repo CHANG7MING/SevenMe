@@ -15,7 +15,7 @@ export const articles: Article[] = [
   {
     "slug": "ai-predictions-work-and-income",
     "meta": "AI FUTURES",
-    "title": "AI 改变世界，我们如何应对？",
+    "title": "新的一年 2027，AI 将如何改变我们的生活呢",
     "subtitle": "新的一年，AI 将如何改变我们的生活",
     "date": "2026 年 12 月",
     "publishedAt": "2026-12-30",

@@ -15,23 +15,24 @@ export const articles: Article[] = [
   {
     "slug": "ai-predictions-work-and-income",
     "meta": "AI FUTURES",
-    "title": "十二位科技人物谈 AI，我更关心工作、收入与选择权",
-    "subtitle": "AI 会怎样改变工作与收入？整理十二位人物的判断、发言时间与原始出处。",
+    "title": "看完十二位科技人物的 AI 预测，我更关心工作、收入与选择权",
+    "subtitle": "从十二个人的访谈、演讲和文章，看 AI 如何改变工作、收入与选择权，以及哪些判断还只是时间问题。",
     "date": "2026 年 12 月",
     "publishedAt": "2026-12-30",
     "updatedAt": "2026-12-31",
     "keywords": [
       "AI 预测",
-      "杨竹筠",
       "未来工作",
       "AI Agent",
       "Claude Code",
       "收入分配",
       "ILO",
       "Anthropic Economic Index",
-      "Skill"
+      "选择权",
+      "教育",
+      "AI 税"
     ],
-    "description": "整理十二位科技人物关于 AI、就业和收入的预测及原始出处，结合 Claude Code 的实际更新讨论开发、团队分工与教育。",
+    "description": "按人物梳理黄仁勋、盖茨、奥特曼等十二位科技人物关于 AI、工作、收入与选择权的判断，并提供出处、前提与个人展望。",
     "cover": "/articles/ai-predictions-work-and-income/book-cover.svg"
   },
   {

@@ -13,6 +13,26 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "slug": "ai-predictions-work-and-income",
+    "meta": "AI FUTURES",
+    "title": "看完十位科技人物的 AI 预测，我更关心工作、收入与选择权",
+    "subtitle": "从杨竹筠的视频说起：拆开技术能力、任务变化、组织重构和收益分配，再把预测整理成可更新的判断",
+    "date": "2026 年 12 月",
+    "publishedAt": "2026-12-30",
+    "keywords": [
+      "AI 预测",
+      "杨竹筠",
+      "未来工作",
+      "AI Agent",
+      "收入分配",
+      "ILO",
+      "Anthropic Economic Index",
+      "Skill"
+    ],
+    "description": "结合杨竹筠视频中可核对的工作与收入讨论，以及 Gates、Altman、ILO、IMF 和 Anthropic 资料，分析 AI 预测与现实证据之间的距离。",
+    "cover": "/articles/ai-predictions-work-and-income/book-cover.svg"
+  },
+  {
     slug: "hand-claude-code-bigger-work",
     meta: "CLAUDE CODE",
     title: "如何把更大的任务交给 Claude Code：12 条指南、阅读笔记与普通团队落地",

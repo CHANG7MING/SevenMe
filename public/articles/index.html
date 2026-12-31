@@ -1573,6 +1573,7 @@
         </div>
       </div>
       <div class="all-grid" id="allGrid">
+        <article class="all-static-item"><a href="./ai-predictions-work-and-income/"><h3>看完十位科技人物的 AI 预测，我更关心工作、收入与选择权</h3><p>结合杨竹筠视频中可核对的工作与收入讨论，以及 Gates、Altman、ILO、IMF 和 Anthropic 资料，分析 AI 预测与现实证据之间的距离。</p></a></article>
         <article class="all-static-item"><a href="./hand-claude-code-bigger-work/"><h3>如何把更大的任务交给 Claude Code：12 条指南、阅读笔记与普通团队落地</h3><p>Anthropic 工程师 Addy Osmani 的 12 条 Claude Code 指南与阅读笔记：从验证、任务定义到系统化控制，以及普通团队的低成本落地。</p></a></article>
         <article class="all-static-item"><a href="./all-code-is-slop/"><h3>土豆姐的 3000 个 PR：All Code Is Slop，和一套让 AI 代码值得合并的方法</h3><p>从 Grok Bot 的 3000 个 PR 说起，拆解土豆姐的信任倒金字塔、代码库约束、验证体系与提示词，最后给普通人和程序员各一份可执行的清单。</p></a></article>
         <article class="all-static-item"><a href="./orca-multi-agent-orchestration/"><h3>Orca CEO 梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）</h3><p>Orca 是什么？Orca CEO 梁津晶（Jinjing）三场直播与访谈万字整理：完整拆解 Orca ADE 架构、Work Tree、LLM Council、长期驻留 Bot、Activity Center 与多智能体编排实践。</p></a></article>
@@ -1692,6 +1693,8 @@
       const SHELF_TITLE = document.title;
 
       const SHEET = {
+        bookCoverFutures: ["./ai-predictions-work-and-income/book-cover.svg", 948, 1800],
+        bookSpineFutures: ["./ai-predictions-work-and-income/book-spine.svg", 284, 1680],
         bookCoverPoteto: ["./all-code-is-slop/book-cover.svg?v=1", 948, 1800],
         bookSpinePoteto: ["./all-code-is-slop/book-spine.svg?v=1", 284, 1680],
         bookCoverShelf: ["./interactive-bookshelf/book-cover.svg", 948, 1800],
@@ -1713,6 +1716,8 @@
       };
 
       const CROP = {
+        "cover-futures": ["bookCoverFutures", 0, 0, 948, 1800, true],
+        "spine-futures": ["bookSpineFutures", 0, 0, 284, 1680, true],
         "cover-poteto": ["bookCoverPoteto", 0, 0, 948, 1800, true],
         "spine-poteto": ["bookSpinePoteto", 0, 0, 284, 1680, true],
         "cover-shelf": ["bookCoverShelf", 0, 0, 948, 1800, true],
@@ -1737,6 +1742,21 @@
       // title is shown in the caption, cover/spine point at the generated book art,
       // and href opens the article detail page.
       const ALL_FILMS = [
+        {
+          "id": "ai-predictions-work-and-income",
+          "title": "AI 与未来工作",
+          "detailTitle": "看完十位科技人物的 AI 预测，我更关心工作、收入与选择权",
+          "subtitle": "从杨竹筠的视频说起：拆开技术能力、任务变化、组织重构和收益分配，再把预测整理成可更新的判断",
+          "original": "AI FUTURES",
+          "date": "2026 年 12 月",
+          "year": 2026,
+          "genre": "笔记",
+          "minutes": 12,
+          "synopsis": "结合杨竹筠视频中可核对的工作与收入讨论，以及 Gates、Altman、ILO、IMF 和 Anthropic 资料，分析 AI 预测与现实证据之间的距离。",
+          "href": "./ai-predictions-work-and-income/",
+          "spine": "spine-futures",
+          "cover": "cover-futures"
+        },
         {
           id: "hand-claude-code-bigger-work",
           title: "把更大的活交给 Claude Code",

@@ -234,3 +234,11 @@
 - 数据与背景：[ILO／NASK：Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)；[IMF：AI Will Transform the Global Economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)；[Anthropic Economic Index：Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report)；[Anthropic 内部工作研究](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)。
 
 图片说明：封面头像取自 [Wikimedia Commons](https://commons.wikimedia.org/) 的公开人物肖像，编辑时做了裁切；人物章节图片来自对应访谈、演讲或公开对话的视频画面，点击图片可打开来源视频；文中的原创示意图为本文制作。原文链接与画面核对至 2026 年 12 月 31 日。
+
+## 写在最后
+
+2026 年的最后一天，祝大家新年快乐。
+
+明年还会有新的模型、新的预测，也会有人继续告诉你“再不跟上就晚了”。但工作、收入和选择权，不是靠焦虑追出来的。愿新的一年，我们少一点被时间表推着走，多一点自己的判断、节奏和选择。
+
+2027 年，新年快乐。

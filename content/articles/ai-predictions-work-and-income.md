@@ -168,6 +168,8 @@
 
 国际劳工组织与 NASK 在 2025 年的研究估计，全球约四分之一的劳动者处于受生成式 AI 影响的职业中。这个数字衡量的是任务暴露，不是失业率。一个职业里可能有很多任务受影响，但岗位仍然存在；也可能任务暴露不高，岗位却被组织调整。把“任务暴露”读成“岗位消失”，会制造不必要的恐慌；反过来，只盯着岗位总数，也会漏掉新人入口正在收窄的问题。[ILO／NASK 研究](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)
 
+2026 年 2 月，ILO 又发布了一份研究简报，专门比较几种“AI 暴露”指标，并说明它们能解释什么、不能解释什么。它仍在引用 2025 年的 ILO–NASK 指数，我没有找到 ILO–NASK 在 2026 年另行发布一套新的全球指数。这份简报也再次提醒：暴露指标衡量的是技术上可能被自动化或改变的任务，不是就业结果；它不能直接预测岗位消失、生产率收益或再培训需求。把它当成绝对权威，或把“四分之一”当成“四分之一的人会失业”，都超出了这份研究能支持的范围。[ILO 2026 年研究简报](https://www.ilo.org/sites/default/files/2026-05/Research%20Brief_Workers%20exposure%20to%20AI_updated.pdf)
+
 ### 收入：生产率上升，不等于工资自动上升
 
 ![收入：产出如何流向工资、利润和公共收益的示意图](../../public/articles/ai-predictions-work-and-income/synthesis-income.svg)
@@ -269,6 +271,6 @@
 - 维诺德·科斯拉：[TED2024 演讲逐字稿](https://www.ted.com/talks/vinod_khosla_12_predictions_for_the_future_of_technology?view=transcript)；[《Giant Ideas》访谈](https://podcasts.apple.com/au/podcast/silicon-valley-legend-vinod-khosla-whats-left-after/id1725729277?i=1000805498513)；[TED2024 画面](https://www.youtube.com/watch?v=Pj9QnO9rZkE)。
 - 德米斯·哈萨比斯：[Rowan Cheung 访谈](https://www.youtube.com/watch?v=4tVCHeAv0D4)。
 - 埃马德·莫斯塔克：[《Doom Debates》访谈](https://www.youtube.com/watch?v=Y4JW5eWEFHk&t=956s)；[《The Jordan Harbinger Show》访谈](https://www.jordanharbinger.com/emad-mostaque-surviving-the-coming-ai-jobs-apocalypse/)；[《Beyond Tomorrow》访谈](https://podcasts.apple.com/gb/podcast/emad-mostaque-ai-is-coming-your-job-has-500-days-left/id1795041554?i=1000806827646)。
-- 数据与背景：[ILO／NASK：Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)；[IMF：AI Will Transform the Global Economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)；[Anthropic Economic Index：Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report)；[Anthropic 内部工作研究](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)。
+- 数据与背景：[ILO／NASK：Generative AI and Jobs](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)；[ILO 2026 年研究简报：Workers’ exposure to AI](https://www.ilo.org/sites/default/files/2026-05/Research%20Brief_Workers%20exposure%20to%20AI_updated.pdf)；[IMF：AI Will Transform the Global Economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)；[Anthropic Economic Index：Undercurrents](https://www.anthropic.com/research/economic-index-december-2026-report)；[Anthropic 内部工作研究](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)。
 
 图片说明：封面头像取自 [Wikimedia Commons](https://commons.wikimedia.org/) 的公开人物肖像，编辑时做了裁切；人物章节图片来自对应访谈、演讲或公开对话的视频画面，点击图片可打开来源视频；文中的原创示意图为本文制作。原文链接与画面核对至 2026 年 12 月 31 日。

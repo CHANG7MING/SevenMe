@@ -208,7 +208,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           />
         );
       }
-      return <img src={src} alt={alt} />;
+      const isVideoThumbnail = typeof src === "string" && src.startsWith("https://i.ytimg.com/vi/");
+      return <img src={src} alt={alt} loading={isVideoThumbnail ? "lazy" : undefined} />;
     },
   };
 

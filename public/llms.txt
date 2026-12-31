@@ -19,6 +19,7 @@
 
 ## 文章列表
 
+- [十二位科技人物谈 AI，我更关心工作、收入与选择权](https://chang7ming.github.io/SevenMe/articles/ai-predictions-work-and-income/) (AI FUTURES, 2026-12-30): 整理十二位科技人物关于 AI、就业和收入的预测及原始出处，结合 Claude Code 的实际更新讨论开发、团队分工与教育。
 - [如何把更大的任务交给 Claude Code：12 条指南、阅读笔记与普通团队落地](https://chang7ming.github.io/SevenMe/articles/hand-claude-code-bigger-work/) (CLAUDE CODE, 2026-12-29): Anthropic 工程师 Addy Osmani 的 12 条 Claude Code 指南与阅读笔记：从验证、任务定义到系统化控制，以及普通团队的低成本落地。
 - [土豆姐的 3000 个 PR：All Code Is Slop，和一套让 AI 代码值得合并的方法](https://chang7ming.github.io/SevenMe/articles/all-code-is-slop/) (POTETO, 2026-12-28): 从 Grok Bot 的 3000 个 PR 说起，拆解土豆姐的信任倒金字塔、代码库约束、验证体系与提示词，最后给普通人和程序员各一份可执行的清单。
 - [Orca CEO 梁津晶：硅谷 AI 高手如何调度数百个 AI 为自己工作（万字深度整理）](https://chang7ming.github.io/SevenMe/articles/orca-multi-agent-orchestration/) (ORCA, 2026-12-27): Orca 是什么？Orca CEO 梁津晶（Jinjing）三场直播与访谈万字整理：完整拆解 Orca ADE 架构、Work Tree、LLM Council、长期驻留 Bot、Activity Center 与多智能体编排实践。

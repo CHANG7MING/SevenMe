@@ -2931,6 +2931,34 @@ html[data-theme="dark"] .article-prose .article-github-icon {
   color: var(--muted);
 }
 
+.article-prose ul:has(> li > a > img[src^="https://i.ytimg.com/vi/"]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 20px 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.article-prose ul:has(> li > a > img[src^="https://i.ytimg.com/vi/"]) > li {
+  min-width: 0;
+  margin: 0;
+}
+
+.article-prose li > a:has(> img[src^="https://i.ytimg.com/vi/"]) {
+  display: block;
+  margin-bottom: 0.55em;
+  border-radius: 10px;
+}
+
+.article-prose li > a > img[src^="https://i.ytimg.com/vi/"] {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
 .article-prose blockquote {
   margin: 1.9em 0;
   padding: 17px 22px;
